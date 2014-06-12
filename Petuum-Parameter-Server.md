@@ -108,7 +108,7 @@ The system provides a set of APIs for collecting additional (optional) applicati
 
 An application program may have several phases and the instrumentation API may count time for them.
 
-1. Data loading phase.
+*Data loading phase.
 
 > STATS_APP_LOAD_DATA_BEGIN()
 
@@ -118,13 +118,13 @@ Start timing the data loading phase.
 
 End timing the data loading phase.
 
-2. Initialization Phase
+*Initialization Phase
 
 > STATS_APP_INIT_BEGIN()
 
 > STATS_APP_INIT_END() 
 
-3. Bootstrap phase
+*Bootstrap phase
 
 The application may execute some code before iterative computation solely for the purpose of speeding up parameter server execution. For example, in LDA, we may asynchronously fetch the parameters just to register callbacks.
 
@@ -132,7 +132,7 @@ The application may execute some code before iterative computation solely for th
 
 > STATS_APP_BOOTSTRAP_END() 
 
-4. Iterative computation phase
+*Iterative computation phase
 
 Time is accumulated.
 
@@ -140,7 +140,7 @@ Time is accumulated.
 
 > STATS_APP_ACCUM_COMP_END() 
 
-5. Objective function computation phase
+*Objective function computation phase
 
 Time is accumulated.
 
