@@ -87,4 +87,65 @@ Failure recovery can be readily done by taking snapshots at regular intervals an
 However, it requires users to detect failures, kill failed parameter server instances and restart the parameter server by themselves.
 
 ## Instrumentation
+
+The parameter server provides a class (petuum_ps/util/stats.hpp) to collect system statistics and dump that into a file in the end of the execution.
+
+### Enable stats collection
+
+Stats collection should be enabled at compile time. Add flag -DPETUUM_STATS while compiling the parameter server library and add the same flag while compiling your application.
+
+If stats is enabled, an additional TableGroup configuration parameter must be set
+
+>   std::string stats_path;
+
+It defines the path where the statistics will be output to.
+
+After that, system stats will be automatically collected.
+
+### Instrumentation API
+
+The system provides a set of APIs for collecting additional (optional) application statistics.
+
+An application program may have several phases and the instrumentation API may count time for them.
+
+1. Data loading phase.
+
+> STATS_APP_LOAD_DATA_BEGIN()
+
+Start timing the data loading phase.
+
+> STATS_APP_LOAD_DATA_END()
+
+End timing the data loading phase.
+
+2. Initialization Phase
+
+> STATS_APP_INIT_BEGIN()
+
+> STATS_APP_INIT_END() 
+
+3. Bootstrap phase
+
+The application may execute some code before iterative computation solely for the purpose of speeding up parameter server execution. For example, in LDA, we may asynchronously fetch the parameters just to register callbacks.
+
+> STATS_APP_BOOTSTRAP_BEGIN() 
+
+> STATS_APP_BOOTSTRAP_END() 
+
+4. Iterative computation phase
+
+Time is accumulated.
+
+> STATS_APP_ACCUM_COMP_BEGIN() 
+
+> STATS_APP_ACCUM_COMP_END() 
+
+5. Objective function computation phase
+
+Time is accumulated.
+
+> STATS_APP_ACCUM_OBJ_COMP_BEGIN() 
+
+> STATS_APP_ACCUM_OBJ_COMP_END()
+
 # Single-Machine Parameter Server
