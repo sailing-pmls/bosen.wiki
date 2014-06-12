@@ -80,5 +80,11 @@ Initialize a table from an existing snapshot of the specified _resume_clock_. If
 
 The absolute path to save and retrieve snapshots.
 
+### Recovery From Failure
+
+Failure recovery can be readily done by taking snapshots at regular intervals and restart the parameter server using the saved snapshots.
+
+However, it requires users to detect failures, kill failed parameter server instances and restart the parameter server by themselves.
+
 ## Instrumentation
 # Single-Machine Parameter Server
