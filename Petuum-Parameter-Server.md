@@ -1,7 +1,7 @@
 # General Description
 The Petuum Parameter Server is a distributed key-value store. It supports the classic BSP consistency model and the novel SSP consistency model. One may also choose to use the SSPPush model which communicates writes more aggressively with SSP for worst case guarantee.
 
-# Essential Parameter Server Configuration
+# Core Parameter Server Configuration
 
 ## Thread IDs
 
@@ -34,22 +34,21 @@ List of server thread IDs.
 Map Server ID to HostInfo.
 
 ## Local Configuration
-  int32_t num_local_server_threads;
+>   int32_t num_local_server_threads;
 
-  int32_t num_local_app_threads;
+>   int32_t num_local_app_threads;
 
-  int32_t num_local_bg_threads;
+>   int32_t num_local_bg_threads;
 
-  int32_t client_id;
+>   int32_t client_id;
 
-  bool aggressive_clock;
+>   bool aggressive_clock;
 
-  ConsistencyModel consistency_model;
+>   ConsistencyModel consistency_model;
 
-  int32_t aggressive_cpu;
+>   int32_t aggressive_cpu;
 
-  // In Async+pushing,
-  int32_t server_ring_size;
+>   int32_t server_ring_size;
 
 
 # Table Configuration
@@ -57,6 +56,29 @@ Map Server ID to HostInfo.
 # Link to Parameter Server Library
 # Parameter Server API
 ## **TableGroup** API
+
 ## **Table** API
+
 ## Snapshot API
+
+The snapshot API allows applications to take snapshot of the parameters stored in the parameter server and store them into a persistent key-value store (LevelDB) at pre-defined clock intervals. Such a feature can be used for recovering parameter server execution from failure or offline analysis of the model.
+
+### Snapshot Configuration
+>   int32_t snapshot_clock;
+
+Determines how frequent a snapshot is taken in terms of number of clocks. A snapshot is taken at clocks _snapshot_clock_, _snapshot_clock_ * 2, _snapshot_clock_ * 3, ...
+
+Set this parameter to zero or negative turns off snapshot taking.
+
+Note that taking snapshot is very expensive, so it shouldn't be taken more frequently than once per hour.
+
+>   int32_t resume_clock;
+
+Initialize a table from an existing snapshot of the specified _resume_clock_. If an snapshot has been taken using the parameter above, it can be loaded into a table when the table is created. Set this parameter to zero or negative disables loading snapshot.
+
+>   std::string snapshot_dir;
+
+The absolute path to save and retrieve snapshots.
+
+## Instrumentation
 # Single-Machine Parameter Server
