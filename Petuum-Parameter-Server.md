@@ -52,7 +52,7 @@ Map Server ID to HostInfo.
 
 
 # Table Configuration
-# Installaiton
+# Installation
 # Link to Parameter Server Library
 # Parameter Server API
 ## **TableGroup** API
