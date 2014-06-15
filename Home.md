@@ -17,6 +17,6 @@ Petuum comes from "perpetuum mobile," which is a musical style characterized by 
 
 # Table of Contents
 
-1. Installation
+1. [Installation](Installation)
 2. Application: Latent Dirichlet Allocation (topic modeling)
 3. Application: Least-squares Matrix Factorization (collaborative filtering)
