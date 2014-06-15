@@ -1,3 +1,13 @@
+# Table of Contents
+
+1. [Installation](Installation)
+2. App: Latent Dirichlet Allocation (topic modeling)
+3. App: Least-squares Matrix Factorization (collaborative filtering)
+4. App: LASSO regression
+5. App: Deep Neural Network
+6. API: Parameter Server
+7. API: STRADS Scheduler
+
 # Introduction to Petuum
 
 Petuum is a distributed machine learning framework. It takes care of the difficult system "plumbing work", allowing you to focus on the ML. Petuum runs efficiently at scale on research clusters and cloud compute like Amazon EC2 and Google GCE.
@@ -16,13 +26,3 @@ In addition to distributed ML programming tools, Petuum comes with a library of 
 ### What does "Petuum" mean?
 
 Petuum comes from "perpetuum mobile," which is a musical style characterized by a continuous steady stream of notes. Paganini's Moto Perpetuo is an excellent example. It is our goal to build a system that runs efficiently and reliably -- in perpetual motion.
-
-# Table of Contents
-
-1. [Installation](Installation)
-2. App: Latent Dirichlet Allocation (topic modeling)
-3. App: Least-squares Matrix Factorization (collaborative filtering)
-4. App: LASSO regression
-5. App: Deep Neural Network
-6. API: Parameter Server
-7. API: STRADS Scheduler
