@@ -1,6 +1,6 @@
 # Table of Contents
 
-1. [[Introduction|wiki#Introduction to Petuum]]
+1. [[Introduction|wiki#introduction-to-petuum]]
 2. [[Installing Petuum|Installation]]
 3. ML Applications
   1. Latent Dirichlet Allocation (topic modeling)
