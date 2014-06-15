@@ -5,7 +5,7 @@
 3. App: Least-squares Matrix Factorization (collaborative filtering)
 4. App: LASSO regression
 5. App: Deep Neural Network
-6. API: Parameter Server
+6. [API: Parameter Server](Petuum-Parameter-Server)
 7. API: STRADS Scheduler
 
 # Introduction to Petuum
