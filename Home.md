@@ -7,8 +7,9 @@
   3. LASSO regression
   4. Deep Neural Network
 3. Programming API
-  1. [[Parameter Server|Petuum-Parameter-Server]]
-  2. STRADS Scheduler
+  1. Code templates and getting started
+  2. [[Parameter Server|Petuum-Parameter-Server]]
+  3. STRADS Scheduler
 
 # Introduction to Petuum
 
