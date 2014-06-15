@@ -1,13 +1,12 @@
 # Table of Contents
 
-1. [[Introduction|#introduction-to-petuum]]
-2. [[Installing Petuum|Installation]]
-3. ML Applications
+1. [[Installing Petuum|Installation]]
+2. ML Applications
   1. Latent Dirichlet Allocation (topic modeling)
   2. [[Least-squares Matrix Factorization (collaborative filtering)|ML-App:-Matrix-Factorization]]
   3. LASSO regression
   4. Deep Neural Network
-4. Programming API
+3. Programming API
   1. Code templates and getting started
   2. [[Parameter Server|Petuum-Parameter-Server]]
   3. STRADS Scheduler
