@@ -13,6 +13,8 @@ In addition to distributed ML programming tools, Petuum comes with a library of 
 * LASSO regression
 * Deep Neural Network
 
+## What does "Petuum" mean?
+
 Petuum comes from "perpetuum mobile," which is a musical style characterized by a continuous steady stream of notes. Paganini's Moto Perpetuo is an excellent example. It is our goal to build a system that runs efficiently and reliably -- in perpetual motion.
 
 # Table of Contents
