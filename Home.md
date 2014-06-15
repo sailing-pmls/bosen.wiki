@@ -1,7 +1,7 @@
 # Table of Contents
 
 1. [[Installing Petuum|Installation]]
-2. ML App: Latent Dirichlet Allocation (topic modeling)
+  2. ML App: Latent Dirichlet Allocation (topic modeling)
 3. [[ML App: Least-squares Matrix Factorization (collaborative filtering)|ML-App:-Matrix-Factorization]]
 4. ML App: LASSO regression
 5. ML App: Deep Neural Network
