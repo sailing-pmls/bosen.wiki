@@ -1,12 +1,14 @@
 # Table of Contents
 
 1. [[Installing Petuum|Installation]]
-  2. ML App: Latent Dirichlet Allocation (topic modeling)
-3. [[ML App: Least-squares Matrix Factorization (collaborative filtering)|ML-App:-Matrix-Factorization]]
-4. ML App: LASSO regression
-5. ML App: Deep Neural Network
-6. [[API: Parameter Server|Petuum-Parameter-Server]]
-7. API: STRADS Scheduler
+2. ML Applications
+  1. Latent Dirichlet Allocation (topic modeling)
+  2. [[Least-squares Matrix Factorization (collaborative filtering)|ML-App:-Matrix-Factorization]]
+  3. LASSO regression
+  4. Deep Neural Network
+3. Programming API
+  1. [[Parameter Server|Petuum-Parameter-Server]]
+  2. STRADS Scheduler
 
 # Introduction to Petuum
 
