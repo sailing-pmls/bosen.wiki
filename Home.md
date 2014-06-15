@@ -8,9 +8,9 @@ ML programs are built around update functions that are iterated repeatedly until
 
 In addition to distributed ML programming tools, Petuum comes with a library of distributed ML algorithms that not only serve to demo Petuum’s capabilities, but can also be used at massive scale for real Big Data analytics. All programs are implemented on top of the Petuum framework for speed and scalability. Currently, the library includes (and will be steadily enriched):
 
-Latent Dirichlet Allocation (a.k.a Topic Modeling)
-Least-squares Matrix Factorization (a.k.a Collaborative Filtering)
-LASSO regression
-Deep Neural Network
+* Latent Dirichlet Allocation (a.k.a Topic Modeling)
+* Least-squares Matrix Factorization (a.k.a Collaborative Filtering)
+* LASSO regression
+* Deep Neural Network
 
 Petuum comes from "perpetuum mobile," which is a musical style characterized by a continuous steady stream of notes. Paganini's Moto Perpetuo is an excellent example. It is our goal to build a system that runs efficiently and reliably -- in perpetual motion.
