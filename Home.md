@@ -1,6 +1,6 @@
 # Table of Contents
 
-1. [Installation](Installation)
+1. [Installing Petuum](Installation)
 2. App: Latent Dirichlet Allocation (topic modeling)
 3. App: Least-squares Matrix Factorization (collaborative filtering)
 4. App: LASSO regression
