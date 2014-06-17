@@ -7,9 +7,8 @@
   3. [[Lasso regression, Logistic regression, Support Vector Machines|ML-App:-Lasso,-LR,-SVM]]
   4. [[Deep Neural Network|ML-App:-Deep-Neural-Network]]
 3. Programming API
-  1. Code templates and getting started
-  2. [[Parameter Server|Petuum-Parameter-Server]]
-  3. [[STRADS Scheduler|Petuum-STRADS-Scheduler]]
+  1. [[Parameter Server|Petuum-Parameter-Server]]
+  2. [[STRADS Scheduler|Petuum-STRADS-Scheduler]]
 
 # Introduction to Petuum
 
