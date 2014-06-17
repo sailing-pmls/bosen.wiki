@@ -4,7 +4,7 @@
 2. [[ML Applications|ML-Applications]]
   1. [[Latent Dirichlet Allocation (topic modeling)|ML-App:-LDA]]
   2. [[Least-squares Matrix Factorization (collaborative filtering)|ML-App:-Matrix-Factorization]]
-  3. LASSO regression
+  3. LASSO regression, Logistic regression, Support Vector Machines
   4. Deep Neural Network
 3. Programming API
   1. Code templates and getting started
