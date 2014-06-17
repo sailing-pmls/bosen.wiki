@@ -6,7 +6,7 @@
   2. [[Least-squares Matrix Factorization (collaborative filtering)|ML-App:-Matrix-Factorization]]
   3. [[Lasso regression, Logistic regression, Support Vector Machines|ML-App:-Lasso,-LR,-SVM]]
   4. [[Deep Neural Network|ML-App:-Deep-Neural-Network]]
-3. Programming API
+3. [[Programming API|Petuum-Programming-API]]
   1. [[Parameter Server|Petuum-Parameter-Server]]
   2. [[STRADS Scheduler|Petuum-STRADS-Scheduler]]
 
