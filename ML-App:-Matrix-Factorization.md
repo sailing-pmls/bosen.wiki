@@ -12,8 +12,6 @@ X(i,j) = L(i,1)*R(1,i) + L(i,2)*R(2,i) + ... + L(i,K)*R(K,i)
 
 The MF app can be found in `apps/matrixfact/`. After building the main Petuum libraries, just run the following commands to build the MF app:
 
-`
-cd apps/matrixfact/
-make
-`
+>cd apps/matrixfact/
+>make
 
