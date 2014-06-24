@@ -1,3 +1,13 @@
-# Matrix Factorization
+# Least-squares Matrix Factorization
 
-## Compiling
+Given an input matrix X (with some missing entries), the Matrix Factorization app (MF for short) learns two matrices L and R such that L*R is approximately equal to X (except where an element of X is missing).
+
+If X is N-by-M, then L will be N-by-K and R will be K-by-M. Here, K is a user-supplied parameter (the “rank”) that controls the accuracy of the factorization. Higher values of K usually result in a more accurate factorization, but at the cost of additional computation.
+
+MF is commonly used to perform Collaborative Filtering, where X represents the known relationships between two categories of things - for example, X(i,j) = v might mean that “person i gave product j rating v”. Because we might not know all possible relationships in X, we can use MF to predict the unknown relationships. Specifically, we can predict any missing entry X(i,j), using the learnt matrices L and R:
+
+X(i,j) = L(i,1)*R(1,i) + L(i,2)*R(2,i) + … + L(i,K)*R(K,i)
+
+# Compiling
+
+The MF app can be found in `apps/matrixfact/`
