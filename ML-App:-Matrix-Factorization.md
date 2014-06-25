@@ -41,3 +41,41 @@ In both files, you should see that lines 1-3 are similar, lines 4-6 are similar,
 1.29682 -0.362354 0.602023
 1.29682 -0.362354 0.602023
 ```
+
+You won’t see the exact same numeric values in different runs --- that is expected behavior, since the algorithm is randomized and there can be multiple ways to factorize `X = L*R`. All you need to confirm is that each group of 3 lines is similar.
+
+# Input data
+
+## Format
+
+The MF app takes a sparse matrix as input:
+
+```
+row_0 col_0 value_0
+row_1 col_1 value_1
+row_2 col_2 value_2
+...
+```
+
+This says that the matrix has elements `(row_0,col_0) = value_0`, `(row_1,col_1) = value_1`, and so on. If a matrix element is not explicitly specified, it is treated as a missing value - this is NOT the same as a zero value. In the Collaborative Filtering task, missing values are those that you want to predict, e.g. “How much will user x like product y?”
+
+## Creating synthetic data
+
+If you want to test larger matrices, we provide a synthetic data generator in the `sampledata/` subdirectory (requires python 2.7+). To see the instructions, run
+
+```
+cd sampledata
+python make_synth_data.py
+```
+
+For example, you can create a 1000-by-1000 matrix `data` by running
+
+```
+python make_synth_data.py 10 100 0.1 data
+```
+
+Please see the instructions for a detailed description of each argument.
+
+# Running the app
+
+## Dealing with large data
