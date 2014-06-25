@@ -113,7 +113,7 @@ Our MF app runs in the background, and outputs progress to stdout. If you need t
 scripts/kill_matrixfact.sh <petuum_ps_hostfile>
 ```
 
-# Handling large data
+# Handling large input data
 
 By default, the MF app loads the whole input matrix into memory for maximum speed. If memory is limited, you can make the MF app read the matrix off disk. This requires that you run a preprocessing script; run the following command for instructions:
 
@@ -146,4 +146,18 @@ python scripts/matrixfact_data_partitioner.py 9 sampledata/9x9_3blocks sampledat
 
 where we have used `<entries-per-block> = 9`.
 
+# Experimental features
+
+The following features are experimental, and provide additional functionality at the cost of performance.
+
+## Snapshots and failure recovery
+
+The MF app supports snapshots and failure recovery via these experimental `"additional options"`:
+* `--ps_snapshot_dir x`: save and load snapshots to/from directory `x` (please make sure `x` already exists!)
+* `--ps_snapshot_clock x`: take snapshots every `x` iterations
+* `--ps_resume_clock x`: if specified, resume from iteration `x` (note: if `--staleness s` is specified, then we resume from iteration `x-s` instead)
+
+**NOTE:** if you want to start a fresh run without resuming from an existing snapshot, you should wipe the contents of `--ps_snapshot_dir`.
+
+## Single-machine version with out-of-core support
 
