@@ -119,7 +119,7 @@ The MF app outputs the two factor matrices `L`, `R` to `<output_prefix>.L`, `<ou
 
 # Handling large input data
 
-By default, the MF app loads the whole input matrix into memory for maximum speed. If memory is limited, you can make the MF app read the matrix off disk. This requires that you run a preprocessing script; run the following command for instructions:
+By default, the MF app loads the whole input matrix into memory for maximum speed. If memory is limited, you can make the MF app read the matrix off disk. This requires some preprocessing; run the following command for instructions:
 
 ```
 python scripts/matrixfact_data_partitioner.py
