@@ -156,7 +156,7 @@ The following features are experimental. They provide additional functionality, 
 
 ## Snapshots and failure recovery
 
-The MF app supports snapshots and failure recovery via these experimental `"additional options"`:
+The MF app supports snapshots and failure recovery via the following `"additional options"`:
 * `--ps_snapshot_dir x`: save and load snapshots to/from directory `x` (please make sure `x` already exists!)
 * `--ps_snapshot_clock x`: take snapshots every `x` iterations
 * `--ps_resume_clock x`: if specified, resume from iteration `x` (note: if `--staleness s` is specified, then we resume from iteration `x-s` instead)
