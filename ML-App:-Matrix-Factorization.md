@@ -12,7 +12,7 @@ Our MF app uses the Stochastic Gradient Descent (SGD) algorithm to learn the mat
 
 # Quick start
 
-The MF app can be found in `apps/matrixfact/`. **From this point on, all instructions will assume your starting directory is `apps/matrixfact/`.** After building the main Petuum libraries, just run the following commands to build the MF app:
+The MF app can be found in `apps/matrixfact/`. **From this point on, all instructions will assume your starting directory is `apps/matrixfact/`.** After building the main Petuum libraries (as explained earlier in this manual), run the following commands to build the MF app:
 
 ```
 cd apps/matrixfact/
