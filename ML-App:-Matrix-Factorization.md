@@ -100,7 +100,7 @@ The final argument, `"additional options"`, is an optional quote-enclosed string
 For example, to use staleness 5 and lambda 0.1 in the Quick Start example, run
 
 ```
-scripts/run_matrixfact.sh sampledata/9x9_3blocks 3 100 mf_output localserver 4 "--staleness 5 --lambda 0.1"
+scripts/run_matrixfact.sh sampledata/9x9_3blocks 3 100 mf_output scripts/localserver 4 "--staleness 5 --lambda 0.1"
 ```
 
 ## Terminating the MF app
@@ -139,7 +139,7 @@ Note that the total number of blocks must be larger than the total number of wor
 Once you have created `<output-offsets-file>`, you just need to provide it to the MF app using `"--offsetsfile <output-offsets-file>"`. As an example, please try the following command:
 
 ```
-scripts/run_matrixfact.sh sampledata/9x9_3blocks 3 100 mf_output localserver 4 "--offsetsfile sampledata/9x9_3blocks.offsets"
+scripts/run_matrixfact.sh sampledata/9x9_3blocks 3 100 mf_output scripts/localserver 4 "--offsetsfile sampledata/9x9_3blocks.offsets"
 ```
 
 We provide the file `sampledata/9x9_3blocks.offsets`, but you can also generate it yourself by running
@@ -160,6 +160,19 @@ The MF app supports snapshots and failure recovery via the following `"additiona
 * `--ps_snapshot_dir x`: save and load snapshots to/from directory `x` (please make sure `x` already exists!)
 * `--ps_snapshot_clock x`: take snapshots every `x` iterations
 * `--ps_resume_clock x`: if specified, resume from iteration `x` (note: if `--staleness s` is specified, then we resume from iteration `x-s` instead)
+
+You can try this with the Quick Start example:
+
+```
+mkdir snap
+scripts/run_matrixfact.sh sampledata/9x9_3blocks 3 100 mf_output scripts/localserver 4 "--ps_snapshot_dir snap --ps_snapshot_clock 10"
+```
+
+This takes snapshots every 10th iteration. To resume from iteration 50, run
+
+```
+scripts/run_matrixfact.sh sampledata/9x9_3blocks 3 100 mf_output scripts/localserver 4 "--ps_snapshot_dir snap --ps_snapshot_clock 10 --ps_resume_clock 50"
+```
 
 **NOTE:** if you want to start a fresh run without resuming from an existing snapshot, you should wipe the contents of `--ps_snapshot_dir`.
 
