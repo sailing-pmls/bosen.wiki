@@ -12,18 +12,16 @@ Our MF app uses the Stochastic Gradient Descent (SGD) algorithm to learn the mat
 
 # Quick start
 
-The MF app can be found in `apps/matrixfact/`. **From this point on, all instructions will assume your starting directory is `apps/matrixfact/`.** After building the main Petuum libraries (as explained earlier in this manual), run the following commands to build the MF app:
+The MF app can be found in `apps/matrixfact/`. **From this point on, all instructions will assume you are in `apps/matrixfact/`.** After building the main Petuum libraries (as explained earlier in this manual), you can build the MF app from `apps/matrixfact` by running
 
 ```
-cd apps/matrixfact/
 make
 ```
 
 This will put the MF binary in the subdirectory `bin/`. You can test that the app works on the local machine (with 4 worker threads) using:
 
 ```
-cd scripts
-run_matrixfact.sh ../sampledata/9x9_3blocks 3 100 mf_output localserver 4
+scripts/run_matrixfact.sh sampledata/9x9_3blocks 3 100 mf_output scripts/localserver 4
 ```
 
 You should get 2 output files:
@@ -66,31 +64,29 @@ This says that the matrix has elements `(row_0,col_0) = value_0`, `(row_1,col_1)
 If you want to test larger matrices, we provide a synthetic data generator in the `sampledata/` subdirectory (this requires python 2.7+). To see the instructions, run
 
 ```
-cd sampledata
-python make_synth_data.py
+python sampledata/make_synth_data.py
 ```
 
 For example, you can create a 1000-by-1000 matrix `data` by running
 
 ```
-python make_synth_data.py 10 100 0.1 data
+python sampledata/make_synth_data.py 10 100 0.1 data
 ```
 
 Please see the instructions for a detailed description of each argument.
 
 # Running the Matrix Factorization application
 
-To see the basic instructions for the MF app, run
+To see the instructions for the MF app, run
 
 ```
-cd scripts
-./run_matrixfact.sh
+scripts/run_matrixfact.sh
 ```
 
-You'll see that the basic syntax is
+The basic syntax is
 
 ```
-./run_matrixfact.sh <datafile> <K> <iters> <output_prefix> <petuum_ps_hostfile> <client_worker_threads> "additional options"
+scripts/run_matrixfact.sh <datafile> <K> <iters> <output_prefix> <petuum_ps_hostfile> <client_worker_threads> "additional options"
 ```
 
 An explanation of each argument:
@@ -101,17 +97,24 @@ An explanation of each argument:
 * `<petuum_ps_hostfile>`: Petuum server configuration file, as described earlier in this manual
 * `<client_worker_threads>`: how many worker threads to use on each machine
 
-The final argument, `"additional options"`, is an optional quote-enclosed string of the form `"--opt1 x --opt2 y ..."`, and can be omitted. This is used to pass in the following optional arguments:
+The final argument, `"additional options"`, is an optional quote-enclosed string of the form `"--opt1 x --opt2 y ..."` (you may omit this if you wish). This is used to pass in the following optional arguments:
 * `--staleness x`: turn on Stale Synchronous Parallel (SSP) consistency at staleness level `x`; often improves performance when using many machines
 * `--lambda x`: sets the L2 regularization strength to `x`; default is 0
 * `--offsetsfile x`: used to provide an "offsets file" for limited-memory situations; see the following section for details
 * `--init_step_size x`, `--step_size_offset y`, `--step_size_pow z`: used to control the SGD step size. The step size at iteration `t` is `x * (y+t)^(-z)`. Default values are `x=0.5`, `y=100`, `z=0.5`.
 
-To terminate a hung MF app, just run
+For example, to use staleness 5 and lambda 0.1 in the Quick Start example, run
 
 ```
-cd scripts
-./kill_matrixfact.sh <petuum_ps_hostfile>
+scripts/run_matrixfact.sh ../sampledata/9x9_3blocks 3 100 mf_output localserver 4 "--staleness 5 --lambda 0.1"
+```
+
+## Terminating the MF app
+
+Our MF app runs in the background, while outputting progress to stdout. If you need to terminate the app for any reason, just run
+
+```
+scripts/kill_matrixfact.sh <petuum_ps_hostfile>
 ```
 
 ## Dealing with large data
