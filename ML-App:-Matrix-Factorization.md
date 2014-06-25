@@ -19,7 +19,7 @@ cd apps/matrixfact/
 make
 ```
 
-This will put the MF binary in the subdirectory `bin/`. You can test that the app works on one machine (with 4 worker threads) using:
+This will put the MF binary in the subdirectory `bin/`. You can test that the app works on the local machine (with 4 worker threads) using:
 
 ```
 cd scripts
