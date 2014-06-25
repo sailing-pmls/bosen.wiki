@@ -190,7 +190,7 @@ The syntax is almost identical to the regular MF app:
 scripts/run_matrixfact_sn.sh <datafile> <K> <iters> <output_prefix> <ps_row_in_memory_limit> <client_worker_threads> "additional options"
 ```
 
-In place of `<petuum_ps_hostfile>`, you instead provide an integer `<ps_row_in_memory_limit>` that controls how many rows of `L`, `R` can be cached in memory. For example, if `<ps_row_in_memory_limit> = 5`, then at most 5 rows of `L` and 5 rows of `R` can be cached in memory, while the rest will be stored on disk.
+In place of `<petuum_ps_hostfile>`, you instead provide an integer `<ps_row_in_memory_limit>` that controls how many rows of `L`, `R` can be cached in memory. For example, if `<ps_row_in_memory_limit> = 5`, then at most 5 rows of `L` and 5 rows of `R` can be cached in memory, while the full matrices are stored on disk.
 
 Here is an example based off the Quick Start:
 
