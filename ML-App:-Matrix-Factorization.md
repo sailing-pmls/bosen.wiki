@@ -107,7 +107,7 @@ scripts/run_matrixfact.sh sampledata/9x9_3blocks 3 100 mf_output localserver 4 "
 
 ## Terminating the MF app
 
-Our MF app runs in the background, and outputs progress to stdout. If you need to terminate the app for any reason, just run
+The MF app runs in the background, and outputs its progress to stdout. If you need to terminate the app before it finishes, just run
 
 ```
 scripts/kill_matrixfact.sh <petuum_ps_hostfile>
