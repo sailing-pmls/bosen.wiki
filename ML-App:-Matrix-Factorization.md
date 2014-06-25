@@ -107,4 +107,11 @@ The final argument, `"additional options"`, is an optional quote-enclosed string
 * `--offsetsfile x`: used to provide an "offsets file" for limited-memory situations; see the following section for details
 * `--init_step_size x`, `--step_size_offset y`, `--step_size_pow z`: used to control the SGD step size. The step size at iteration `t` is `x * (y+t)^(-z)`. Default values are `x=0.5`, `y=100`, `z=0.5`.
 
+To terminate a hung MF app, just run
+
+```
+cd scripts
+./kill_matrixfact.sh <petuum_ps_hostfile>
+```
+
 ## Dealing with large data
