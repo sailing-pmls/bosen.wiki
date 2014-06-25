@@ -1,3 +1,4 @@
 # ML Applications
 
-All apps live in apps/app_name
+All Petuum ML applications can be found in apps/:
+
