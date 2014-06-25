@@ -94,7 +94,7 @@ scripts/run_matrixfact.sh <datafile> <K> <iters> <output_prefix> <petuum_ps_host
 The final argument, `"additional options"`, is an optional quote-enclosed string of the form `"--opt1 x --opt2 y ..."` (you may omit this if you wish). This is used to pass in the following optional arguments:
 * `--staleness x`: turn on Stale Synchronous Parallel (SSP) consistency at staleness level `x`; often improves performance when using many machines
 * `--lambda x`: sets the L2 regularization strength to `x`; default is 0
-* `--offsetsfile x`: used to provide an "offsets file" for limited-memory situations; see the following section for details
+* `--offsetsfile x`: used to provide an "offsets file" for limited-memory situations; this will be explained in a later section
 * `--init_step_size x`, `--step_size_offset y`, `--step_size_pow z`: used to control the SGD step size. The step size at iteration `t` is `x * (y+t)^(-z)`. Default values are `x=0.5`, `y=100`, `z=0.5`.
 
 For example, to use staleness 5 and lambda 0.1 in the Quick Start example, run
@@ -110,6 +110,12 @@ The MF app runs in the background, and outputs its progress to stdout. If you ne
 ```
 scripts/kill_matrixfact.sh <petuum_ps_hostfile>
 ```
+
+# Output format
+
+The MF app outputs the two factor matrices `L`, `R` to `<output_prefix>.L`, `<output_prefix>.R`. These are whitespace-separated arrays of floating-point values:
+* `<output_path>.L` will contain N lines, with K numbers on each line
+* `<output_path>.R` will contain M lines, with K numbers on each line (it is the transpose of R)
 
 # Handling large input data
 
