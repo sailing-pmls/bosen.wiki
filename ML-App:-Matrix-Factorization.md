@@ -102,7 +102,7 @@ The final argument, `"additional options"`, is an optional quote-enclosed string
 For example, to use staleness 5 and lambda 0.1 in the Quick Start example, run
 
 ```
-./scripts/run_matrixfact.sh sampledata/9x9_3blocks 3 100 mf_output localserver 4 "--staleness 5 --lambda 0.1"
+scripts/run_matrixfact.sh sampledata/9x9_3blocks 3 100 mf_output localserver 4 "--staleness 5 --lambda 0.1"
 ```
 
 ## Terminating the MF app
