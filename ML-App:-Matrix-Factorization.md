@@ -200,7 +200,7 @@ scripts/run_matrixfact_sn.sh sampledata/9x9_3blocks 3 100 mf_output 6 4
 
 In this example, we have only allowed 6 (out of 9) rows of `L`, `R` to be held in memory.
 
-**Note 1:** The single machine MF creates temporary directories XXX to store the rows of `L`, `R`. You must manually delete these directories before starting a new run.
+**Note 1:** The single machine MF creates temporary directories `<output_prefix>.temp.*` in order to store `L`, `R` on disk. **You must manually delete these directories before starting a new run.**
 
 **Note 2:** The single machine MF also supports `--offsetsfile`, so that both the input matrix and the factors `L`, `R` are kept on disk.
 
