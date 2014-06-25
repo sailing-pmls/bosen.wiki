@@ -152,7 +152,7 @@ where we have used `<entries-per-block> = 9`.
 
 # Experimental features
 
-The following features are experimental, and provide additional functionality at the cost of performance.
+The following features are experimental. They provide additional functionality, but may reduce performance.
 
 ## Snapshots and failure recovery
 
