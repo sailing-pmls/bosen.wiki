@@ -8,6 +8,8 @@ MF is commonly used to perform Collaborative Filtering, where `X` represents the
 
 `X(i,j) = L(i,1)*R(1,i) + L(i,2)*R(2,i) + ... + L(i,K)*R(K,i)`
 
+Our MF app uses the Stochastic Gradient Descent (SGD) algorithm to learn the matrices `L` and `R`.
+
 # Quick start
 
 The MF app can be found in `apps/matrixfact/`. **From this point on, all instructions will assume your starting directory is `apps/matrixfact/`.** After building the main Petuum libraries, just run the following commands to build the MF app:
@@ -90,5 +92,20 @@ You'll see that the basic syntax is
 ```
 ./run_matrixfact.sh <datafile> <K> <iters> <output_prefix> <petuum_ps_hostfile> <client_worker_threads> "additional options"
 ```
+
+An explanation of each argument:
+* `<datafile>`: path to input data file
+* `<K>`: factorization rank
+* `<iters>`: number of iterations to run; one iteration = touch every matrix element once
+* `<output_prefix>`: the factor matrices L and R will be written to `<output_prefix>.L`, `<output_prefix>.R`
+* `<petuum_ps_hostfile>`: Petuum server configuration file, as described earlier in this manual
+* `<client_worker_threads>`: how many worker threads to use on each machine
+
+The final argument, `"additional options"`, is a quote-enclosed string of the form `"--opt1 x --opt2 y ..."`. This is used to pass in the following optional arguments:
+* `--lambda x`: sets the L2 regularization strength to `x`; default is 0
+* `--offsetsfile x`: used to provide an "offsets file" for limited-memory situations; see the following section for details
+* `--init_step_size x`, `--step_size_offset y`, `--step_size_pow z`: used to control the SGD step size. The step size at iteration `t` is `x * (y+t)^(-z)`. Default values are `x=0.5`, `y=100`, `z=0.5`.
+If you do not wish to use `"additional options"`, simply omit it.
+
 
 ## Dealing with large data
