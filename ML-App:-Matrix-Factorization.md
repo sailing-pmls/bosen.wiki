@@ -202,6 +202,6 @@ In this example, we have only allowed 6 (out of 9) rows of `L`, `R` to be held i
 
 **Note 1:** The single machine MF creates temporary directories `<output_prefix>.temp.*` in order to store `L`, `R` on disk. **You must manually delete these directories before starting a new run.**
 
-**Note 2:** The single machine MF also supports `--offsetsfile`, so that both the input matrix and the factors `L`, `R` are kept on disk.
+**Note 2:** The single machine MF also supports `--offsetsfile`. This way, you can keep both the input matrix and the factors `L`, `R` on disk, without worrying about memory limits.
 
 **Note 3:** The single machine MF does not support snapshots and recovery. `--ps_snapshot_clock` and `--ps_resume_clock` have absolutely no effect.
