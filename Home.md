@@ -1,4 +1,4 @@
-# Table of Contents
+# Contents
 
 1. [[Installing Petuum|Installation]]
 2. ML Applications
