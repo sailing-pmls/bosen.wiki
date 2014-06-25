@@ -1,6 +1,6 @@
 # Least-squares Matrix Factorization
 
-Given an input matrix `X` (with some missing entries), the Matrix Factorization app (MF for short) learns two matrices `L` and `R` such that `L*R` is approximately equal to `X` (except where an element of `X` is missing).
+Given an input matrix `X` (with some missing entries), the Matrix Factorization app (MF for short) learns two matrices `L` and `R` such that `L*R` is approximately equal to `X` (except where elements of `X` are missing).
 
 If `X` is N-by-M, then `L` will be N-by-K and `R` will be K-by-M. Here, K is a user-supplied parameter (the “rank”) that controls the accuracy of the factorization. Higher values of K usually result in a more accurate factorization, but at the cost of additional computation.
 
