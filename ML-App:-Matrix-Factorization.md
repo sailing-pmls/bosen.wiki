@@ -42,11 +42,9 @@ In both files, you should see that lines 1-3 are similar, lines 4-6 are similar,
 1.29682 -0.362354 0.602023
 ```
 
-You won’t see the exact same numeric values in different runs --- that is expected behavior, since the algorithm is randomized and there can be multiple ways to factorize `X = L*R`. All you need to confirm is that each group of 3 lines is similar.
+You won’t see the exact same numeric values in different runs --- that's expected behavior, since there are multiple ways to factorize `X = L*R`. All you need to confirm is that each group of 3 lines is similar.
 
-# Input data
-
-## Format
+# Input data format
 
 The MF app takes a sparse matrix as input:
 
@@ -61,7 +59,7 @@ This says that the matrix has elements `(row_0,col_0) = value_0`, `(row_1,col_1)
 
 ## Creating synthetic data
 
-If you want to test larger matrices, we provide a synthetic data generator in the `sampledata/` subdirectory (this requires python 2.7+). To see the instructions, run
+We provide a synthetic data generator for testing purposes (requires python 2.7+). To see the instructions, run
 
 ```
 python sampledata/make_synth_data.py
@@ -88,8 +86,6 @@ The basic syntax is
 ```
 scripts/run_matrixfact.sh <datafile> <K> <iters> <output_prefix> <petuum_ps_hostfile> <client_worker_threads> "additional options"
 ```
-
-An explanation of each argument:
 * `<datafile>`: path to input data file
 * `<K>`: factorization rank
 * `<iters>`: number of iterations to run; one iteration = touch every matrix element once
@@ -106,15 +102,48 @@ The final argument, `"additional options"`, is an optional quote-enclosed string
 For example, to use staleness 5 and lambda 0.1 in the Quick Start example, run
 
 ```
-scripts/run_matrixfact.sh ../sampledata/9x9_3blocks 3 100 mf_output localserver 4 "--staleness 5 --lambda 0.1"
+./scripts/run_matrixfact.sh sampledata/9x9_3blocks 3 100 mf_output localserver 4 "--staleness 5 --lambda 0.1"
 ```
 
 ## Terminating the MF app
 
-Our MF app runs in the background, while outputting progress to stdout. If you need to terminate the app for any reason, just run
+Our MF app runs in the background, and outputs progress to stdout. If you need to terminate the app for any reason, just run
 
 ```
 scripts/kill_matrixfact.sh <petuum_ps_hostfile>
 ```
 
-## Dealing with large data
+# Handling large data
+
+By default, the MF app loads the whole input matrix into memory for maximum speed. If memory is limited, you can make the MF app read the matrix off disk. This requires that you run a preprocessing script; run the following command for instructions:
+
+```
+python scripts/matrixfact_data_partitioner.py
+```
+
+The basic syntax is
+
+```
+python scripts/matrixfact_data_partitioner.py <entries-per-block> <input-matrix-file> <output-offsets-file>
+```
+* `<entries-per-block>`: number of matrix entries to assign to each block; we suggest 1000000 (1 million)
+* `<input-matrix-file>`: the input matrix file to be processed
+* `<output-offsets-file>`: the output offsets file
+
+Note that the total number of blocks must be larger than the total number of worker threads across all machines, or the MF app will fail.
+
+Once you have created `<output-offsets-file>`, you just need to provide it to the MF app using `"--offsetsfile <output-offsets-file>"`. As an example, please try the following command:
+
+```
+scripts/run_matrixfact.sh sampledata/9x9_3blocks 3 100 mf_output localserver 4 "--offsetsfile sampledata/9x9_3blocks.offsets"
+```
+
+We provide the file `sampledata/9x9_3blocks.offsets`, but you can also generate it yourself by running
+
+```
+python scripts/matrixfact_data_partitioner.py 9 sampledata/9x9_3blocks sampledata/9x9_3blocks.offsets
+```
+
+where we have used `<entries-per-block> = 9`.
+
+
