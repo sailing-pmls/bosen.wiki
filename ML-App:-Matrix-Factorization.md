@@ -44,7 +44,7 @@ In both files, you should see that lines 1-3 are similar, lines 4-6 are similar,
 
 You won’t see the exact same numeric values in different runs --- that's expected behavior, since there are multiple ways to factorize `X = L*R`. All you need to confirm is that each group of 3 lines is similar.
 
-# Input data format
+# Input matrix format
 
 The MF app takes a sparse matrix as input:
 
