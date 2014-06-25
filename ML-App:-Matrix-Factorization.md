@@ -176,5 +176,10 @@ scripts/run_matrixfact.sh sampledata/9x9_3blocks 3 100 mf_output scripts/localse
 
 **NOTE:** if you want to start a fresh run without resuming from an existing snapshot, you should wipe the contents of `--ps_snapshot_dir`.
 
-## Single-machine version with out-of-core support
+## Limited-memory single-machine MF (out-of-core Parameter Server)
 
+If you only have one machine with limited memory, you may wish to try the single-machine PS version of the MF app. This version has out-of-core support for the factor matrices `L`, `R`, meaning that it does not have to store them wholly in memory (at the expense of performance). To see the instructions, run
+
+```
+scripts/run_matrixfact_sn.sh
+```
