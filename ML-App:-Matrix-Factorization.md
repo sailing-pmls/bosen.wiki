@@ -59,7 +59,7 @@ This says that the matrix has elements `(row_0,col_0) = value_0`, `(row_1,col_1)
 
 ## Creating synthetic data
 
-We provide a synthetic data generator for testing purposes (requires python 2.7+). To see the instructions, run
+We provide a synthetic data generator for testing purposes (requires python 2.7+). To see detailed instructions, run
 
 ```
 python sampledata/make_synth_data.py
@@ -70,8 +70,6 @@ For example, you can create a 1000-by-1000 matrix `data` by running
 ```
 python sampledata/make_synth_data.py 10 100 0.1 data
 ```
-
-Please see the instructions for a detailed description of each argument.
 
 # Running the Matrix Factorization application
 
