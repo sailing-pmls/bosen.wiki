@@ -101,11 +101,11 @@ An explanation of each argument:
 * `<petuum_ps_hostfile>`: Petuum server configuration file, as described earlier in this manual
 * `<client_worker_threads>`: how many worker threads to use on each machine
 
-The final argument, `"additional options"`, is a quote-enclosed string of the form `"--opt1 x --opt2 y ..."`. This is used to pass in the following optional arguments:
+The final argument, `"additional options"`, is an optional quote-enclosed string of the form `"--opt1 x --opt2 y ..."`, and can be omitted. This is used to pass in the following optional arguments:
+* `--staleness x`: defaults to 0, which is Bulk Synchronous Parallel consistency. Values of `x>0` turn on Stale Synchronous Parallel consistency at staleness level `x`
+* `--rng_seed x`: sets the RNG seed
 * `--lambda x`: sets the L2 regularization strength to `x`; default is 0
 * `--offsetsfile x`: used to provide an "offsets file" for limited-memory situations; see the following section for details
 * `--init_step_size x`, `--step_size_offset y`, `--step_size_pow z`: used to control the SGD step size. The step size at iteration `t` is `x * (y+t)^(-z)`. Default values are `x=0.5`, `y=100`, `z=0.5`.
-If you do not wish to use `"additional options"`, simply omit it.
-
 
 ## Dealing with large data
