@@ -174,7 +174,7 @@ This takes snapshots every 10th iteration. To resume from iteration 50, run
 scripts/run_matrixfact.sh sampledata/9x9_3blocks 3 100 mf_output scripts/localserver 4 "--ps_snapshot_dir snap --ps_snapshot_clock 10 --ps_resume_clock 50"
 ```
 
-**NOTE:** if you want to start a fresh run without resuming from an existing snapshot, you should wipe the contents of `--ps_snapshot_dir`.
+**NOTE:** if you want to start a fresh run without resuming from an existing snapshot, you should delete everything inside `--ps_snapshot_dir`.
 
 ## Limited-memory single-machine MF (out-of-core Parameter Server)
 
@@ -183,3 +183,25 @@ If you only have one machine with limited memory, you may wish to try the single
 ```
 scripts/run_matrixfact_sn.sh
 ```
+
+The syntax is almost identical to the regular MF app:
+
+```
+scripts/run_matrixfact_sn.sh <datafile> <K> <iters> <output_prefix> <ps_row_in_memory_limit> <client_worker_threads> "additional options"
+```
+
+In place of `<petuum_ps_hostfile>`, you instead provide an integer `<ps_row_in_memory_limit>` that controls how many rows of `L`, `R` can be cached in memory. For example, if `<ps_row_in_memory_limit> = 5`, then at most 5 rows of `L` and 5 rows of `R` can be cached in memory, while the rest will be stored on disk.
+
+Here is an example based off the Quick Start:
+
+```
+scripts/run_matrixfact_sn.sh sampledata/9x9_3blocks 3 100 mf_output 6 4
+```
+
+In this example, we have only allowed 6 (out of 9) rows of `L`, `R` to be held in memory.
+
+**Note 1:** The single machine MF creates temporary directories XXX to store the rows of `L`, `R`. You must manually delete these directories before starting a new run.
+
+**Note 2:** The single machine MF also supports `--offsetsfile`, so that both the input matrix and the factors `L`, `R` are kept on disk.
+
+**Note 3:** The single machine MF does not support snapshots and recovery. `--ps_snapshot_clock` and `--ps_resume_clock` have absolutely no effect.
