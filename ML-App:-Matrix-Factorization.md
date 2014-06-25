@@ -8,7 +8,7 @@ MF is commonly used to perform Collaborative Filtering, where `X` represents the
 
 `X(i,j) = L(i,1)*R(1,i) + L(i,2)*R(2,i) + ... + L(i,K)*R(K,i)`
 
-Our MF app uses the Stochastic Gradient Descent (SGD) algorithm to learn the matrices `L`, `R`.
+Our MF app uses the Stochastic Gradient Descent (SGD) algorithm to learn the matrices `L`, `R`, with optional L2 regularization.
 
 # Quick start
 
