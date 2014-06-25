@@ -10,7 +10,7 @@ MF is commonly used to perform Collaborative Filtering, where `X` represents the
 
 # Quick start
 
-The MF app can be found in `apps/matrixfact/`. After building the main Petuum libraries, just run the following commands to build the MF app:
+The MF app can be found in `apps/matrixfact/`. **From this point on, all instructions will assume your starting directory is `apps/matrixfact/`.** After building the main Petuum libraries, just run the following commands to build the MF app:
 
 ```
 cd apps/matrixfact/
@@ -61,7 +61,7 @@ This says that the matrix has elements `(row_0,col_0) = value_0`, `(row_1,col_1)
 
 ## Creating synthetic data
 
-If you want to test larger matrices, we provide a synthetic data generator in the `sampledata/` subdirectory (requires python 2.7+). To see the instructions, run
+If you want to test larger matrices, we provide a synthetic data generator in the `sampledata/` subdirectory (this requires python 2.7+). To see the instructions, run
 
 ```
 cd sampledata
@@ -76,6 +76,19 @@ python make_synth_data.py 10 100 0.1 data
 
 Please see the instructions for a detailed description of each argument.
 
-# Running the app
+# Running the Matrix Factorization application
+
+To see the basic instructions for the MF app, run
+
+```
+cd scripts
+./run_matrixfact.sh
+```
+
+You'll see that the basic syntax is
+
+```
+./run_matrixfact.sh <datafile> <K> <iters> <output_prefix> <petuum_ps_hostfile> <client_worker_threads> "additional options"
+```
 
 ## Dealing with large data
