@@ -27,7 +27,7 @@ Petuum requires the following packages:
 * `libopenmpi-dev`
 * `libssl-dev`
 
-We provide commands for installing these packages on Ubuntu 14.04 and 12.04:
+We provide commands for installing these packages on 64-bit Ubuntu Desktop 14.04 and 12.04:
 
 ## Ubuntu 14.04
 
