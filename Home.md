@@ -14,7 +14,7 @@
 
 Petuum is a distributed machine learning framework. It takes care of the difficult system "plumbing work", allowing you to focus on the ML. Petuum runs efficiently at scale on research clusters and cloud compute like Amazon EC2 and Google GCE.
 
-Petuum provides essential distributed programming tools to tackle the challenges of running ML at scale:
+Petuum provides essential distributed programming tools to tackle ML at scale:
 
 * Big Data (many data samples)
 * Big Models (very large parameter and intermediate variable spaces)
