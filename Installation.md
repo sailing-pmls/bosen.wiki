@@ -98,3 +98,6 @@ If the machines do not have a shared filesystem, you need to upload your public 
 If you have a firewall, you must open the following ports on all machines:
 * SSH port: 22
 * Petuum apps: 9999 and 10000 by default (you can change these)
+
+# Cloud compute support
+Petuum should run in any Linux-based cloud environment that supports SSH. We recommend using Ubuntu 14.04 LTS 64-bit. If you wish to run Petuum on Amazon EC2, we recommend using the official Ubuntu 14.04 LTS 64-bit Amazon Machine Images provided by Canonical: http://cloud-images.ubuntu.com/releases/14.04/release/.
