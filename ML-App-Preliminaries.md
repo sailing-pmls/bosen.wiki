@@ -19,7 +19,7 @@ host work-machine-1.mycluster.com
 
 Each line in the server configuration file format specifies an ID (0, 1, 1000, 2000, etc.), the IP address of the machine assigned to that ID, and a port number (9999 or 10000). Every machine is assigned to one ID and one port, except for the first machine, which is assigned two IDs and two ports because it has a special role.
 
-# What if I want to run the ML apps on one machine?
+# What if I want to run the ML apps on just my local machine?
 
 Simply create this configuration file:
 
