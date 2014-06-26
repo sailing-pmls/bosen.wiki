@@ -100,7 +100,7 @@ If the machines do not have a shared filesystem, you need to upload your public 
 
 If your cluster doesn't have shared directories, you can still use Petuum, but you'll need to take the following extra steps:
 
-1. Ensure all machines are identically configured: they must be running the same Linux distro (with the same machine architecture, e.g. x86_64), and the packages described earlier must be installed on every machine. The machines need not have exactly identical hardware, but the Linux software environment must be the same. **Any differences in the `gcc` version or software package versions across machines will cause Petuum to fail.**
+1. Ensure all machines are identically configured: they must be running the same Linux distro (with the same machine architecture, e.g. x86_64), and the packages described earlier must be installed on every machine. The machines need not have exactly identical hardware, but the Linux software environment must be the same. **Petuum will fail if you have different versions of `gcc` or the needed software packages across different machines.**
 2. You need to copy or `git clone` Petuum onto every machine, **at exactly the same path** (e.g. /home/username/petuum). **You must compile Petuum and the Petuum apps separately on each machine.**
 3. When running Petuum apps, the input data and configuration files must be present on every machine, **at exactly the same path**
 
