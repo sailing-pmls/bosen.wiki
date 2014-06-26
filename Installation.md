@@ -93,3 +93,8 @@ If the machines do not have a shared filesystem, you need to upload your public 
 **Note:** Password-less authentication can fail if `~/.ssh/authorized_keys` does not have the correct permissions. To fix this, run `chmod 600 ~/.ssh/authorized_keys`.
 
 # Shared directories
+
+# Ports that must be open
+If you have a firewall, you should open the following ports:
+* SSH port: 22
+* Petuum apps: 9999 and 10000 by default (you can change these)
