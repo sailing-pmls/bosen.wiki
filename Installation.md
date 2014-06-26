@@ -4,6 +4,8 @@ Petuum has been tested on **64-bit Ubuntu Desktop 14.04 and 12.04** (available a
 
 We have also successfully tested Petuum on some versions of RedHat and CentOS. However, the commands provided in this manual for installing dependencies are specific to Ubuntu 14.04 and 12.04. They do not apply to RedHat/CentOS; you will need to know how to install them yourself.
 
+**Note:** Server versions of Ubuntu may require additional packages above those listed here, depending on your configuration.
+
 # Obtaining Petuum
 
 You can download Petuum as a zip file from GitHub: navigate to http://github.com/sailinglab/petuum, and click on the “Download Zip” link on the right.
