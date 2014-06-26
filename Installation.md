@@ -72,7 +72,7 @@ Again, this will take around 5-30 minutes to compile. In a later section, we’l
 
 # Setting up SSH password-less authentication
 
-Petuum uses `ssh` (and `mpirun`, which invokes `ssh`) to coordinate tasks on different machines. This requires password-less key-based authentication to all machines you are going to use (Petuum will fail if a password prompt appears).
+Petuum uses `ssh` (and `mpirun`, which invokes `ssh`) to coordinate tasks on different machines. This requires password-less key-based authentication on all machines you are going to use (Petuum will fail if a password prompt appears).
 
 If you don't already have an SSH key, generate one via
 
