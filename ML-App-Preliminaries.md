@@ -30,7 +30,7 @@ Simply create this configuration file:
 
 # Caution
 
-The Petuum apps that use the Parameter Server cannot be run on the same machines, unless you use server configuration files with different ports.
+Two Petuum apps that use the Parameter Server cannot be run simultaneously on the same machines, unless they are given separate Parameter Server configuration files with different ports.
 
 If you ever find that you cannot run an application - especially if you see error messages with a “Check failure stack trace” - the cause is likely another running (or hung) Petuum app that is using the same ports. In that case, you need to forcibly kill the offending app. Please see the individual app sections in this manual for instructions.
 
