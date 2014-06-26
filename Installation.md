@@ -95,6 +95,6 @@ If the machines do not have a shared filesystem, you need to upload your public 
 # Shared directories
 
 # Ports that must be open
-If you have a firewall, you should open the following ports:
+If you have a firewall, you must open the following ports on all machines:
 * SSH port: 22
 * Petuum apps: 9999 and 10000 by default (you can change these)
