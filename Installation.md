@@ -96,12 +96,13 @@ If the machines do not have a shared filesystem, you need to upload your public 
 
 # Shared directories
 
-**We highly recommend using Petuum in an cluster environment with a shared filesystem** (e.g. shared home directories). Provided all machines are identically configured and have the necessary packages/libraries, you only need to compile Petuum once, from one machine. The Petuum ML applications are all designed to work in this environment, as long as you put the input data and application configuration files in the shared filesystem.
+**We highly recommend using Petuum in an cluster environment with a shared filesystem** (e.g. shared home directories). Provided all machines are identically configured and have the necessary packages/libraries, you only need to compile Petuum (and any apps you want to use) once, from one machine. The Petuum ML applications are all designed to work in this environment, as long as the input data and configuration files are also available through the shared filesystem.
 
 If your cluster doesn't have shared directories, you can still use Petuum, but you'll need to take the following extra steps:
 
 1. Ensure all machines must be identically configured: they must be running the same Linux distro (with the same machine architecture, e.g. x86_64), and the packages described earlier must be installed on every machine. The machines need not have exactly identical hardware, but the Linux software environment must be the same.
-2. 
+2. You need to copy or `git clone` Petuum onto every machine, **at exactly the same path** (e.g. /home/username/petuum). **You must compile Petuum and the Petuum apps separately on each machine.**
+3. When running Petuum apps, the input data and configuration files must be present on every machine, **at exactly the same path**
 
 # Network ports to open
 If you have a firewall, you must open these ports on all machines:
