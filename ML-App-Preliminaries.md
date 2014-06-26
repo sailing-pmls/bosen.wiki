@@ -30,8 +30,8 @@ Simply create this configuration file:
 
 # Caution - Please Read!
 
-You cannot `crtl-c` to terminate a Parameter Server app, because they are invoked in the background via `ssh`. Each PS app comes with a kill script for this purpose; please see the individual app sections in this manual for instructions.
+**You cannot `crtl-c` to terminate a Parameter Server app**, because they are invoked in the background via `ssh`. Each PS app comes with a kill script for this purpose; please see the individual app sections in this manual for instructions.
 
-If you want to simultaneously run two Petuum apps on the same machines, make sure you give them separate Parameter Server configuration files with different ports. The apps cannot share the same ports!
+If you want to simultaneously run two Petuum apps on the same machines, make sure you give them separate Parameter Server configuration files with different ports. **The apps cannot share the same ports!**
 
 If you find that you cannot run an application - especially if you see error messages with “Check failure stack trace” - the cause is probably another running (or hung) Petuum app using the same ports. In that case, you need to use the offending app's killscript to terminate it.
