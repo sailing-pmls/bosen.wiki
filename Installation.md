@@ -8,10 +8,47 @@ We have also successfully tested Petuum on some versions of RedHat and CentOS. H
 
 You can download Petuum as a zip file from GitHub: navigate to http://github.com/sailinglab/petuum, and click on the “Download Zip” link on the right.
 
-Alternatively, you can install `git` and clone the Petuum repository from GitHub. You will need to set up a GitHub account and upload a public SSH key. Once done, enter the following commands:
+Alternatively, you can install `git` and clone the Petuum repository from GitHub. You will need to set up a GitHub account and upload a public SSH key. Once done, enter the following commands to install `git` and clone the Petuum repository into the current directory:
 
 ```
 sudo apt-get install git
 git clone git@github.com:sailinglab/petuum.git
 ```
 
+# Software dependencies
+Petuum requires the following packages:
+* `g++` 4.8 (`clang` has also been known to work, but we do not officially support it)
+* `autoconf` 2.68
+* `libtool`
+* `uuid-dev`
+* `openssh-server`
+* `libopenmpi-dev`
+* `libssl-dev`
+
+We provide commands for installing these packages on Ubuntu 14.04 and 12.04:
+
+## Ubuntu 14.04
+
+All packages can be easily installed through `apt-get`:
+
+```
+sudo apt-get install g++ autoconf libtool uuid-dev openssh-server libopenmpi-dev libssl-dev
+```
+
+## Ubuntu 12.04
+
+Ubuntu 12.04's default package repository does not have `g++` 4.8, so you will need to add an external repository to install it:
+
+```
+sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+sudo apt-get update
+sudo apt-get install gcc-4.8 g++-4.8
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.8 50
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-4.8 50
+```
+
+Once you have installed `g++` 4.8, you can install the rest of the packages the same way as Ubuntu 14.04:
+
+```
+sudo apt-get install autoconf libtool uuid-dev openssh-server libopenmpi-dev libssl-dev
+```
