@@ -96,8 +96,15 @@ If the machines do not have a shared filesystem, you need to upload your public 
 
 # Shared directories
 
-# Ports that must be open
-If you have a firewall, you must open the following ports on all machines:
+**We highly recommend using Petuum in an cluster environment with a shared filesystem** (e.g. shared home directories). Provided all machines are identically configured and have the necessary packages/libraries, you only need to compile Petuum once, from one machine. The Petuum ML applications are all designed to work in this environment, as long as you put the input data and application configuration files in the shared filesystem.
+
+If your cluster doesn't have shared directories, you can still use Petuum, but you'll need to take the following extra steps:
+
+1. Ensure all machines must be identically configured: they must be running the same Linux distro (with the same machine architecture, e.g. x86_64), and the packages described earlier must be installed on every machine. The machines need not have exactly identical hardware, but the Linux software environment must be the same.
+2. 
+
+# Network ports to open
+If you have a firewall, you must open these ports on all machines:
 * SSH port: 22
 * Petuum apps: 9999 and 10000 by default (you can change these)
 
