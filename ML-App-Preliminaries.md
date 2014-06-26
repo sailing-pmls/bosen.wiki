@@ -11,7 +11,7 @@ Many Petuum ML applications require Parameter Server configuration files, in the
 ...
 ```
 
-The placeholders `ip_address_0`, `ip_address_1`, etc. are the IP addresses of each machine you want to use. If you only know the hostname of the machine, for example `work-machine-1.mycluster.com`, use `host` to get the actual IP:
+The placeholders `ip_address_0`, `ip_address_1`, etc. are the IP addresses of each machine you want to use. If you only know the hostname of the machine, for example `work-machine-1.mycluster.com`, use `host` to get the actual IP (the hostname will not work):
 
 ```
 host work-machine-1.mycluster.com
