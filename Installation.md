@@ -17,8 +17,8 @@ git clone git@github.com:sailinglab/petuum.git
 
 # Software dependencies
 Petuum requires the following packages:
-* `g++` 4.8 (`clang` has also been known to work, but we do not officially support it)
-* `autoconf` 2.68
+* `g++` version 4.8 (`clang` has also been known to work, but we do not officially support it)
+* `autoconf` version 2.68
 * `libtool`
 * `uuid-dev`
 * `openssh-server`
