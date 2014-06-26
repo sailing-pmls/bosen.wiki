@@ -80,7 +80,7 @@ If you don't already have an SSH key, generate one via
 ssh-keygen
 ```
 
-You'll then need to add your public key to each machine, by appending your public key file `~/.ssh/id_rsa.pub` to `~/.ssh/authorized_keys` on each machine. If your home directory is on a shared filesystem visible to all machines, then it simply suffices to run
+You'll then need to add your public key to each machine, by appending your public key file `~/.ssh/id_rsa.pub` to `~/.ssh/authorized_keys` on each machine. If your home directory is on a shared filesystem visible to all machines, then simply run
 
 ```
 cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
