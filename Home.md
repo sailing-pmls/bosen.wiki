@@ -2,10 +2,11 @@
 
 1. [[Installing Petuum|Installation]]
 2. ML Applications
-  1. [[Latent Dirichlet Allocation (topic modeling)|ML-App:-LDA]]
-  2. [[Least-squares Matrix Factorization (collaborative filtering)|ML-App:-Matrix-Factorization]]
-  3. [[Lasso regression, Logistic regression, Support Vector Machines|ML-App:-Lasso,-LR,-SVM]]
-  4. [[Deep Neural Network|ML-App:-Deep-Neural-Network]]
+  1. [[Preliminaries|ML-App:-Preliminaries]]
+  2. [[Latent Dirichlet Allocation (topic modeling)|ML-App:-LDA]]
+  3. [[Least-squares Matrix Factorization (collaborative filtering)|ML-App:-Matrix-Factorization]]
+  4. [[Lasso regression, Logistic regression, Support Vector Machines|ML-App:-Lasso,-LR,-SVM]]
+  5. [[Deep Neural Network|ML-App:-Deep-Neural-Network]]
 3. Programming API
   1. [[Petuum Parameter Server|Petuum-Parameter-Server]]
   2. [[STRADS Scheduler|Petuum-STRADS-Scheduler]]
