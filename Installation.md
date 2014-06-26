@@ -20,7 +20,7 @@ Petuum requires the following packages:
 * `g++` version 4.8 (`clang` has also been known to work, but we do not officially support it)
 * `autoconf` version 2.68
 * `libtool`
-* `uuid-dev`
+* `uuid-dev` (libuuid)
 * `openssh-server`
 * `libopenmpi-dev`
 * `libssl-dev`
