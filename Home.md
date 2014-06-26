@@ -2,7 +2,7 @@
 
 1. [[Installing Petuum|Installation]]
 2. ML Applications
-  1. [[Preliminaries|ML-App-Preliminaries]]
+  1. [[Read me first: Preliminaries|ML-App-Preliminaries]]
   2. [[Latent Dirichlet Allocation (topic modeling)|ML-App:-LDA]]
   3. [[Least-squares Matrix Factorization (collaborative filtering)|ML-App:-Matrix-Factorization]]
   4. [[Lasso regression, Logistic regression, Support Vector Machines|ML-App:-Lasso,-LR,-SVM]]
