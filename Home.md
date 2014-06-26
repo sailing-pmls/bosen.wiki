@@ -1,4 +1,4 @@
-# Contents
+# Petuum v0.9 manual
 
 1. [[Installing Petuum|Installation]]
 2. ML Applications
