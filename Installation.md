@@ -15,7 +15,7 @@ sudo apt-get install git
 git clone git@github.com:sailinglab/petuum.git
 ```
 
-# Software dependencies
+# Necessary packages
 Petuum requires the following packages:
 * `g++` version 4.8 (`clang` has also been known to work, but we do not officially support it)
 * `autoconf` version 2.68
