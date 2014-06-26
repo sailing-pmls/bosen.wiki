@@ -70,6 +70,8 @@ make
 
 Again, this will take around 5-30 minutes to compile. In a later section, we’ll explain how to compile and run Petuum’s built-in apps, as well as how to write your own applications.
 
+**Note:** If the build process fails for any reason (e.g. your internet connection goes down while the make system is downloading dependencies), we recommend performing a full-clean of Petuum and all downloaded dependencies via `make distclean`, before you attempt to recompile. The usual `make clean` only deletes the Petuum libraries, but not the dependencies (so if the dependencies are corrupt, `make` will still fail).
+
 # Setting up SSH password-less authentication
 
 Petuum uses `ssh` (and `mpirun`, which invokes `ssh`) to coordinate tasks on different machines. This requires password-less key-based authentication on all machines you are going to use (Petuum will fail if a password prompt appears).
