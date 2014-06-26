@@ -1,8 +1,8 @@
 # Which Linux distro to use?
 
-Petuum has been tested on 64-bit Ubuntu Desktop 14.04 and 12.04 (available at: http://www.ubuntu.com/download/desktop). The instructions on this guide assume a fresh installation.
+Petuum has been tested on 64-bit Ubuntu Desktop 14.04 and 12.04 (available at: http://www.ubuntu.com/download/desktop). The instructions on this guide assume a fresh installation of either Ubuntu 14.04 or 12.04.
 
-Petuum should also work on RedHat and CentOS Linux, but the commands for installing dependencies will not be the same.
+We have also successfully tested Petuum on some versions of RedHat and CentOS. However, the commands provided in this manual for installing dependencies are specific to Ubuntu 14.04 and 12.04. They do not apply to RedHat/CentOS; you will need to know how to install them yourself.
 
 # Obtaining Petuum
 
