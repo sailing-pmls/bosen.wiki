@@ -1,6 +1,6 @@
 # Parameter Server configuration files
 
-Many Petuum ML applications require Parameter Server configuration files, in the following format:
+>Many Petuum ML applications require Parameter Server configuration files, in the following format:
 
 ```
 0 ip_address_0 10000
