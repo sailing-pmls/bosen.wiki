@@ -18,7 +18,9 @@ Petuum provides essential distributed programming tools to tackle the challenges
 
 ML programs are built around update functions that are iterated repeatedly until convergence. An update function updates the model parameters and/or latent model states 𝜃 by some function 𝚫𝜃(𝓓) of the data 𝓓. Data parallelism divides the data 𝓓 among different workers, whereas model parallelism divides the parameters (and/or latent states) 𝜃 among different workers. Both styles of parallelism can be found in modern ML algorithms: for example, Matrix Factorization via Stochastic Gradient Descent is a data-parallel algorithm, while LASSO regression via Coordinate Descent is a model-parallel algorithm. The Petuum parameter server and task scheduler are built to enable data-parallel and model-parallel styles, respectively.
 
-In addition to distributed ML programming tools, Petuum comes with a library of distributed ML algorithms that not only serve to demo Petuum’s capabilities, but can also be used at massive scale for real Big Data analytics. All programs are implemented on top of the Petuum framework for speed and scalability. Currently, Petuum includes:
+## Ready-to-run ML applications
+
+In addition to distributed ML programming tools, Petuum comes with distributed ML algorithms that not only serve to demo Petuum’s capabilities, but can also be used at massive scale for real Big Data analytics. All programs are implemented on top of the Petuum framework for speed and scalability. Currently, Petuum includes:
 
 * Latent Dirichlet Allocation (a.k.a Topic Modeling)
 * Least-squares Matrix Factorization (a.k.a Collaborative Filtering)
