@@ -103,6 +103,8 @@ For example, to use staleness 5 and lambda 0.1 in the Quick Start example, run
 scripts/run_matrixfact.sh sampledata/9x9_3blocks 3 100 mf_output scripts/localserver 4 "--staleness 5 --lambda 0.1"
 ```
 
+**Note:** If the objective function shows `nan` (not a number), it means the step size is too large. Divide `--init_step_size` by 10, and try again. You may need to do this several times.
+
 ## Terminating the MF app
 
 The MF app runs in the background, and outputs its progress to stdout. If you need to terminate the app before it finishes, just run
