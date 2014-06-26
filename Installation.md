@@ -69,3 +69,25 @@ make
 ```
 
 Again, this will take around 5-30 minutes to compile. In a later section, we’ll explain how to compile and run Petuum’s built-in apps, as well as how to write your own applications.
+
+# Setting up SSH password-less authentication
+
+Petuum uses `ssh` (and `mpirun`, which invokes `ssh`) to coordinate tasks on different machines. This requires password-less key-based authentication to all machines you are going to use (Petuum will fail if a password prompt appears).
+
+If you don't already have an SSH key, generate one via
+
+```
+ssh-keygen
+```
+
+You'll then need to add your public key to each machine, by appending your public key file `~/.ssh/id_rsa.pub` to `~/.ssh/authorized_keys` on each machine. If your home directory is on a shared filesystem visible to all machines, then it simply suffices to run
+
+```
+cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
+```
+
+If the machines do not have a shared filesystem, you need to upload your public key to each machine, and the append it as described above.
+
+**Note:** Password-less authentication can fail if `~/.ssh/authorized_keys` does not have the correct permissions. To fix this, run `chmod 600 ~/.ssh/authorized_keys`.
+
+# Shared directories
