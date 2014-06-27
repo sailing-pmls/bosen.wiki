@@ -66,8 +66,7 @@ make
 This process will take between 5-30 minutes, depending on your machine and the speed of your internet connection. To use the STRADS model scheduler, you will also need to
 
 ```
-cd src/strads/
-make
+TODO: fixme
 ```
 
 Again, this will take around 5-30 minutes to compile. In a later section, we’ll explain how to compile and run Petuum’s built-in apps, as well as how to write your own applications.
