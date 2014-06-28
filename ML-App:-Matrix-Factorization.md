@@ -162,7 +162,7 @@ The MF app supports snapshots and failure recovery via the following `"additiona
 * `--ps_snapshot_clock x`: take snapshots every `x` iterations
 * `--ps_snapshot_dir x`: save snapshots to directory `x` (please make sure `x` already exists!)
 * `--ps_resume_clock x`: if specified, resume from iteration `x` (note: if `--staleness s` is specified, then we resume from iteration `x-s` instead)
-* `--ps_resume_dir x`: load snapshots for resuming from directory `x`
+* `--ps_resume_dir x`: resume from snapshots in directory `x`. You can continue to take snapshots in `--ps_snapshot_dir y`, but make sure `y` is not the same as `x`!
 
 You can try this with the Quick Start example:
 
