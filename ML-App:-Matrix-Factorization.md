@@ -208,7 +208,7 @@ In this example, we have only allowed 6 (out of 9) rows of `L`, `R` to be held i
 
 **Note 1:** The single machine MF is optional. You can always use the normal MF app with just one machine.
 
-**Note 2:** The single machine MF creates a temporary directory `<output_prefix>.matrixfact_sn.localooc` in order to store `L`, `R` on disk. Do not delete this directory while the program is running.
+**Note 2:** The single machine MF creates a temporary directory `<output_prefix>.matrixfact_sn.localooc` in order to store `L`, `R` on disk. Do not delete this directory while the program is running. You may delete it afterwards.
 
 **Note 3:** The single machine MF also supports `--offsetsfile`. This way, you can keep both the input matrix and the factors `L`, `R` on disk, without worrying about memory limits.
 
