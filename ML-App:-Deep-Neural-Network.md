@@ -1,7 +1,5 @@
 # Deep Neural Network
 
-# Least-squares Matrix Factorization
-
 Given an input matrix `X` (with some missing entries), the Matrix Factorization app (MF for short) learns two matrices `L` and `R` such that `L*R` is approximately equal to `X` (except where elements of `X` are missing).
 
 If `X` is N-by-M, then `L` will be N-by-K and `R` will be K-by-M. Here, K is a user-supplied parameter (the “rank”) that controls the accuracy of the factorization. Higher values of K usually result in a more accurate factorization, but at the cost of additional computation.
@@ -14,16 +12,16 @@ Our MF app uses the Stochastic Gradient Descent (SGD) algorithm to learn the mat
 
 # Quick start
 
-The MF app can be found in `apps/matrixfact/`. **From this point on, all instructions will assume you are in `apps/matrixfact/`.** After building the main Petuum libraries (as explained earlier in this manual), you can build the MF app from `apps/matrixfact` by running
+The DNN app can be found in `apps/dnn/`. **From this point on, all instructions will assume you are in `apps/dnn/`.** After building the main Petuum libraries (as explained earlier in this manual), you can build the DNN app from `apps/dnn` by running
 
 ```
 make
 ```
 
-This will put the MF binary in the subdirectory `bin/`. You can test that the app works on the local machine (with 4 worker threads) using:
+This will put the DNN binary in the subdirectory `bin/`. You can test that the app works on the local machine (with 4 worker threads) using:
 
 ```
-scripts/run_matrixfact.sh sampledata/9x9_3blocks 3 100 mf_output scripts/localserver 4
+scripts/run_dnn.sh 4 5 machinefiles/localserver datasets/para_imnet.txt datasets/data_ptt_file.txt datasets model
 ```
 
 You should get 2 output files:
