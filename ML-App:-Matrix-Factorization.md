@@ -162,7 +162,7 @@ The MF app supports snapshots and failure recovery via the following `"additiona
 * `--ps_snapshot_clock x`: take snapshots every `x` iterations
 * `--ps_snapshot_dir x`: save snapshots to directory `x` (please make sure `x` already exists!)
 * `--ps_resume_clock x`: if specified, resume from iteration `x` (note: if `--staleness s` is specified, then we resume from iteration `x-s` instead)
-* `--ps_resume_dir x`: resume from snapshots in directory `x`. You can continue to take snapshots in `--ps_snapshot_dir y`, but make sure `y` is not the same as `x`!
+* `--ps_resume_dir x`: resume from snapshots in directory `x`. You can continue to take snapshots by specifying `--ps_snapshot_dir y`, but do make sure directory `y` is not the same as `x`!
 
 You can try this with the Quick Start example:
 
@@ -178,9 +178,9 @@ mkdir snap2
 scripts/run_matrixfact.sh sampledata/9x9_3blocks 3 100 mf_output scripts/localserver 4 "--ps_snapshot_clock 10 --ps_snapshot_dir snap2 --ps_resume_clock 50 --ps_resume_dir snap"
 ```
 
-This will take a new series of snapshots in `snap2/`
+Note that this will produce a new series of snapshots in `snap2/`.
 
-**NOTE:** if you want to start a fresh run without resuming from an existing snapshot, you should delete everything inside `--ps_snapshot_dir`.
+**NOTE:** snapshots are not designed to be overwritten. You should never reuse `--ps_snapshot_dir` between app executions. Either delete everything in the directory, or specify a new one.
 
 ## Limited-memory single-machine MF (out-of-core Parameter Server)
 
