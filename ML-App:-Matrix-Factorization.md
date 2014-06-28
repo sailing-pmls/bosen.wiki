@@ -136,7 +136,7 @@ python scripts/matrixfact_data_partitioner.py <entries-per-block> <input-matrix-
 * `<input-matrix-file>`: the input matrix file to be processed
 * `<output-offsets-file>`: the output offsets file
 
-Note that the total number of blocks must be larger than the total number of worker threads across all machines, or the MF app will fail.
+**Note:** the total number of blocks (i.e. the number of lines in `<input-matrix-file>` divided by `<entries-per-block>` must be larger than `<client_worker_threads>` multiplied by the total number of machines (i.e. the total number of worker threads across the cluster), or the MF app will fail.
 
 Once you have created `<output-offsets-file>`, you just need to provide it to the MF app using `"--offsetsfile <output-offsets-file>"`. As an example, please try the following command:
 
