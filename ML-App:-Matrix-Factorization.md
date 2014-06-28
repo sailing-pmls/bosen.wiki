@@ -180,7 +180,7 @@ scripts/run_matrixfact.sh sampledata/9x9_3blocks 3 100 mf_output scripts/localse
 
 Note that this will produce a new series of snapshots in `snap2/`.
 
-**Note:** snapshots should not be overwritten. You should never reuse `--ps_snapshot_dir` between app executions. Either delete everything in the directory, or specify a new one.
+**Note:** Do not reuse `--ps_snapshot_dir` between app executions. Either delete everything in the directory, or specify a new one. The current snapshot implementation is not guaranteed to work if existing snapshots are present in `--ps_snapshot_dir`.
 
 ## Limited-memory single-machine MF (out-of-core Parameter Server)
 
