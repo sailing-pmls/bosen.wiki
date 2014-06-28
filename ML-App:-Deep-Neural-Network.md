@@ -59,24 +59,35 @@ This says that the matrix has elements `(row_0,col_0) = value_0`, `(row_1,col_1)
 
 ## Creating synthetic data
 
-We provide a synthetic data generator for testing purposes (requires python 2.7+). To see detailed instructions, run
+We provide a synthetic data generator for testing purposes. The generator generates random data and automatically partitions the data into different files. To see detailed instructions, run
 
 ```
-python sampledata/make_synth_data.py
+scripts/run_dnn_sn.sh
 ```
-
-For example, you can create a 1000-by-1000 matrix `data` by running
-
-```
-python sampledata/make_synth_data.py 10 100 0.1 data
-```
-
-# Running the Matrix Factorization application
-
-To see the instructions for the MF app, run
+The basic syntax is 
 
 ```
-scripts/run_matrixfact.sh
+scripts/gen_data.sh.sh <datafile> <K> <iters> <output_prefix> <petuum_ps_hostfile> <client_worker_threads> "additional options"
+```
+* `<datafile>`: path to input data file
+* `<K>`: factorization rank
+* `<iters>`: number of iterations to run; one iteration = touch every matrix element once
+* `<output_prefix>`: the factor matrices L and R will be written to `<output_prefix>.L`, `<output_prefix>.R`
+* `<petuum_ps_hostfile>`: Petuum server configuration file, as described earlier in this manual
+* `<client_worker_threads>`: how many worker threads to use on each machine
+
+For example, you can create a dataset by running the following command. It will generate a dataset where the number of training examples is 10000, feature dimension is 440 and number of classes are 1993. Moreover, it will partition the dataset into 3 pieces and save them to /home/pengtaox/dnn_jun_release/petuum/apps/dnn/datasets
+
+```
+scripts/gen_data.sh 10000 440 1993 3 /home/pengtaox/dnn_jun_release/petuum/apps/dnn/datasets
+```
+
+# Running the Deep Neural Network application
+
+To see the instructions for the DNN app, run
+
+```
+scripts/run_dnn.sh
 ```
 
 The basic syntax is
@@ -110,7 +121,7 @@ scripts/run_matrixfact.sh sampledata/9x9_3blocks 3 100 mf_output scripts/localse
 The MF app runs in the background, and outputs its progress to stdout. If you need to terminate the app before it finishes, just run
 
 ```
-scripts/kill_matrixfact.sh <petuum_ps_hostfile>
+scripts/kill_dnn.sh <petuum_ps_hostfile>
 ```
 
 # Output format
