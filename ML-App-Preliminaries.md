@@ -21,7 +21,7 @@ Each line in the server configuration file format specifies an ID (0, 1, 1000, 2
 
 # What if I want to run the ML apps on just my local machine?
 
-Simply create this configuration file:
+Simply create this localhost configuration file:
 
 ```
 0 127.0.0.1 9999
