@@ -34,4 +34,4 @@ Simply create this localhost configuration file:
 
 If you want to simultaneously run two Petuum apps on the same machines, make sure you give them separate Parameter Server configuration files with different ports. **The apps cannot share the same ports!**
 
-If you cannot run an app - especially if you see error messages with “Check failure stack trace” - the cause is probably another running (or hung) Petuum app using the same ports. In that case, you need to use the offending app's killscript to terminate it.
+If you cannot run an app - especially if you see error messages with “Check failure stack trace” - the cause is probably another running (or hung) Petuum app using the same ports. In that case, you should use the offending app's kill script to terminate it.
