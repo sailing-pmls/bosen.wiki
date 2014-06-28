@@ -24,6 +24,7 @@ Petuum requires the following packages:
 * `libtool`
 * `uuid-dev` (libuuid)
 * `openssh-server`
+* `cmake`
 * `libopenmpi-dev`
 * `openmpi-bin`
 * `libssl-dev`
@@ -35,7 +36,7 @@ We provide commands for installing these packages on 64-bit Ubuntu Desktop 14.04
 All packages can be easily installed through `apt-get`:
 
 ```
-sudo apt-get install g++ autoconf libtool uuid-dev openssh-server libopenmpi-dev openmpi-bin libssl-dev
+sudo apt-get install g++ autoconf libtool uuid-dev openssh-server cmake libopenmpi-dev openmpi-bin libssl-dev
 ```
 
 ## Ubuntu 12.04
@@ -53,7 +54,7 @@ sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-4.8 50
 Once you have installed `g++` 4.8, you can install the rest of the packages the same way as Ubuntu 14.04:
 
 ```
-sudo apt-get install autoconf libtool uuid-dev openssh-server libopenmpi-dev openmpi-bin libssl-dev
+sudo apt-get install autoconf libtool uuid-dev openssh-server cmake libopenmpi-dev openmpi-bin libssl-dev
 ```
 
 # Compiling Petuum
