@@ -19,7 +19,7 @@ git clone git@github.com:sailinglab/petuum.git
 
 # Necessary packages
 Petuum requires the following packages:
-* `g++` version 4.8 (`clang` has also been known to work, but we do not officially support it)
+* `g++` version 4.8 (`clang` is known to work, but we do not officially support it)
 * `autoconf` version 2.68
 * `libtool`
 * `uuid-dev` (libuuid)
