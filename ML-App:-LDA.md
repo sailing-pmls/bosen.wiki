@@ -27,5 +27,28 @@ I0629 15:30:31.241577 25084 lda_main.cpp:179] LDA finished!
 I0629 15:30:31.298487 25084 lda_main.cpp:181] LDA shut down!
 ```
 
-This columns are: <iteration-number> <log-likelihood> <time so far in seconds>. You should get similar log-likelihood, but the time will depends on your machine spec. The log likelihood outputs is also stored in `output/lda.S0.SSPPush.M1.app1.bg1/lda_out.llh`. Note that the log-likelihood is still increasing and hasn't converged in 5 iterations. It should be around `-1.24189e+07` when running 100 iterations.
+This columns are: `iteration-number` `log-likelihood` `time so far in seconds`. You should get similar log-likelihood, but the time will depends on your machine spec. The log likelihood outputs is also stored in `output/lda.S0.SSPPush.M1.app1.bg1/lda_out.llh`. Note that the log-likelihood is still increasing and hasn't converged in 5 iterations. It should be around `-1.24189e+07` when running 100 iterations. It doesn't print topic vocabularies of each topic, but it could be easily implemented if necessary.
 
+# Data Format and Processing
+
+`datasets/20news.dat` is an example of raw data. It looks like this:
+
+```
+0 0:4 2:10 3:4 4:2 6:1 7:1 8:3 9:9 10:2 12:1 13:4 14:2 16:6 17:2 ...
+0 38:2 233:1 579:1 611:1 769:1 770:1 771:2 772:2 773:2 775:1 776:1 777:1 ...
+...
+```
+
+Each line is a document. The first column is the document label, which is ignored as LDA is an unsupervised algorithm. Second column onward are `word:count` pairs. For example `0:4` means vocabulary 0 occurs 4 times in that document.
+
+We then convert this data to store in [LevelDB](http://leveldb.googlecode.com/svn/trunk/doc/index.html). LevelDB is a disk-based key-value store that's pretty easy to use. The processing code is in `src/data_preprocessor.cpp`. You can use the following script:
+
+```
+# This prints the usage message
+sh scripts/run_lda_processor.sh
+
+# Creating two partition from 20 newsgroup dataset
+sh scripts/run_lda_processor.sh datasets/20news.dat datasets/20news2 2
+```
+
+This partitions 20 newsgroup dataset into two partitions: `datasets/20news2.0` `datasets/20news2.1`. They are backed up at `datasets/20news2.0.bak`, `datasets/20news2.1.bak` which are useful in the disk-streaming use case (see below). There's also associated meta-data: `datasets/20news2.0.meta`, `datasets/20news2.1.meta`
