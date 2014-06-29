@@ -102,3 +102,19 @@ If you run out of memory, you can have some combination of the following two opt
 1. Adjust `word_topic_table_process_cache_capacity` to less than `num_vocabs` (which are available in the meta data files generated from the processing step). This limit the cache for word-topic table but the system would fetch more parameters over the network.
 2. Use disk streaming by setting `disk_stream=true`.  There's currently about 2x runtime penalty for using disk stream. If you are using disk streaming you can tune `disk_stream_batch_size` in `src/lda_main.cpp`. The default batch size of 1000 docs usually works well enough.
 
+# Limited-memory single-machine LDA (out-of-core Parameter Server)
+
+If you only have one machine with limited memory, you may wish to try the single-machine PS version of the LDA app. This version has out-of-core support for word-topic table, meaning that it can store them partially on disk rather than all in memory (but at the cost of performance). After `make`, just run
+
+```
+sh scripts/run_lda_sn.sh
+```
+
+The single-machine LDA is faster than the distributed LDA running on one machine (due to some system optimizations in the parameter). For example a run on 20 newsgroup, comparable to the one in Quick Start above takes ~14 seconds for 5 iterations, compared with 26 seconds for distributed LDA. Note that the code for LDA is the same. The only difference is in the PS.
+
+#### Important Parameters
+
+The run script for single-machine LDA `scripts/run_lda_sn.sh` is very similar to `scripts/run_lda.sh`. Most of them are covered in the parameter descriptions above. Some differences are:
+
+* `ps_row_in_memory_limit=100000`: Number of rows in word-topic table to store in memory. The rest will go to disk. Default value stores all of the word-topic table in memory for 20 newsgroup.
+* A new leveldb database is created (e.g., `output/lda_sn.S0.T1/lda_sn_out.lda_sn.localooc`) as single-machine PS uses leveldb to store table out-of-core. You can delete it after the program finishes, but not before.
