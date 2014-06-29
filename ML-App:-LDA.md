@@ -95,3 +95,7 @@ The LDA app runs in the background, and outputs its progress to standard error. 
 sh scripts/kill_lda.sh <petuum_ps_hostfile>
 ```
 
+#### Handling Large Data
+
+If you run out of memory, you can either adjust `word_topic_table_process_cache_capacity` to less than `num_vocabs` (which are available in the meta data files generated from the processing step) or use disk streaming by setting `disk_stream=true`. If you are using disk streaming you can tune `disk_stream_batch_size` in `src/lda_main.cpp`. The default 1000 usually works well enough.
+
