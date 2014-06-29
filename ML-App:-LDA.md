@@ -47,7 +47,8 @@ We then convert this data to store in [LevelDB](http://leveldb.googlecode.com/sv
 # This prints the usage message
 sh scripts/run_lda_processor.sh
 
-# Creating two partition from 20 newsgroup dataset
+# Creating two partitions from 20 newsgroup dataset.
+# Naming convention: 20news2 means 20news in 2 partitions.
 sh scripts/run_lda_processor.sh datasets/20news.dat datasets/20news2 2
 ```
 
@@ -59,10 +60,11 @@ This partitions 20 newsgroup dataset into two partitions: `datasets/20news2.0` `
 
 * [Pubmed](https://drive.google.com/file/d/0BxRiAB3QAruLSGZqanRSa2dLcEk/edit?usp=sharing): Also from [UCI's repository](https://archive.ics.uci.edu/ml/datasets/Bag+of+Words). The Pubmed corpus has about 8.2M documents, 141k vocabularies, and 740M tokens.
 
-The downloaded dataset is in the same format as 20news.dat, so same processing procedure applies. Since they both very sizable (especially Pubmed), you will need hundreds of cores to run these datasets.
+The downloaded dataset is in the same format as 20news.dat, so same processing procedure applies. Since they both very sizable (especially Pubmed), you will need hundreds of cores to run these datasets to finish reasonable amount of time.
 
 # Running the LDA Application
 
-There are many parameters involved for running LDA. We provide default values for all of them in `scripts/run_lda.sh`. Some important ones are:
+There are many parameters involved for running LDA. We provide default values for all of them in `scripts/run_lda.sh`. Some important ones are (with the default value):
 
-* 
+* `doc_filename="datasets/20news1"`: This tells the client machine 0 to read `datasets/20news1.0` (and client machine 1 to read `datasets/20news1.1` etc, if applicable.).
+
