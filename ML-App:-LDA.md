@@ -119,4 +119,4 @@ The run script for single-machine LDA `scripts/run_lda_sn.sh` is very similar to
 * `ps_row_in_memory_limit=100000`: Number of rows in word-topic table to store in memory. The rest will go to disk. Default value stores all of the word-topic table in memory for 20 newsgroup.
 
 
-**Note**: A new leveldb database is created (e.g., `output/lda_sn.S0.T1/lda_sn_out.lda_sn.localooc`) as single-machine PS uses leveldb to store table out-of-core. You can delete it after the program finishes, but not before.
+**Note**: A new leveldb database is created (e.g., `output/lda_sn.S0.T1/lda_sn_out.lda_sn.localooc`) as single-machine PS uses leveldb to store table out-of-core. You can delete it after the program finishes.
