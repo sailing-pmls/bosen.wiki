@@ -79,7 +79,7 @@ There are many parameters involved for running LDA. We provide default values fo
     * `num_work_units=5`: Number of work units. Each unit consists of one or more iterations, as defined in `num_iters_per_work_unit`.
     * `num_iters_per_work_unit=1`: Number of iterations per work unit. Has to be integer. Default to 1 iteration per work unit.
     * `num_clocks_per_work_unit=1`: Number of clocks per work unit. Higher values generally uses more bandwidth. Tune this in conjunction with `num_iters_per_work_unit`
-    * `compute_ll_interval=1`: Compute log-likelihood every `compute_ll_interval` work units. `-1` turns off log-likelihood computation.
+    * `compute_ll_interval=1`: Compute log-likelihood every `compute_ll_interval` work units. `-1` turns off log-likelihood computation. The log-likelihood computation is usually pretty fast compared with computation.
 
 - System parameters
     * `client_worker_threads=1`: Number of threads running LDA.
