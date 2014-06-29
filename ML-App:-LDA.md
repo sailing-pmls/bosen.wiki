@@ -58,7 +58,7 @@ This partitions 20 newsgroup dataset into two partitions: `datasets/20news2.0` `
 
 * [NYTimes](https://docs.google.com/file/d/0BxRiAB3QAruLUlF6bmNUVUZWQkE/edit): Originally from [UCI's repository](https://archive.ics.uci.edu/ml/datasets/Bag+of+Words). The NYT corpus has about 300k documents, 100k vocabularies, and 100M tokens.
 
-* [Pubmed](https://drive.google.com/file/d/0BxRiAB3QAruLSGZqanRSa2dLcEk/edit?usp=sharing): Also from [UCI's repository](https://archive.ics.uci.edu/ml/datasets/Bag+of+Words). The Pubmed corpus has about 8.2M documents, 141k vocabularies, and 740M tokens.
+* [Pubmed](https://drive.google.com/file/d/0BxRiAB3QAruLSGZqanRSa2dLcEk/edit?usp=sharing): Also from UCI's repository. The Pubmed corpus has about 8.2M documents, 141k vocabularies, and 740M tokens.
 
 The downloaded dataset is in the same format as 20news.dat, so same processing procedure applies. Since they both very sizable (especially Pubmed), you will need hundreds of cores to run these datasets to finish reasonable amount of time.
 
