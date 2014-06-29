@@ -18,13 +18,13 @@ sh scripts/run_lda.sh
 This runs LDA on [20 Newsgroups dataset](http://qwone.com/~jason/20Newsgroups/) with 100 topics for 5 iterations using 1 (worker) thread. The printout should end with something like
 
 ```
-1 -1.7976e+07 7.56624
-2 -1.70697e+07 13.0409
-3 -1.64262e+07 18.1871
-4 -1.58389e+07 23.0327
-5 -1.5282e+07 27.5552
-I0629 15:30:31.241577 25084 lda_main.cpp:179] LDA finished!
-I0629 15:30:31.298487 25084 lda_main.cpp:181] LDA shut down!
+1 -1.79782e+07 7.06098
+2 -1.70722e+07 12.2925
+3 -1.6426e+07 17.138
+4 -1.58477e+07 21.7576
+5 -1.5303e+07 26.0027
+I0629 18:34:52.677211 17623 lda_main.cpp:189] LDA finished!
+I0629 18:34:52.735905 17623 lda_main.cpp:191] LDA shut down!
 ```
 
 This columns are: `iteration-number` `log-likelihood` `time so far in seconds`. You should get similar log-likelihood, but the time will depends on your machine spec. The log likelihood outputs is also stored in `output/lda.S0.M1.T1/lda_out.llh`. Note that the log-likelihood is still increasing and hasn't converged in 5 iterations. It should converge to around `-1.24e+07` when running 100 iterations (with 100 topics, and both hyperparameters of LDA set to 0.1). Currently the program does not print topic vocabularies of each topic, but it could be easily implemented if necessary.
