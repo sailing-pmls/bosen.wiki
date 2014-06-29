@@ -52,3 +52,7 @@ sh scripts/run_lda_processor.sh datasets/20news.dat datasets/20news2 2
 ```
 
 This partitions 20 newsgroup dataset into two partitions: `datasets/20news2.0` `datasets/20news2.1`. They are backed up at `datasets/20news2.0.bak`, `datasets/20news2.1.bak` which are useful in the disk-streaming use case (see below). There's also associated meta-data: `datasets/20news2.0.meta`, `datasets/20news2.1.meta`
+
+20 newsgroup dataset has ~11k documents, ~53k vocabularies, and 1.3M tokens. We are also providing a bigger dataset based on New York Times [here](https://docs.google.com/file/d/0BxRiAB3QAruLUlF6bmNUVUZWQkE/edit), originally from [UCI's repository](https://archive.ics.uci.edu/ml/datasets/Bag+of+Words). The NYT corpus has about 300k documents, 100k vocabularies, and 100M tokens. Since it's much bigger, bear in mind that it could take significantly longer to run this dataset than 20 newsgroup.
+
+
