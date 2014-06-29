@@ -67,4 +67,5 @@ The downloaded dataset is in the same format as 20news.dat, so same processing p
 There are many parameters involved for running LDA. We provide default values for all of them in `scripts/run_lda.sh`. Some important ones are (with the default value):
 
 * `doc_filename="datasets/20news1"`: This tells the client machine 0 to read `datasets/20news1.0` (and client machine 1 to read `datasets/20news1.1` etc, if applicable.).
+* `host_filename="scripts/localserver"`: The server file. See [[ML-App-Preliminaries#parameter-server-configuration-files]]
 
