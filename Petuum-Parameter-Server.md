@@ -92,7 +92,7 @@ The parameter server provides a class (petuum_ps/util/stats.hpp) to collect syst
 
 ### Enable stats collection
 
-Stats collection should be enabled at compile time. Add flag -DPETUUM_STATS while compiling the parameter server library and add the same flag while compiling your application.
+The parameter server provides utility functions to collect timing statistics. These need to be enabled at compile time with the compiler flag -DPETUUM_STATS, for both the parameter server library and the application. The easiest way to do this is to edit `defns.mk` in the root directory, and uncomment the line `#PETUUM_CXXFLAGS += -DPETUUM_STATS`. Once done, you should recompile the parameter server with `make clean; make`, and then recompile your application.
 
 If stats is enabled, an additional TableGroup configuration parameter must be set
 
