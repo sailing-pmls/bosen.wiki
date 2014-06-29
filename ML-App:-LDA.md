@@ -26,3 +26,6 @@ This runs LDA on [20 Newsgroups dataset](http://qwone.com/~jason/20Newsgroups/) 
 I0629 15:30:31.241577 25084 lda_main.cpp:179] LDA finished!
 I0629 15:30:31.298487 25084 lda_main.cpp:181] LDA shut down!
 ```
+
+This columns are: <iteration-number> <log-likelihood> <time so far in seconds>. You should get similar log-likelihood, but the time will depends on your machine spec. The log likelihood outputs is also stored in `output/lda.S0.SSPPush.M1.app1.bg1/lda_out.llh`. Note that the log-likelihood is still increasing and hasn't converged in 5 iterations. It should be around `-1.24189e+07` when running 100 iterations.
+
