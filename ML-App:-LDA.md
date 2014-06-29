@@ -54,7 +54,7 @@ sh scripts/run_lda_processor.sh datasets/20news.dat datasets/20news2 2
 
 This partitions 20 newsgroup dataset into two partitions: `datasets/20news2.0` `datasets/20news2.1`. They are backed up at `datasets/20news2.0.bak`, `datasets/20news2.1.bak` which are useful in the disk-streaming use case (see below). There's also associated meta-data: `datasets/20news2.0.meta`, `datasets/20news2.1.meta`. Each process reads from one partition, so create as many partitions as the number of machines you have.
 
-20 newsgroup dataset has ~11k documents, ~53k vocabularies, and 1.3M tokens. We are also providing two big datasets:
+20 newsgroup dataset has ~11k documents, ~53k vocabularies, and 1.3M tokens. We are also providing two bigger datasets:
 
 * [NYTimes](https://docs.google.com/file/d/0BxRiAB3QAruLUlF6bmNUVUZWQkE/edit): Originally from [UCI's repository](https://archive.ics.uci.edu/ml/datasets/Bag+of+Words). The NYT corpus has about 300k documents, 100k vocabularies, and 100M tokens.
 
@@ -66,6 +66,26 @@ The downloaded dataset is in the same format as 20news.dat, so same processing p
 
 There are many parameters involved for running LDA. We provide default values for all of them in `scripts/run_lda.sh`. Some important ones are (with the default value):
 
-* `doc_filename="datasets/20news1"`: This tells the client machine 0 to read `datasets/20news1.0` (and client machine 1 to read `datasets/20news1.1` etc, if applicable.).
-* `host_filename="scripts/localserver"`: The server file. See [ML App Preliminaries](ML-App-Preliminaries#parameter-server-configuration-files)
+- Input files
+    * `doc_filename="datasets/20news1"`: This tells the client machine 0 to read `datasets/20news1.0` (and client machine 1 to read `datasets/20news1.1` etc, if applicable.).
+    * `host_filename="scripts/localserver"`: The server file. See [ML App Preliminaries](ML-App-Preliminaries#parameter-server-configuration-files)
+
+- LDA parameters
+    * `num_topics=100`: Number of topics in LDA.
+    * `alpha=0.1`: The Dirichlet prior for document-topic vectors.
+    * `beta=0.1`: The Dirichlet prior for word-topic vectors.
+
+- Execution parameters
+    * `num_work_units=5`: Number of work units. Each unit consists of one or more iterations, as defined in `num_iters_per_work_unit`.
+    * `num_iters_per_work_unit=1`: Number of iterations per work unit. Has to be integer.
+    * `num_clocks_per_work_unit=1`: Number of clocks per work unit. Higher values generally uses more bandwidth. Tune this in conjunction with `num_iters_per_work_unit`
+    * `compute_ll_interval=1`: Compute log-likelihood every `compute_ll_interval` work units. `-1` turns off llh computation.
+
+- System parameters
+    * `client_worker_threads=1`: Number of threads running LDA.
+    * `staleness=0`: The staleness for all tables.
+    * `word_topic_table_process_cache_capacity=-1`: Process cache size. -1 caches all vocabs in word_topic_table. Don't change it unless you don't have enough memory.
+    * `consistency_model=SSPPush`: Do aggressive push (`SSPPush`) or just use vanilla stale synchronous parallel (`SSP`). `SSPPush` generally works much better so don't change it unless you know what you are doing.
+    * `disk_stream=false`: If your dataset cannot fit in memory, set it to true to stream from disk. Currently there's about 2x speed penalty.
+
 
