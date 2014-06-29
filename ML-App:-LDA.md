@@ -27,7 +27,7 @@ I0629 15:30:31.241577 25084 lda_main.cpp:179] LDA finished!
 I0629 15:30:31.298487 25084 lda_main.cpp:181] LDA shut down!
 ```
 
-This columns are: `iteration-number` `log-likelihood` `time so far in seconds`. You should get similar log-likelihood, but the time will depends on your machine spec. The log likelihood outputs is also stored in `output/lda.S0.M1.T1/lda_out.llh`. Note that the log-likelihood is still increasing and hasn't converged in 5 iterations. It should converge to around `-1.24e+07` when running 100 iterations (with 100 topics, and both hyperparameters of LDA set to 0.1). It doesn't print topic vocabularies of each topic, but it could be easily implemented if necessary.
+This columns are: `iteration-number` `log-likelihood` `time so far in seconds`. You should get similar log-likelihood, but the time will depends on your machine spec. The log likelihood outputs is also stored in `output/lda.S0.M1.T1/lda_out.llh`. Note that the log-likelihood is still increasing and hasn't converged in 5 iterations. It should converge to around `-1.24e+07` when running 100 iterations (with 100 topics, and both hyperparameters of LDA set to 0.1). Currently the program does not print topic vocabularies of each topic, but it could be easily implemented if necessary.
 
 # Data Format and Processing
 
