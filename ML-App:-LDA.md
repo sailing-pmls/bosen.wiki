@@ -15,4 +15,4 @@ This will put the LDA binary in the subdirectory `bin/`. You can test that the a
 sh scripts/run_lda.sh
 ```
 
-This runs 
+This runs LDA on [20 Newsgroups dataset](http://qwone.com/~jason/20Newsgroups/)
