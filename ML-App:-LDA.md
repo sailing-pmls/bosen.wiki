@@ -27,7 +27,7 @@ I0629 15:30:31.241577 25084 lda_main.cpp:179] LDA finished!
 I0629 15:30:31.298487 25084 lda_main.cpp:181] LDA shut down!
 ```
 
-This columns are: `iteration-number` `log-likelihood` `time so far in seconds`. You should get similar log-likelihood, but the time will depends on your machine spec. The log likelihood outputs is also stored in `output/lda.S0.SSPPush.M1.app1.bg1/lda_out.llh`. Note that the log-likelihood is still increasing and hasn't converged in 5 iterations. It should be around `-1.24189e+07` when running 100 iterations. It doesn't print topic vocabularies of each topic, but it could be easily implemented if necessary.
+This columns are: `iteration-number` `log-likelihood` `time so far in seconds`. You should get similar log-likelihood, but the time will depends on your machine spec. The log likelihood outputs is also stored in `output/lda.S0.SSPPush.M1.app1.bg1/lda_out.llh`. Note that the log-likelihood is still increasing and hasn't converged in 5 iterations. It should be around `-1.24189e+07` when running 100 iterations (with 100 topics, and both hyperparameters of LDA set to 0.1). It doesn't print topic vocabularies of each topic, but it could be easily implemented if necessary.
 
 # Data Format and Processing
 
@@ -51,8 +51,18 @@ sh scripts/run_lda_processor.sh
 sh scripts/run_lda_processor.sh datasets/20news.dat datasets/20news2 2
 ```
 
-This partitions 20 newsgroup dataset into two partitions: `datasets/20news2.0` `datasets/20news2.1`. They are backed up at `datasets/20news2.0.bak`, `datasets/20news2.1.bak` which are useful in the disk-streaming use case (see below). There's also associated meta-data: `datasets/20news2.0.meta`, `datasets/20news2.1.meta`
+This partitions 20 newsgroup dataset into two partitions: `datasets/20news2.0` `datasets/20news2.1`. They are backed up at `datasets/20news2.0.bak`, `datasets/20news2.1.bak` which are useful in the disk-streaming use case (see below). There's also associated meta-data: `datasets/20news2.0.meta`, `datasets/20news2.1.meta`. Each process reads from one partition, so create as many partitions as the number of machines you have.
 
-20 newsgroup dataset has ~11k documents, ~53k vocabularies, and 1.3M tokens. We are also providing a bigger dataset based on New York Times [here](https://docs.google.com/file/d/0BxRiAB3QAruLUlF6bmNUVUZWQkE/edit), originally from [UCI's repository](https://archive.ics.uci.edu/ml/datasets/Bag+of+Words). The NYT corpus has about 300k documents, 100k vocabularies, and 100M tokens. Since it's much bigger, bear in mind that it could take significantly longer to run this dataset than 20 newsgroup.
+20 newsgroup dataset has ~11k documents, ~53k vocabularies, and 1.3M tokens. We are also providing two big datasets:
 
+* [NYTimes](https://docs.google.com/file/d/0BxRiAB3QAruLUlF6bmNUVUZWQkE/edit): Originally from [UCI's repository](https://archive.ics.uci.edu/ml/datasets/Bag+of+Words). The NYT corpus has about 300k documents, 100k vocabularies, and 100M tokens.
 
+* [Pubmed](): Also from [UCI's repository](https://archive.ics.uci.edu/ml/datasets/Bag+of+Words). The Pubmed corpus has about 8.2M documents, 141k vocabularies, and 7B tokens.
+
+The downloaded dataset is in the same format as 20news.dat, so same processing procedure applies. Since they both very sizable (especially Pubmed), bear in mind that it could take significantly longer to run these datasets.
+
+# Running the LDA Application
+
+There are many parameters involved for running LDA. We provide default values for all of them in `scripts/run_lda.sh`. Some important ones are:
+
+* 
