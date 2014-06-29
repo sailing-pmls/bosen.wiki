@@ -64,7 +64,7 @@ The downloaded dataset is in the same format as 20news.dat, so same processing p
 
 # Running the LDA Application
 
-There are many parameters involved for running LDA. We provide default values for all of them in `scripts/run_lda.sh`. Some important ones are (with the default value):
+There are many parameters involved for running LDA. We provide default values for all of them in `scripts/run_lda.sh`. Some important ones are:
 
 - Input files
     * `doc_filename="datasets/20news1"`: This tells the client machine 0 to read `datasets/20news1.0` (and client machine 1 to read `datasets/20news1.1` etc, if applicable.).
@@ -77,7 +77,7 @@ There are many parameters involved for running LDA. We provide default values fo
 
 - Execution parameters
     * `num_work_units=5`: Number of work units. Each unit consists of one or more iterations, as defined in `num_iters_per_work_unit`.
-    * `num_iters_per_work_unit=1`: Number of iterations per work unit. Has to be integer.
+    * `num_iters_per_work_unit=1`: Number of iterations per work unit. Has to be integer. Default to 1 iteration per work unit.
     * `num_clocks_per_work_unit=1`: Number of clocks per work unit. Higher values generally uses more bandwidth. Tune this in conjunction with `num_iters_per_work_unit`
     * `compute_ll_interval=1`: Compute log-likelihood every `compute_ll_interval` work units. `-1` turns off llh computation.
 
