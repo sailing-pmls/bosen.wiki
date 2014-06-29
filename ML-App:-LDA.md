@@ -15,4 +15,14 @@ This will put the LDA binary in the subdirectory `bin/`. You can test that the a
 sh scripts/run_lda.sh
 ```
 
-This runs LDA on [20 Newsgroups dataset](http://qwone.com/~jason/20Newsgroups/)
+This runs LDA on [20 Newsgroups dataset](http://qwone.com/~jason/20Newsgroups/) with 100 topics for 5 iterations using 1 (worker) thread. The printout should end with something like
+
+```
+1 -1.7976e+07 7.56624
+2 -1.70697e+07 13.0409
+3 -1.64262e+07 18.1871
+4 -1.58389e+07 23.0327
+5 -1.5282e+07 27.5552
+I0629 15:30:31.241577 25084 lda_main.cpp:179] LDA finished!
+I0629 15:30:31.298487 25084 lda_main.cpp:181] LDA shut down!
+```
