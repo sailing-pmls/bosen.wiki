@@ -27,7 +27,7 @@ I0629 15:30:31.241577 25084 lda_main.cpp:179] LDA finished!
 I0629 15:30:31.298487 25084 lda_main.cpp:181] LDA shut down!
 ```
 
-This columns are: `iteration-number` `log-likelihood` `time so far in seconds`. You should get similar log-likelihood, but the time will depends on your machine spec. The log likelihood outputs is also stored in `output/lda.S0.SSPPush.M1.app1.bg1/lda_out.llh`. Note that the log-likelihood is still increasing and hasn't converged in 5 iterations. It should be around `-1.24189e+07` when running 100 iterations (with 100 topics, and both hyperparameters of LDA set to 0.1). It doesn't print topic vocabularies of each topic, but it could be easily implemented if necessary.
+This columns are: `iteration-number` `log-likelihood` `time so far in seconds`. You should get similar log-likelihood, but the time will depends on your machine spec. The log likelihood outputs is also stored in `output/lda.S0.M1.T1/lda_out.llh`. Note that the log-likelihood is still increasing and hasn't converged in 5 iterations. It should be around `-1.24189e+07` when running 100 iterations (with 100 topics, and both hyperparameters of LDA set to 0.1). It doesn't print topic vocabularies of each topic, but it could be easily implemented if necessary.
 
 # Data Format and Processing
 
@@ -85,7 +85,13 @@ There are many parameters involved for running LDA. We provide default values fo
     * `client_worker_threads=1`: Number of threads running LDA.
     * `staleness=0`: The staleness for all tables.
     * `word_topic_table_process_cache_capacity=-1`: Process cache size. -1 caches all vocabs in word_topic_table. Don't change it unless you don't have enough memory.
-    * `consistency_model=SSPPush`: Do aggressive push (`SSPPush`) or just use vanilla stale synchronous parallel (`SSP`). `SSPPush` generally works much better so don't change it unless you know what you are doing.
     * `disk_stream=false`: If your dataset cannot fit in memory, set it to true to stream from disk. Currently there's about 2x speed penalty.
 
+## Terminating the MF app
+
+The LDA app runs in the background, and outputs its progress to standard error. If you need to terminate the app before it finishes, just run
+
+```
+scripts/kill_lda.sh <petuum_ps_hostfile>
+```
 
