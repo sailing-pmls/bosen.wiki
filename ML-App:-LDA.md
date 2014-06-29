@@ -100,5 +100,5 @@ sh scripts/kill_lda.sh <petuum_ps_hostfile>
 If you run out of memory, you can have some combination of the following two options:
 
 1. Adjust `word_topic_table_process_cache_capacity` to less than `num_vocabs` (which are available in the meta data files generated from the processing step). This limit the cache for word-topic table but the system would fetch more parameters over the network.
-2. Use disk streaming by setting `disk_stream=true`.  There's currently about 2x runtime penalty for using disk stream. If you are using disk streaming you can tune `disk_stream_batch_size` in `src/lda_main.cpp`. The default 1000 usually works well enough.
+2. Use disk streaming by setting `disk_stream=true`.  There's currently about 2x runtime penalty for using disk stream. If you are using disk streaming you can tune `disk_stream_batch_size` in `src/lda_main.cpp`. The default batch size of 1000 docs usually works well enough.
 
