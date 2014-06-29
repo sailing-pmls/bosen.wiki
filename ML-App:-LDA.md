@@ -87,7 +87,7 @@ There are many parameters involved for running LDA. We provide default values fo
     * `word_topic_table_process_cache_capacity=-1`: Process cache size. -1 caches all vocabs in word_topic_table. Don't change it unless you don't have enough memory.
     * `disk_stream=false`: If your dataset cannot fit in memory, set it to true to stream from disk. Currently there's about 2x speed penalty.
 
-## Terminating the MF app
+## Terminating the LDA app
 
 The LDA app runs in the background, and outputs its progress to standard error. If you need to terminate the app before it finishes, just run
 
