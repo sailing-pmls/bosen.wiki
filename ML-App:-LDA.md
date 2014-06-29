@@ -60,7 +60,7 @@ This partitions 20 newsgroup dataset into two partitions: `datasets/20news2.0` `
 
 * [Pubmed](https://drive.google.com/uc?id=0BxRiAB3QAruLVGM2RE9idU5vVnM&export=download): Also from UCI's repository. The Pubmed corpus has about 8.2M documents, 141k vocabularies, and 740M tokens.
 
-Decompress the dataset with `tar jxf nytimes.tar.bz2` (note that the size would increase ~5x). The downloaded dataset is in the same format as 20news.dat, so same processing procedure applies. Since they both very sizable (especially Pubmed), you will need hundreds of cores to run these datasets to finish reasonable amount of time.
+Decompress the dataset with `tar jxf nytimes.tar.bz2` (note that the size would increase by ~5x). The downloaded dataset is in the same format as 20news.dat, so same processing procedure applies. Since they both very sizable (especially Pubmed), you will need hundreds of cores to run these datasets to finish reasonable amount of time.
 
 # Running the LDA Application
 
