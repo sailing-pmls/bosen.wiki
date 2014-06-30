@@ -1,5 +1,7 @@
 # Latent Dirichlet Allocation (LDA)
 
+Topic model, a.k.a Latent Dirichlet Allocation (LDA), is an algorithm that discovers latent semantic structure in a set of documents. Specifically, LDA finds topics, defined as weighted set of vocabularies, and the topics of each document from a document collection. Here we are solving LDA using Gibbs sampling. We partition the documents onto different machines, and make word-topic counts globally accessible to all workers by storing it as a PS table (where the row id is the vocab ID). Note that in this scheme the document-topic counts are stored locally instead of in PS. Our implementation uses the sparse sampling procedure in Yao et al (2009).
+
 # Quick start
 
 The LDA app can be found in `apps/lda/`. **From this point on, all instructions will assume you are in `apps/lda/`.** After building the main Petuum libraries (as explained earlier in this manual), you can build the LDA app from `apps/lda` by running
