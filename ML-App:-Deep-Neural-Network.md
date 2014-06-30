@@ -13,30 +13,28 @@ make
 This will put the DNN binary in the subdirectory `bin/`. You can test that the app works on the local machine (with 4 worker threads) using:
 
 ```
-scripts/run_dnn.sh 4 5 machinefiles/localserver datasets/para_imnet.txt datasets/data_ptt_file.txt datasets model
+scripts/run_dnn.sh 4 5 machinefiles/localserver datasets/para_imnet.txt datasets/data_ptt_file.txt model/weights.txt model/biases.txt
 ```
 
-The DNN app runs in the background (progress is output to stdout). After the app terminates, you should get 2 output files in <model>:
+The DNN app runs in the background (progress is output to stdout). After the app terminates, you should get 2 output files:
 
 ```
-weights.dat
-biases.dat
+model/weights.txt
+model/biases.txt
 ```
 
-`weights.dat` saves the weight matrices in float binary format. The order is: weight matrix between layer 1 (input layer) and layer 2 (the first hidden layer), weight matrix between layer 2 and layer 3, etc. All matrices are saved in row major order.
+`weights.txt` saves the weight matrices. The order is: weight matrix between layer 1 (input layer) and layer 2 (the first hidden layer), weight matrix between layer 2 and layer 3, etc. All matrices are saved in row major order and each line corresponds to a row.
 
-`biases.dat` saves the bias vectors in float binary format. The order is: bias vector on layer 2 (the first hidden layer), bias vector on layer 3, etc.
+`biases.txt` saves the bias vectors. The order is: bias vector on layer 2 (the first hidden layer), bias vector on layer 3, etc. Each line is a bias vector.
 
 # Input data format
 
-The input data are stored in the file：
-
-```
-<client_id>_data.txt
-```
-
 We assume users have partitioned the data into M pieces, where M is the total number of clients (machines).
-Each client whose client id is `<client_id>` will read one piece from `<client_id>_data.txt`. Note that the data file name is required to be in the format of `<client_id>_data.txt`. `<client_id>_data.txt` stores the class label and feature vector of a data sample in each line. The format of each line is:
+Each client will be in charge of one piece. User needs to provide a file recording the data partition information. In this file, each line corresponds to one data partition. The format of each line is
+```
+<data_file> \t <num_data_in_partition>
+```
+`<num_data_in_partition>` is the number of data points in this partition. `<data_file>` stores the class label and feature vector of a data sample in each line. The format of each line is:
 ```
 <class_label> \t <feature vector>
 ```
@@ -62,13 +60,19 @@ scripts/gen_data.sh   <num_train_data> <dim_feature> <num_classes> <num_partitio
 * `<num_partitions>`: how many pieces the data is going to be partitioned into
 * `<save_dir>`: the directory where the generated data will be saved
 
-The generator will generate an amount of `<num_partitions>` files storing class labels and feature vectors. The data files are automatically named as 0_data.txt, 1_data.txt, etc. The generator will also generate a file `data_ptt_file.txt` which records the number of training data points in each partition.
+The generator will generate an amount of `<num_partitions>` files storing class labels and feature vectors. The data files are automatically named as 0_data.txt, 1_data.txt, etc. The generator will also generate a file `data_ptt_file.txt` where each line stores the data file of one data partition and the number of points in this partition. 
 
-For example, you can create a dataset by running the following command. It will generate a dataset where the number of training examples is 10000, feature dimension is 440 and number of classes are 1993. Moreover, it will partition the dataset into 3 pieces. In the directory `./datasets`, you can find three data files 0_data.txt, 1_data.txt, 2_data.txt and a `data_ptt_file.txt` file in which you can find three numbers: 3333 3333 3334, which correspond to the number of training points in partition 0, 1, 2.
-
+For example, you can create a dataset by running the following command. It will generate a dataset where the number of training examples is 10000, feature dimension is 440 and number of classes are 1993. Moreover, it will partition the dataset into 3 pieces. 
 ```
-scripts/gen_data.sh 10000 440 1993 3 ./datasets
+scripts/gen_data.sh 10000 440 1993 3 datasets
 ```
+In the directory `datasets`, you can find three data files 0_data.txt, 1_data.txt, 2_data.txt and a `data_ptt_file.txt` file in which you can find three lines:
+```
+datasets/0_data.txt	3333
+datasets/1_data.txt	3333
+datasets/2_data.txt	3334
+```
+Each line corresponds to one data partition and contains the data file of this partition and number of data points in this partition.
 
 # Running the Deep Neural Network application
 
@@ -124,4 +128,3 @@ for distributed version, and
 scripts/kill_dnn.sh <petuum_ps_hostfile>
 ```
 for single machine version.
-
