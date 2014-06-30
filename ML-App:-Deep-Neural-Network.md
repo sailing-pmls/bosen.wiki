@@ -1,14 +1,6 @@
 # Deep Neural Network
 
-Given an input matrix `X` (with some missing entries), the Matrix Factorization app (MF for short) learns two matrices `L` and `R` such that `L*R` is approximately equal to `X` (except where elements of `X` are missing).
-
-If `X` is N-by-M, then `L` will be N-by-K and `R` will be K-by-M. Here, K is a user-supplied parameter (the “rank”) that controls the accuracy of the factorization. Higher values of K usually result in a more accurate factorization, but at the cost of additional computation.
-
-MF is commonly used to perform Collaborative Filtering, where `X` represents the known relationships between two categories of things - for example, `X(i,j) = v` might mean that “person i gave product j rating v”. Because we might not know all possible relationships in `X`, we can use MF to predict the unknown relationships. Specifically, we can predict any missing entry `X(i,j)`, using the learnt matrices `L` and `R`:
-
-`X(i,j) = L(i,1)*R(1,i) + L(i,2)*R(2,i) + ... + L(i,K)*R(K,i)`
-
-Our MF app uses the Stochastic Gradient Descent (SGD) algorithm to learn the matrices `L`, `R`, with optional L2 regularization.
+In this app, we implemented Deep Neural Network (DNN) for multi-class classification. The DNN consists of an input layer, arbitrary number of hidden layers and an output layer. Each layer contains a certain amount of neuron units. Each unit in the input layer corresponds to a component in the feature vector. We represent the class label using 1-of-K coding and each unit in the output layer corresponds to a class label. The number of hidden layers and the number of units in each hidden layer are configured by the users. Units between adjacent layers are fully connected. In terms of DNN learning, we use the cross entropy loss and stochastic gradient descent where the gradient is computed using backpropagation method.
 
 # Quick start
 
@@ -93,12 +85,12 @@ scripts/run_dnn.sh
 The basic syntax is
 
 ```
-scripts/run_matrixfact.sh <datafile> <K> <iters> <output_prefix> <petuum_ps_hostfile> <client_worker_threads> "additional options"
+scripts/run_dnn.sh   <num_worker_threads> <staleness> <host_file> <parameter_file> <data_partition_file> <data_dir> <snapshot_dir> <resume_dir>
 ```
-* `<datafile>`: path to input data file
-* `<K>`: factorization rank
-* `<iters>`: number of iterations to run; one iteration = touch every matrix element once
-* `<output_prefix>`: the factor matrices L and R will be written to `<output_prefix>.L`, `<output_prefix>.R`
+* `<num_worker_threads>`: how many worker threads to use in each machine
+* `<staleness>`: staleness value
+* `<hostfile>`: machine configuration file
+* `<parameterfile>`: configuration file on DNN parameters`
 * `<petuum_ps_hostfile>`: Petuum server configuration file, as described earlier in this manual
 * `<client_worker_threads>`: how many worker threads to use on each machine
 
@@ -116,9 +108,9 @@ scripts/run_matrixfact.sh sampledata/9x9_3blocks 3 100 mf_output scripts/localse
 
 **Note:** If the objective function shows `nan` (not a number), it usually means the step size is too large. Divide `--init_step_size` by 10, and try again. You may need to do this several times.
 
-## Terminating the MF app
+## Terminating the DNN app
 
-The MF app runs in the background, and outputs its progress to stdout. If you need to terminate the app before it finishes, just run
+The DNN app runs in the background, and outputs its progress to stdout. If you need to terminate the app before it finishes, just run
 
 ```
 scripts/kill_dnn.sh <petuum_ps_hostfile>
