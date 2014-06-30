@@ -152,9 +152,9 @@ python scripts/matrixfact_data_partitioner.py 9 sampledata/9x9_3blocks sampledat
 
 where we have used `<entries-per-block> = 9`.
 
-# Experimental features
+# Special features
 
-The following features are experimental. They provide additional functionality, but may slow down execution.
+The following features provide additional functionality, but may slow down execution.
 
 ## Snapshots and failure recovery
 
