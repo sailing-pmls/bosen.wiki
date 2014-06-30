@@ -65,13 +65,7 @@ You’re now ready to compile Petuum. This requires a working internet connectio
 make
 ```
 
-This process will take between 5-30 minutes, depending on your machine and the speed of your internet connection. To use the STRADS model scheduler, you will also need to
-
-```
-TODO: fixme
-```
-
-Again, this will take around 5-30 minutes to compile. We’ll explain how to compile and run Petuum’s built-in apps later in this manual, as well as how to write your own applications.
+This process will take between 5-30 minutes, depending on your machine and the speed of your internet connection. We’ll explain how to compile and run Petuum’s built-in apps later in this manual, as well as how to write your own applications.
 
 **Note:** If the build process fails for any reason (e.g. your internet connection goes down while the make system is downloading dependencies), we recommend performing a full-clean of Petuum and all downloaded dependencies via `make distclean`, before you attempt to recompile with `make`. Note that the usual `make clean` only deletes the Petuum libraries, but not the dependencies (so if the dependencies are corrupt, `make` will still fail).
 
