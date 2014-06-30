@@ -151,7 +151,7 @@ The parameters are nearly the same as those in distributed DNN, except in "addit
 ```
 --ps_row_in_memory_limit <ps_row_in_memory_limit_value>
 ``` 
-which is Number of rows in weight matrices to store in memory. The rest will go to disk. 
+which is the number of rows in weight matrices to store in memory. The rest will go to disk. 
 
 # Output format
 The app outputs two files:
