@@ -58,10 +58,12 @@ scripts/gen_data.sh   <num_train_data> <dim_feature> <num_classes> <num_partitio
 * `<num_partitions>`: how many pieces the data is going to be partitioned into
 * `<save_dir>`: the directory where the generated data will be saved
 
-For example, you can create a dataset by running the following command. It will generate a dataset where the number of training examples is 10000, feature dimension is 440 and number of classes are 1993. Moreover, it will partition the dataset into 3 pieces and save them to /home/pengtaox/dnn_jun_release/petuum/apps/dnn/datasets
+The generator will generate an amount of `<num_partitions>` files storing feature vectors and an amount of `<num_partitions>` files storing class labels. The feature files are automatically named as 0_fea.dat, 1_fea.dat, etc. The label files are automatically named as 0_label.txt, 1_label.txt, etc.
+
+For example, you can create a dataset by running the following command. It will generate a dataset where the number of training examples is 10000, feature dimension is 440 and number of classes are 1993. Moreover, it will partition the dataset into 3 pieces. In the directory `./datasets`, you can find three feature files 0_fea.dat, 1_fea.dat, 2_fea.dat and three label files 0_label.txt, 1_label.txt, 2_label.txt.
 
 ```
-scripts/gen_data.sh 10000 440 1993 3 /home/pengtaox/dnn_jun_release/petuum/apps/dnn/datasets
+scripts/gen_data.sh 10000 440 1993 3 ./datasets
 ```
 
 # Running the Deep Neural Network application
