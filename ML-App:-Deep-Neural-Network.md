@@ -101,7 +101,17 @@ For example, to run the DNN app on local machine (one client) where the number o
 ```
 scripts/run_dnn.sh 4 5 machinefiles/localserver datasets/para_imnet.txt datasets/data_ptt_file.txt datasets model
 ```
+# Output format
+The app automatically names the output files as:
+```
+weights.dat
+biases.dat
+```
+and saves them to the output model directory `<model>` specified by users.
 
+`weights.dat` saves the weight matrices in float binary format. The order is: weight matrix between layer 1 (input layer) and layer 2 (the first hidden layer), weight matrix between layer 2 and layer 3, etc. All matrices are saved in row major order.
+
+`biases.dat` saves the bias vectors in float binary format. The order is: bias vector on layer 2 (the first hidden layer), bias vector on layer 3, etc.
 ## Terminating the DNN app
 
 The DNN app runs in the background, and outputs its progress to stdout. If you need to terminate the app before it finishes, just run
