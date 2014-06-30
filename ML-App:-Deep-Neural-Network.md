@@ -23,21 +23,25 @@ weights.dat
 biases.dat
 ```
 
-`weights.dat` saves the weight matrices in binary format. The order is: weight matrix between layer 1 (input layer) and layer 2 (the first hidden layer), weight matrix between layer 2 and layer 3, etc. All matrices are saved in row major order.
+`weights.dat` saves the weight matrices in float binary format. The order is: weight matrix between layer 1 (input layer) and layer 2 (the first hidden layer), weight matrix between layer 2 and layer 3, etc. All matrices are saved in row major order.
 
-`biases.dat` saves the bias vectors in binary format. The order is: bias vector on layer 2 (the first hidden layer), bias vector on layer 3, etc.
+`biases.dat` saves the bias vectors in float binary format. The order is: bias vector on layer 2 (the first hidden layer), bias vector on layer 3, etc.
 
 # Input data format
 
-The input data are stored in two files：
+The input data are stored in the file：
 
 ```
-<client_id>_fea.dat
-<client_id>_label.txt
+<client_id>_data.txt
 ```
 
 We assume users have partitioned the data into M pieces, where M is the total number of clients (machines).
-Each client whose client id is `<client_id>` will read one piece from `<client_id>_fea.dat` and `<client_id>_label.txt`. `<client_id>_fea.dat` stores the feature vectors in float binary format. The format is: feature vector of sample 1, feature vector of sample 2, etc. `<client_id>_label.txt` stores the class labels in text format. Each line contains a class label. The format is: class label of sample 1, class label of sample 2, etc. Note that class label starts from 0. If there are K classes, the range of class labels are [0,1,...,K-1]. 
+Each client whose client id is `<client_id>` will read one piece from `<client_id>_data.txt`. `<client_id>_data.txt` stores the class label and feature vector of a data sample in each line. The format of each line is:
+```
+<class_label> \t <feature vector>
+```
+components in the feature vector are separated with single black.
+Note that class label starts from 0. If there are K classes, the range of class labels are [0,1,...,K-1]. 
  
 
 ## Creating synthetic data
@@ -58,7 +62,7 @@ scripts/gen_data.sh   <num_train_data> <dim_feature> <num_classes> <num_partitio
 * `<num_partitions>`: how many pieces the data is going to be partitioned into
 * `<save_dir>`: the directory where the generated data will be saved
 
-The generator will generate an amount of `<num_partitions>` files storing feature vectors and an amount of `<num_partitions>` files storing class labels. The feature files are automatically named as 0_fea.dat, 1_fea.dat, etc. The label files are automatically named as 0_label.txt, 1_label.txt, etc.
+The generator will generate an amount of `<num_partitions>` files storing feature vectors and an amount of `<num_partitions>` files storing class labels. The feature files are automatically named as 0_fea.dat, 1_fea.dat, etc. The label files are automatically named as 0_label.txt, 1_label.txt, etc. The generator will also generate a file `data_ptt_file.txt` which records the number of training data points in each partition.
 
 For example, you can create a dataset by running the following command. It will generate a dataset where the number of training examples is 10000, feature dimension is 440 and number of classes are 1993. Moreover, it will partition the dataset into 3 pieces. In the directory `./datasets`, you can find three feature files 0_fea.dat, 1_fea.dat, 2_fea.dat and three label files 0_label.txt, 1_label.txt, 2_label.txt.
 
@@ -77,7 +81,7 @@ scripts/run_dnn.sh
 The basic syntax is
 
 ```
-scripts/run_dnn.sh   <num_worker_threads> <staleness> <host_file> <parameter_file> <data_partition_file> <data_dir> <snapshot_dir> <resume_dir>
+scripts/run_dnn.sh   <num_worker_threads> <staleness> <hostfile> <parameter_file> <data_partition_file> <data_dir> <model_dir> "additional options"
 ```
 * `<num_worker_threads>`: how many worker threads to use in each machine
 * `<staleness>`: staleness value
