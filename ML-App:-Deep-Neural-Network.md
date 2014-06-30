@@ -16,38 +16,20 @@ This will put the DNN binary in the subdirectory `bin/`. You can test that the a
 scripts/run_dnn.sh 4 5 machinefiles/localserver datasets/para_imnet.txt datasets/data_ptt_file.txt datasets model
 ```
 
-The script will return to the shell in a few seconds. This is normal behavior: the DNN app is run in the background (progress is output to stdout). You should get 2 output files:
+The DNN app is run in the background (progress is output to stdout). After the app terminates, you should get 2 output files in <model>:
 
 ```
-mf_output.L
-mf_output.R
+weights.dat
+biases.dat
 ```
 
-In both files, you should see that lines 1-3 are similar, lines 4-6 are similar, and lines 7-9 are similar. For example, `mf_output.L` might look something like this:
+weights.dat saves the weight matrices in binary format. The order is: weight matrix between layer 0 (input layer) and layer 1 (the first hidden layer), weight matrix between layer 1 and layer 2, etc. All matrices are saved in row major order.
 
-```
-0.308813 0.963073 -0.555122
-0.308813 0.963073 -0.555122
-0.308813 0.963073 -0.555122
-1.29682 -0.362354 0.602023
-1.29682 -0.362354 0.602023
-1.29682 -0.362354 0.602023
-```
+biases.dat saves the bias vectors in binary format. The order is: bias vector on layer 1 (the first hidden layer), bias vector on layer 2, etc.
 
-You won’t see the exact same numeric values in different runs --- that's expected behavior, since there are multiple ways to factorize `X = L*R`. All you need to confirm is that each group of 3 lines is similar.
+# Input data format
 
-# Input matrix format
 
-The MF app takes a sparse matrix as input:
-
-```
-row_0 col_0 value_0
-row_1 col_1 value_1
-row_2 col_2 value_2
-...
-```
-
-This says that the matrix has elements `(row_0,col_0) = value_0`, `(row_1,col_1) = value_1`, and so on. If a matrix element is not explicitly specified, it is treated as a missing value, which is **not** the same as a zero value. In the Collaborative Filtering task, missing values are those that you want to predict, e.g. “How much will user x like product y?”
 
 ## Creating synthetic data
 
