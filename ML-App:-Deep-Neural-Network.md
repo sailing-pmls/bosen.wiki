@@ -16,7 +16,7 @@ This will put the DNN binary in the subdirectory `bin/`. You can test that the a
 scripts/run_dnn.sh 4 5 machinefiles/localserver datasets/para_imnet.txt datasets/data_ptt_file.txt datasets model
 ```
 
-The DNN app is run in the background (progress is output to stdout). After the app terminates, you should get 2 output files in <model>:
+The DNN app runs in the background (progress is output to stdout). After the app terminates, you should get 2 output files in <model>:
 
 ```
 weights.dat
@@ -36,7 +36,7 @@ The input data are stored in the file：
 ```
 
 We assume users have partitioned the data into M pieces, where M is the total number of clients (machines).
-Each client whose client id is `<client_id>` will read one piece from `<client_id>_data.txt`. `<client_id>_data.txt` stores the class label and feature vector of a data sample in each line. The format of each line is:
+Each client whose client id is `<client_id>` will read one piece from `<client_id>_data.txt`. Note that the data file name is required to be in the format of `<client_id>_data.txt`. `<client_id>_data.txt` stores the class label and feature vector of a data sample in each line. The format of each line is:
 ```
 <class_label> \t <feature vector>
 ```
@@ -62,9 +62,9 @@ scripts/gen_data.sh   <num_train_data> <dim_feature> <num_classes> <num_partitio
 * `<num_partitions>`: how many pieces the data is going to be partitioned into
 * `<save_dir>`: the directory where the generated data will be saved
 
-The generator will generate an amount of `<num_partitions>` files storing feature vectors and an amount of `<num_partitions>` files storing class labels. The feature files are automatically named as 0_fea.dat, 1_fea.dat, etc. The label files are automatically named as 0_label.txt, 1_label.txt, etc. The generator will also generate a file `data_ptt_file.txt` which records the number of training data points in each partition.
+The generator will generate an amount of `<num_partitions>` files storing class labels and feature vectors. The data files are automatically named as 0_data.txt, 1_data.txt, etc. The generator will also generate a file `data_ptt_file.txt` which records the number of training data points in each partition.
 
-For example, you can create a dataset by running the following command. It will generate a dataset where the number of training examples is 10000, feature dimension is 440 and number of classes are 1993. Moreover, it will partition the dataset into 3 pieces. In the directory `./datasets`, you can find three feature files 0_fea.dat, 1_fea.dat, 2_fea.dat and three label files 0_label.txt, 1_label.txt, 2_label.txt.
+For example, you can create a dataset by running the following command. It will generate a dataset where the number of training examples is 10000, feature dimension is 440 and number of classes are 1993. Moreover, it will partition the dataset into 3 pieces. In the directory `./datasets`, you can find three data files 0_data.txt, 1_data.txt, 2_data.txt and a `data_ptt_file.txt` file in which you can find three numbers: 3333 3333 3334, which correspond to the number of training points in each partition.
 
 ```
 scripts/gen_data.sh 10000 440 1993 3 ./datasets
