@@ -13,14 +13,14 @@ make
 This will put the DNN binary in the subdirectory `bin/`. You can test that the app works on the local machine (with 4 worker threads) using:
 
 ```
-scripts/run_dnn.sh 4 5 machinefiles/localserver datasets/para_imnet.txt datasets/data_ptt_file.txt model/weights.txt model/biases.txt
+scripts/run_dnn.sh 4 5 machinefiles/localserver datasets/para_imnet.txt datasets/data_ptt_file.txt weights.txt biases.txt
 ```
 
 The DNN app runs in the background (progress is output to stdout). After the app terminates, you should get 2 output files:
 
 ```
-model/weights.txt
-model/biases.txt
+weights.txt
+biases.txt
 ```
 
 `weights.txt` saves the weight matrices. The order is: weight matrix between layer 1 (input layer) and layer 2 (the first hidden layer), weight matrix between layer 2 and layer 3, etc. All matrices are saved in row major order and each line corresponds to a row.
@@ -101,9 +101,9 @@ The final argument, `"additional options"`, is an optional quote-enclosed string
 * `--ps_resume_clock x`: if specified, resume from iteration `x` (note: if `--staleness s` is specified, then we resume from iteration `x-s` instead)
 * `--ps_resume_dir x`: resume from snapshots in directory `x`. You can continue to take snapshots by specifying `--ps_snapshot_dir y`, but do make sure directory `y` is not the same as `x`!
 
-For example, to run the DNN app on local machine (one client) where the number of worker thread is 4, staleness is 5, machine file is `machinefiles/localserver`, DNN configuration file is `datasets/para_imnet.txt`, data partition file is `datasets/data_ptt_file.txt`, weight matrices path is `model/weights.txt`, bias vectors path is `model/biases.txt`, use the following command:
+For example, to run the DNN app on local machine (one client) where the number of worker thread is 4, staleness is 5, machine file is `machinefiles/localserver`, DNN configuration file is `datasets/para_imnet.txt`, data partition file is `datasets/data_ptt_file.txt`, weight matrices path is `weights.txt`, bias vectors path is `biases.txt`, use the following command:
 ```
-scripts/run_dnn.sh 4 5 machinefiles/localserver datasets/para_imnet.txt datasets/data_ptt_file.txt model/weights.txt model/biases.txt
+scripts/run_dnn.sh 4 5 machinefiles/localserver datasets/para_imnet.txt datasets/data_ptt_file.txt weights.txt biases.txt
 ```
 
 ## Format of DNN Configuration File
@@ -154,7 +154,7 @@ The parameters are nearly the same as those in distributed DNN, except in "addit
 which is the number of rows in weight matrices to store in memory. The rest will go to disk. 
 Here is an example based off the Quick Start:
 ```
-scripts/run_dnn_sn.sh 4 5 dnnlocal datasets/para_imnet.txt datasets/data_ptt_file.txt model/weights.txt model/biases.txt
+scripts/run_dnn_sn.sh 4 5 dnnlocal datasets/para_imnet.txt datasets/data_ptt_file.txt weights.txt biases.txt
 ```
 # Output format
 The app outputs two files:
