@@ -1,6 +1,6 @@
 # Deep Neural Network
 
-In this app, we implemented Deep Neural Network (DNN) for multi-class classification. The DNN consists of an input layer, arbitrary number of hidden layers and an output layer. Each layer contains a certain amount of neuron units. Each unit in the input layer corresponds to a component in the feature vector. We represent the class label using 1-of-K coding and each unit in the output layer corresponds to a class label. The number of hidden layers and the number of units in each hidden layer are configured by the users. Units between adjacent layers are fully connected. In terms of DNN learning, we use the cross entropy loss and stochastic gradient descent where the gradient is computed using backpropagation method.
+In this app, we implemented Deep Neural Network (DNN) for multi-class classification. The DNN consists of an input layer, arbitrary number of hidden layers and an output layer. Each layer contains a certain amount of neuron units. Each unit in the input layer corresponds to an element in the feature vector. We represent the class label using 1-of-K coding and each unit in the output layer corresponds to a class label. The number of hidden layers and the number of units in each hidden layer are configured by the users. Units between adjacent layers are fully connected. In terms of DNN learning, we use the cross entropy loss and stochastic gradient descent where the gradient is computed using backpropagation method.
 
 # Quick start
 
@@ -38,7 +38,7 @@ Each client will be in charge of one piece. User needs to provide a file recordi
 ```
 <class_label> \t <feature vector>
 ```
-components in the feature vector are separated with single black.
+Elements in the feature vector are separated with single blank.
 Note that class label starts from 0. If there are K classes, the range of class labels are [0,1,...,K-1]. 
  
 
@@ -85,15 +85,15 @@ scripts/run_dnn.sh
 The basic syntax is
 
 ```
-scripts/run_dnn.sh   <num_worker_threads> <staleness> <hostfile> <parameter_file> <data_partition_file> <data_dir> <model_dir> "additional options"
+scripts/run_dnn.sh   <num_worker_threads> <staleness> <hostfile> <parameter_file> <data_partition_file> <model_weight_file> <model_bias_file> "additional options"
 ```
 * `<num_worker_threads>`: how many worker threads to use in each machine
 * `<staleness>`: staleness value
 * `<hostfile>`: machine configuration file
 * `<parameter_file>`: configuration file on DNN parameters`
 * `<data_partition_file>`: a file containing the number of training points in each data partition
-* `<data_dir>`: the directory where the input data should be read
-* `<model_dir>`: the directory where the output model should be saved
+* `<model_weight_file>`: the path where the output weight matrices will be stored
+* `<model_bias_file>`: the path there the output bias vectors will be stored
 
 The final argument, `"additional options"`, is an optional quote-enclosed string of the form `"--opt1 x --opt2 y ..."` (you may omit this if you wish). This is used to pass in the following optional arguments:
 * `--ps_snapshot_clock x`: take snapshots every `x` iterations
@@ -101,21 +101,20 @@ The final argument, `"additional options"`, is an optional quote-enclosed string
 * `--ps_resume_clock x`: if specified, resume from iteration `x` (note: if `--staleness s` is specified, then we resume from iteration `x-s` instead)
 * `--ps_resume_dir x`: resume from snapshots in directory `x`. You can continue to take snapshots by specifying `--ps_snapshot_dir y`, but do make sure directory `y` is not the same as `x`!
 
-For example, to run the DNN app on local machine (one client) where the number of worker thread is 4, staleness is 5, machine file is `machinefiles/localserver`, DNN configuration file is `datasets/para_imnet.txt`, data partition file is `datasets/data_ptt_file.txt`, input data directory is `datasets`, output model directory is `model`, use the following command:
+For example, to run the DNN app on local machine (one client) where the number of worker thread is 4, staleness is 5, machine file is `machinefiles/localserver`, DNN configuration file is `datasets/para_imnet.txt`, data partition file is `datasets/data_ptt_file.txt`, weight matrices path is `model/weights.txt`, bias vectors path is `model/biases.txt`, use the following command:
 ```
-scripts/run_dnn.sh 4 5 machinefiles/localserver datasets/para_imnet.txt datasets/data_ptt_file.txt datasets model
+scripts/run_dnn.sh 4 5 machinefiles/localserver datasets/para_imnet.txt datasets/data_ptt_file.txt model/weights.txt model/biases.txt
 ```
 # Output format
-The app automatically names the output files as:
+The app outputs two files:
 ```
-weights.dat
-biases.dat
+<model_weight_file>
+<model_bias_file>
 ```
-and saves them to the output model directory `<model>` specified by users.
 
-`weights.dat` saves the weight matrices in float binary format. The order is: weight matrix between layer 1 (input layer) and layer 2 (the first hidden layer), weight matrix between layer 2 and layer 3, etc. All matrices are saved in row major order.
+`weights.txt` saves the weight matrices. The order is: weight matrix between layer 1 (input layer) and layer 2 (the first hidden layer), weight matrix between layer 2 and layer 3, etc. All matrices are saved in row major order and each line corresponds to a row. Elements in each row are separated with blank.
 
-`biases.dat` saves the bias vectors in float binary format. The order is: bias vector on layer 2 (the first hidden layer), bias vector on layer 3, etc.
+`biases.txt` saves the bias vectors. The order is: bias vector on layer 2 (the first hidden layer), bias vector on layer 3, etc. Each line is a bias vector. Elements in each vector are separated with blank.
 ## Terminating the DNN app
 
 The DNN app runs in the background, and outputs its progress to stdout. If you need to terminate the app before it finishes, just run
