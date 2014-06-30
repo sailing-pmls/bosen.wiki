@@ -124,3 +124,4 @@ for distributed version, and
 scripts/kill_dnn.sh <petuum_ps_hostfile>
 ```
 for single machine version.
+
