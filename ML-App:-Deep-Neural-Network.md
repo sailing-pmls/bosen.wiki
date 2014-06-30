@@ -102,8 +102,6 @@ For example, to run the DNN app on local machine (one client) where the number o
 scripts/run_dnn.sh 4 5 machinefiles/localserver datasets/para_imnet.txt datasets/data_ptt_file.txt datasets model
 ```
 
-**Note:** If the objective function shows `nan` (not a number), it usually means the step size is too large. Divide `--init_step_size` by 10, and try again. You may need to do this several times.
-
 ## Terminating the DNN app
 
 The DNN app runs in the background, and outputs its progress to stdout. If you need to terminate the app before it finishes, just run
@@ -111,100 +109,9 @@ The DNN app runs in the background, and outputs its progress to stdout. If you n
 ```
 scripts/kill_dnn.sh <petuum_ps_hostfile>
 ```
-
-# Output format
-
-The MF app outputs the two factor matrices `L`, `R` to `<output_prefix>.L`, `<output_prefix>.R`. These are whitespace-separated arrays of floating-point values:
-* `<output_path>.L` will contain N lines, with K numbers on each line
-* `<output_path>.R` will contain M lines, with K numbers on each line (it is the transpose of R)
-
-# Handling large input data
-
-By default, the MF app loads the whole input matrix into memory for maximum speed. If memory is limited, you can make the MF app read the matrix off disk. This requires some preprocessing; run the following command for instructions:
-
+for distributed version, and 
 ```
-python scripts/matrixfact_data_partitioner.py
+scripts/kill_dnn.sh <petuum_ps_hostfile>
 ```
+for single machine version.
 
-The basic syntax is
-
-```
-python scripts/matrixfact_data_partitioner.py <entries-per-block> <input-matrix-file> <output-offsets-file>
-```
-* `<entries-per-block>`: number of matrix entries to assign to each block; we suggest 1000000 (1 million)
-* `<input-matrix-file>`: the input matrix file to be processed
-* `<output-offsets-file>`: the output offsets file
-
-Note that the total number of blocks must be larger than the total number of worker threads across all machines, or the MF app will fail.
-
-Once you have created `<output-offsets-file>`, you just need to provide it to the MF app using `"--offsetsfile <output-offsets-file>"`. As an example, please try the following command:
-
-```
-scripts/run_matrixfact.sh sampledata/9x9_3blocks 3 100 mf_output scripts/localserver 4 "--offsetsfile sampledata/9x9_3blocks.offsets"
-```
-
-We provide the file `sampledata/9x9_3blocks.offsets`, but you can also generate it yourself by running
-
-```
-python scripts/matrixfact_data_partitioner.py 9 sampledata/9x9_3blocks sampledata/9x9_3blocks.offsets
-```
-
-where we have used `<entries-per-block> = 9`.
-
-# Experimental features
-
-The following features are experimental. They provide additional functionality, but may reduce performance.
-
-## Snapshots and failure recovery
-
-The MF app supports snapshots and failure recovery via the following `"additional options"`:
-* `--ps_snapshot_dir x`: save and load snapshots to/from directory `x` (please make sure `x` already exists!)
-* `--ps_snapshot_clock x`: take snapshots every `x` iterations
-* `--ps_resume_clock x`: if specified, resume from iteration `x` (note: if `--staleness s` is specified, then we resume from iteration `x-s` instead)
-
-You can try this with the Quick Start example:
-
-```
-mkdir snap
-scripts/run_matrixfact.sh sampledata/9x9_3blocks 3 100 mf_output scripts/localserver 4 "--ps_snapshot_dir snap --ps_snapshot_clock 10"
-```
-
-This takes snapshots every 10th iteration. To resume from iteration 50, run
-
-```
-scripts/run_matrixfact.sh sampledata/9x9_3blocks 3 100 mf_output scripts/localserver 4 "--ps_snapshot_dir snap --ps_snapshot_clock 10 --ps_resume_clock 50"
-```
-
-**NOTE:** if you want to start a fresh run without resuming from an existing snapshot, you should delete everything inside `--ps_snapshot_dir`.
-
-## Limited-memory single-machine MF (out-of-core Parameter Server)
-
-If you only have one machine with limited memory, you may wish to try the single-machine PS version of the MF app. This version has out-of-core support for the factor matrices `L`, `R`, meaning that it can store them on disk rather than in memory (but at the cost of performance). To see the instructions, run
-
-```
-scripts/run_matrixfact_sn.sh
-```
-
-The syntax is almost identical to the regular MF app:
-
-```
-scripts/run_matrixfact_sn.sh <datafile> <K> <iters> <output_prefix> <ps_row_in_memory_limit> <client_worker_threads> "additional options"
-```
-
-In place of `<petuum_ps_hostfile>`, you instead provide an integer `<ps_row_in_memory_limit>` that controls how many rows of `L`, `R` can be cached in memory. For example, if `<ps_row_in_memory_limit> = 5`, then at most 5 rows of `L` and 5 rows of `R` can be cached in memory, while the full matrices are stored on disk. The more rows you can afford to cache in memory, the faster the app will run.
-
-Here is an example based off the Quick Start:
-
-```
-scripts/run_matrixfact_sn.sh sampledata/9x9_3blocks 3 100 mf_output 6 4
-```
-
-In this example, we have only allowed 6 (out of 9) rows of `L`, `R` to be held in memory.
-
-**Note 1:** The single machine MF is optional. You can always use the normal MF app with just one machine.
-
-**Note 2:** The single machine MF creates a temporary directory `<output_prefix>.matrixfact_sn.localooc` in order to store `L`, `R` on disk. Do not delete this directory while the program is running.
-
-**Note 3:** The single machine MF also supports `--offsetsfile`. This way, you can keep both the input matrix and the factors `L`, `R` on disk, without worrying about memory limits.
-
-**Note 4:** The single machine MF does not support snapshots and recovery. `--ps_snapshot_clock` and `--ps_resume_clock` have absolutely no effect.
