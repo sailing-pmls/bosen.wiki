@@ -23,9 +23,9 @@ weights.dat
 biases.dat
 ```
 
-weights.dat saves the weight matrices in binary format. The order is: weight matrix between layer 0 (input layer) and layer 1 (the first hidden layer), weight matrix between layer 1 and layer 2, etc. All matrices are saved in row major order.
+`weights.dat` saves the weight matrices in binary format. The order is: weight matrix between layer 0 (input layer) and layer 1 (the first hidden layer), weight matrix between layer 1 and layer 2, etc. All matrices are saved in row major order.
 
-biases.dat saves the bias vectors in binary format. The order is: bias vector on layer 1 (the first hidden layer), bias vector on layer 2, etc.
+`biases.dat` saves the bias vectors in binary format. The order is: bias vector on layer 1 (the first hidden layer), bias vector on layer 2, etc.
 
 # Input data format
 
