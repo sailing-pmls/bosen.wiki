@@ -37,7 +37,7 @@ The input data are stored in two files：
 ```
 
 We assume users have partitioned the data into M pieces, where M is the total number of clients (machines).
-Each client whose client id is \<client_id\> will read one piece from '<client_id>_fea.dat' and '<client_id>'_label.txt. '<client_id>_fea.dat' stores the feature vectors in float binary format. The format is: feature vector of sample 1, feature vector of sample 2, etc. '<client_id>_label.txt' stores the class labels in text format. Each line contains a class label. The format is: class label of sample 1, class label of sample 2, etc. Note that class label starts from 0. If there are K classes, the range of class labels are [0,1,...,K-1]. 
+Each client whose client id is \<client_id\> will read one piece from '\<client_id\>_fea.dat' and '\<client_id\>'_label.txt. '\<client_id\>_fea.dat' stores the feature vectors in float binary format. The format is: feature vector of sample 1, feature vector of sample 2, etc. '\<client_id\>_label.txt' stores the class labels in text format. Each line contains a class label. The format is: class label of sample 1, class label of sample 2, etc. Note that class label starts from 0. If there are K classes, the range of class labels are [0,1,...,K-1]. 
  
 
 ## Creating synthetic data
