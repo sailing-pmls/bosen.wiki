@@ -113,7 +113,7 @@ The DNN configurations are stored in <parameter_file>. Each line corresponds to 
 ```
 `<parameter_name>` is the name of the parameter. It is followed by a `:` (there is no blank between `<parameter_name>` and `:`). <parameter_value> is the value of this parameter. Note that `:` and <parameter_value> must be separated by a blank.
 
-The meaning of the parameters are:
+The list of parameters are their meanings are:
 
 * num_layers: number of layers, including input layer, hidden layers, and output layer
 * num_units_in_each_layer: number of units in each layer
@@ -123,6 +123,17 @@ The meaning of the parameters are:
 * num_smp_evaluate: when evaluating the objective function, we randomly sample <num_smp_evaluate> points to compute the objective 
 * num_iters_evaluate: every <num_iters_evaluate> iterations, we do an objective function evaluation
 
+Note that, the order of the parameters cannot be switched.
+Here is an example:
+```
+num_layers: 6
+num_units_in_each_layer: 440 512 512 512 512 1993
+num_epochs: 2
+stepsize: 0.05
+mini_batch_size: 10
+num_smp_evaluate: 2000
+num_iters_evaluate: 100
+```
 # Output format
 The app outputs two files:
 ```
