@@ -134,6 +134,20 @@ mini_batch_size: 10
 num_smp_evaluate: 2000
 num_iters_evaluate: 100
 ```
+# Single Machine Version DNN
+We also provide a single machine DNN, whose usage is almost the same as the distributed DNN.
+To see the instructions for the single machine DNN app, run
+
+```
+scripts/run_dnn.sh
+```
+
+The basic syntax is
+
+```
+scripts/run_dnn_sn.sh   <num_worker_threads> <staleness> <output_prefix> <parameter_file> <data_partition_file> <model_weight_file> <model_bias_file> "additional options"
+```
+<output_prefix> All other parameters are the same as those in distributed DNN. 
 # Output format
 The app outputs two files:
 ```
@@ -144,7 +158,7 @@ The app outputs two files:
 `weights.txt` saves the weight matrices. The order is: weight matrix between layer 1 (input layer) and layer 2 (the first hidden layer), weight matrix between layer 2 and layer 3, etc. All matrices are saved in row major order and each line corresponds to a row. Elements in each row are separated with blank.
 
 `biases.txt` saves the bias vectors. The order is: bias vector on layer 2 (the first hidden layer), bias vector on layer 3, etc. Each line is a bias vector. Elements in each vector are separated with blank.
-## Terminating the DNN app
+# Terminating the DNN app
 
 The DNN app runs in the background, and outputs its progress to stdout. If you need to terminate the app before it finishes, for distributed version, run
 
@@ -155,3 +169,5 @@ for single machine version, run
 ```
 scripts/kill_dnn_sn.sh
 ```
+
+ 
