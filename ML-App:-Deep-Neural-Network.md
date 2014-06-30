@@ -152,7 +152,10 @@ The parameters are nearly the same as those in distributed DNN, except in "addit
 --ps_row_in_memory_limit <ps_row_in_memory_limit_value>
 ``` 
 which is the number of rows in weight matrices to store in memory. The rest will go to disk. 
-
+Here is an example based off the Quick Start:
+```
+scripts/run_dnn_sn.sh 4 5 dnnlocal datasets/para_imnet.txt datasets/data_ptt_file.txt model/weights.txt model/biases.txt
+```
 # Output format
 The app outputs two files:
 ```
