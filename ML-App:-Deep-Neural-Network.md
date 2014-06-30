@@ -37,7 +37,7 @@ The input data are stored in two files：
 ```
 
 We assume users have partitioned the data into M pieces, where M is the total number of clients (machines).
-Each client whose client id is \<client_id\> will read one piece from '\<client_id\>_fea.dat' and '\<client_id\>'_label.txt. '\<client_id\>_fea.dat' stores the feature vectors in float binary format. The format is: feature vector of sample 1, feature vector of sample 2, etc. '\<client_id\>_label.txt' stores the class labels in text format. Each line contains a class label. The format is: class label of sample 1, class label of sample 2, etc. Note that class label starts from 0. If there are K classes, the range of class labels are [0,1,...,K-1]. 
+Each client whose client id is \<client_id\> will read one piece from `<client_id\>_fea.dat` and `\<client_id\>_label.txt`. `\<client_id\>_fea.dat` stores the feature vectors in float binary format. The format is: feature vector of sample 1, feature vector of sample 2, etc. `\<client_id\>_label.txt` stores the class labels in text format. Each line contains a class label. The format is: class label of sample 1, class label of sample 2, etc. Note that class label starts from 0. If there are K classes, the range of class labels are [0,1,...,K-1]. 
  
 
 ## Creating synthetic data
@@ -50,14 +50,13 @@ scripts/run_dnn_sn.sh
 The basic syntax is 
 
 ```
-scripts/gen_data.sh.sh <datafile> <K> <iters> <output_prefix> <petuum_ps_hostfile> <client_worker_threads> "additional options"
+scripts/gen_data.sh   <num_train_data> <dim_feature> <num_classes> <num_partitions> <save_dir>
 ```
-* `<datafile>`: path to input data file
-* `<K>`: factorization rank
-* `<iters>`: number of iterations to run; one iteration = touch every matrix element once
-* `<output_prefix>`: the factor matrices L and R will be written to `<output_prefix>.L`, `<output_prefix>.R`
-* `<petuum_ps_hostfile>`: Petuum server configuration file, as described earlier in this manual
-* `<client_worker_threads>`: how many worker threads to use on each machine
+* `<num_train_data>`: number of training data
+* `<dim_feature>`: dimension of features
+* `<num_classes>`: number of classes
+* `<num_partitions>`: how many pieces the data is going to be partitioned into
+* `<save_dir>`: the directory where the generated data will be saved
 
 For example, you can create a dataset by running the following command. It will generate a dataset where the number of training examples is 10000, feature dimension is 440 and number of classes are 1993. Moreover, it will partition the dataset into 3 pieces and save them to /home/pengtaox/dnn_jun_release/petuum/apps/dnn/datasets
 
