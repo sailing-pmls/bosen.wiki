@@ -149,8 +149,10 @@ scripts/run_dnn_sn.sh   <num_worker_threads> <staleness> <parameter_file> <data_
 ```
 The parameters are nearly the same as those in distributed DNN, except in "additional options", you can add
 ```
-
+--ps_row_in_memory_limit <ps_row_in_memory_limit_value>
 ``` 
+which is Number of rows in weight matrices to store in memory. The rest will go to disk. 
+
 # Output format
 The app outputs two files:
 ```
