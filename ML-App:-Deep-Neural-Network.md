@@ -105,6 +105,24 @@ For example, to run the DNN app on local machine (one client) where the number o
 ```
 scripts/run_dnn.sh 4 5 machinefiles/localserver datasets/para_imnet.txt datasets/data_ptt_file.txt model/weights.txt model/biases.txt
 ```
+
+## Format of DNN Configuration File
+The DNN configurations are stored in <parameter_file>. Each line corresponds to a parameter and its format is
+```
+<parameter_name>: <parameter_value>
+```
+`<parameter_name>` is the name of the parameter. It is followed by a `:` (there is no blank between `<parameter_name>` and `:`). <parameter_value> is the value of this parameter. Note that `:` and <parameter_value> must be separated by a blank.
+
+The meaning of the parameters are:
+```
+* num_layers: number of layers, including input layer, hidden layers, and output layer
+* num_units_in_each_layer: number of units in each layer
+* num_epochs: number of epochs in stochastic gradient descent training
+* stepsize: learn rate of stochastic gradient descent
+* mini_batch_size: mini batch size in each iteration
+* num_smp_evaluate: when evaluating the objective function, we randomly sample <num_smp_evaluate> points to compute the objective 
+* num_iters_evaluate: every <num_iters_evaluate> iterations, we do an objective function evaluation
+
 # Output format
 The app outputs two files:
 ```
