@@ -1,5 +1,4 @@
-
-STRADS
+Lasso / Logistic Regression
 =====
 STRADS is a distributed scheduler framework for solving a big model Machine Learning problems. It schedules model parameters to update for improving convergence speed while avoiding inter dependency among model parameters. This release contains two applications, Lasso and Logistic Regression as applications. 
 
