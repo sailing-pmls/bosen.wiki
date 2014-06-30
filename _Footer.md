@@ -12,4 +12,5 @@ STRADS is a distributed scheduler framework for solving a big model Machine Lear
 - 
 0.2 BUILDING 
 
+0.3
 
