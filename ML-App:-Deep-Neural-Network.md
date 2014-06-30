@@ -74,7 +74,7 @@ datasets/2_data.txt	3334
 ```
 Each line corresponds to one data partition and contains the data file of this partition and number of data points in this partition.
 
-# Running the Deep Neural Network application
+# Running the Deep Neural Network Application
 
 To see the instructions for the DNN app, run
 
@@ -147,7 +147,10 @@ The basic syntax is
 ```
 scripts/run_dnn_sn.sh   <num_worker_threads> <staleness> <parameter_file> <data_partition_file> <model_weight_file> <model_bias_file> "additional options"
 ```
-All parameters are the same as those in distributed DNN. 
+The parameters are nearly the same as those in distributed DNN, except in "additional options", you can add
+```
+
+``` 
 # Output format
 The app outputs two files:
 ```
