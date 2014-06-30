@@ -64,7 +64,7 @@ scripts/gen_data.sh   <num_train_data> <dim_feature> <num_classes> <num_partitio
 
 The generator will generate an amount of `<num_partitions>` files storing class labels and feature vectors. The data files are automatically named as 0_data.txt, 1_data.txt, etc. The generator will also generate a file `data_ptt_file.txt` which records the number of training data points in each partition.
 
-For example, you can create a dataset by running the following command. It will generate a dataset where the number of training examples is 10000, feature dimension is 440 and number of classes are 1993. Moreover, it will partition the dataset into 3 pieces. In the directory `./datasets`, you can find three data files 0_data.txt, 1_data.txt, 2_data.txt and a `data_ptt_file.txt` file in which you can find three numbers: 3333 3333 3334, which correspond to the number of training points in each partition.
+For example, you can create a dataset by running the following command. It will generate a dataset where the number of training examples is 10000, feature dimension is 440 and number of classes are 1993. Moreover, it will partition the dataset into 3 pieces. In the directory `./datasets`, you can find three data files 0_data.txt, 1_data.txt, 2_data.txt and a `data_ptt_file.txt` file in which you can find three numbers: 3333 3333 3334, which correspond to the number of training points in partition 0, 1, 2.
 
 ```
 scripts/gen_data.sh 10000 440 1993 3 ./datasets
@@ -86,20 +86,20 @@ scripts/run_dnn.sh   <num_worker_threads> <staleness> <hostfile> <parameter_file
 * `<num_worker_threads>`: how many worker threads to use in each machine
 * `<staleness>`: staleness value
 * `<hostfile>`: machine configuration file
-* `<parameterfile>`: configuration file on DNN parameters`
-* `<petuum_ps_hostfile>`: Petuum server configuration file, as described earlier in this manual
-* `<client_worker_threads>`: how many worker threads to use on each machine
+* `<parameter_file>`: configuration file on DNN parameters`
+* `<data_partition_file>`: a file containing the number of training points in each data partition
+* `<data_dir>`: the directory where the input data should be read
+* `<model_dir>`: the directory where the output model should be saved
 
 The final argument, `"additional options"`, is an optional quote-enclosed string of the form `"--opt1 x --opt2 y ..."` (you may omit this if you wish). This is used to pass in the following optional arguments:
-* `--staleness x`: turn on Stale Synchronous Parallel (SSP) consistency at staleness level `x`; often improves performance when using many machines
-* `--lambda x`: sets the L2 regularization strength to `x`; default is 0
-* `--offsetsfile x`: used to provide an "offsets file" for limited-memory situations; this will be explained in a later section
-* `--init_step_size x`, `--step_size_offset y`, `--step_size_pow z`: used to control the SGD step size. The step size at iteration `t` is `x * (y+t)^(-z)`. Default values are `x=0.5`, `y=100`, `z=0.5`.
+* `--ps_snapshot_clock x`: take snapshots every `x` iterations
+* `--ps_snapshot_dir x`: save snapshots to directory `x` (please make sure `x` already exists!)
+* `--ps_resume_clock x`: if specified, resume from iteration `x` (note: if `--staleness s` is specified, then we resume from iteration `x-s` instead)
+* `--ps_resume_dir x`: resume from snapshots in directory `x`. You can continue to take snapshots by specifying `--ps_snapshot_dir y`, but do make sure directory `y` is not the same as `x`!
 
-For example, to use staleness 5 and lambda 0.1 in the Quick Start example, run
-
+For example, to run the DNN app on local machine (one client) where the number of worker thread is 4, staleness is 5, machine file is `machinefiles/localserver`, DNN configuration file is `datasets/para_imnet.txt`, data partition file is `datasets/data_ptt_file.txt`, input data directory is `datasets`, output model directory is `model`, use the following command:
 ```
-scripts/run_matrixfact.sh sampledata/9x9_3blocks 3 100 mf_output scripts/localserver 4 "--staleness 5 --lambda 0.1"
+scripts/run_dnn.sh 4 5 machinefiles/localserver datasets/para_imnet.txt datasets/data_ptt_file.txt datasets model
 ```
 
 **Note:** If the objective function shows `nan` (not a number), it usually means the step size is too large. Divide `--init_step_size` by 10, and try again. You may need to do this several times.
