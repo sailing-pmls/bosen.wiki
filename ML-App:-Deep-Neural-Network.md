@@ -122,7 +122,7 @@ The meaning of the parameters are:
 * mini_batch_size: mini batch size in each iteration
 * num_smp_evaluate: when evaluating the objective function, we randomly sample <num_smp_evaluate> points to compute the objective 
 * num_iters_evaluate: every <num_iters_evaluate> iterations, we do an objective function evaluation
-
+```
 # Output format
 The app outputs two files:
 ```
