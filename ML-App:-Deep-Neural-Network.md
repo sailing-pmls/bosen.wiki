@@ -117,13 +117,12 @@ The app outputs two files:
 `biases.txt` saves the bias vectors. The order is: bias vector on layer 2 (the first hidden layer), bias vector on layer 3, etc. Each line is a bias vector. Elements in each vector are separated with blank.
 ## Terminating the DNN app
 
-The DNN app runs in the background, and outputs its progress to stdout. If you need to terminate the app before it finishes, just run
+The DNN app runs in the background, and outputs its progress to stdout. If you need to terminate the app before it finishes, for distributed version, run
 
 ```
 scripts/kill_dnn.sh <petuum_ps_hostfile>
 ```
-for distributed version, and 
+for single machine version, run
 ```
-scripts/kill_dnn.sh <petuum_ps_hostfile>
+scripts/kill_dnn_sn.sh
 ```
-for single machine version.
