@@ -16,7 +16,7 @@ This will put the DNN binary in the subdirectory `bin/`. You can test that the a
 scripts/run_dnn.sh 4 5 machinefiles/localserver datasets/para_imnet.txt datasets/data_ptt_file.txt datasets model
 ```
 
-You should get 2 output files:
+The script will return to the shell in a few seconds. This is normal behavior: the DNN app is run in the background (progress is output to stdout). You should get 2 output files:
 
 ```
 mf_output.L
