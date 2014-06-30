@@ -134,7 +134,7 @@ mini_batch_size: 10
 num_smp_evaluate: 2000
 num_iters_evaluate: 100
 ```
-# Single Machine Version DNN
+## Single Machine Version DNN
 We also provide a single machine DNN, whose usage is almost the same as the distributed DNN.
 To see the instructions for the single machine DNN app, run
 
@@ -145,9 +145,9 @@ scripts/run_dnn.sh
 The basic syntax is
 
 ```
-scripts/run_dnn_sn.sh   <num_worker_threads> <staleness> <output_prefix> <parameter_file> <data_partition_file> <model_weight_file> <model_bias_file> "additional options"
+scripts/run_dnn_sn.sh   <num_worker_threads> <staleness> <parameter_file> <data_partition_file> <model_weight_file> <model_bias_file> "additional options"
 ```
-<output_prefix> All other parameters are the same as those in distributed DNN. 
+All parameters are the same as those in distributed DNN. 
 # Output format
 The app outputs two files:
 ```
