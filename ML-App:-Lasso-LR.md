@@ -171,5 +171,5 @@ Congratulation ! Finishing task.
 
 Run LR Sample on multiple Machines 
 ----------------
-To run STRADS LS in a cluster, you need to create configuration files and modify lasso.py to point to the location of configuration files. 
+See the section **Run Lasso Sample on multiple machines** 
 
