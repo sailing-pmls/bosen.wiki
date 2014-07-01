@@ -82,17 +82,35 @@ Each line contains a IP address of a machine you are going to use to run a MPI p
    10.55.1.5
 ```
 - Node file 
-Each line represent IP address, id, default handler of a vertex. One example is following. 
+Each entry represents an vertex with IP address, id, default handler. One example is following. 
 ```sh 
-   10.54.1.1    0     default_handler
-   10.54.1.11   1     default_handler
-   10.54.1.17   2     default_handler
-   10.54.1.22   3     default_handler
-   10.54.1.27   4     default_handler
+   10.55.1.1   0     default_handler
+   10.55.1.2   1     default_handler
+   10.55.1.3   2     default_handler
+   10.55.1.4   3     default_handler
+   10.55.1.5   4     default_handler
 ```
-- MPI machine file
+- Link file
+Each line represent a link with source vertex id, port number, destination vertex id, port number. Current version of STRADS support start topology. Center vertex is a coordinator and neighbors of the center vertex are divided into scheduler and workers. Examples are following. Port numbers (46000 ~ 46003, 36000 ~ 36004) are randomly chosen. You should make sure that no other process in the system is using your chosen port numbers.    
+```sh
+    4 46000 0 36000
+    4 46001 1 36000
+    4 46002 2 36000
+    4 46003 3 36000
+    0 46000 4 36001
+    1 46000 4 36002
+    2 46000 4 36003
+    3 46000 4 36004
+```
+- Lasso script file (lasso.py) 
+You need to modify some entries to specify the location of configuration files and input file.
 
-Logistic Regression
+
+
+
+
+Logistic Regression    
+
 ============
 
 Given a design matrix X (possibly with some missing entries) and a response vector Y (binary value), the Logistic Regression app estimates one vector (regression coefficient vector) BETA, where coefficients are used to predict response value for a given sample. If X is N-by-M and Y is N-by-1, then BETA will be M-by-1.  Logistic Regression is commonly used to perform binary classification. We focus on L1-regularized Logistic Regression to resolve overfitting problem. The Logistic Regression algorithm optimizes the following objective function:
