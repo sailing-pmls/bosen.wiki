@@ -33,3 +33,38 @@ It will run STRADS Lasso application with one machine creating three processes. 
 		 8000 iter  Elaptime(6.092042) sec		 Object 0.628781 nz(296)
 		 9000 iter  Elaptime(6.891100) sec		 Object 0.623623 nz(296)
 ````
+
+L1-regularized Logistic Regression 
+============
+
+Given a design matrix X (possibly with some missing entries) and a response vector Y (binary value), the Logistic Regression app estimates one vector (regression coefficient vector) BETA, where coefficients are used to predict response value for a given sample. If X is N-by-M and Y is N-by-1, then BETA will be M-by-1.  Logistic Regression is commonly used to perform binary classification. We focus on L1-regularized Logistic Regression to resolve overfitting problem. The Logistic Regression algorithm optimizes the following objective function:
+
+![](https://cloud.githubusercontent.com/assets/4082102/3437482/8d91ec34-00b1-11e4-81d0-ba39356170d4.png)
+
+where lambda parameter determines the level of sparsity of BETA vector. The larger the lambda, the larger number of zero coefficients in BETA. With Petuum STRADS, we implement parallel distributed coordinate descent based LR. STRADS schedules model parameters to update in parallel while control degree of dependency among model parameters. In each dispatch, STRADS do weight-based sampling so that the selected model parameters are to make more contribution on the convergence speed than randomly selected model parameters.
+
+Data Format
+-----------
+STRADS assume that Input Data is stored in the form of Matrix Market Exchange Format called MMT format (For details, refer to http://math.nist.gov/MatrixMarket/formats.html). For fast data uploading, it is required to convert MMT format into STRADS binary format. For the convenience of conversion, file converter from MMT format to STRADS binary format is provided.
+
+Run Lasso Sample 
+----------------
+For demonstration purpose, we put Lasso script file together with small sized input files. With assumption that Lasso is built according to the building instruction and your current working directory is STRADS root directory. Run the following commands.
+
+```sh
+cd pyscript 
+python lassosingle.py 
+```
+It will run STRADS Lasso application with one machine creating three processes. Results will be similar the following. Due to the stochastic property of scheduling, your results might be slightly different. 
+
+```sh
+		 1000 iter  Elaptime(0.647838) sec		 Object 0.687371 nz(281)
+		 2000 iter  Elaptime(1.303970) sec		 Object 0.675143 nz(287)
+		 3000 iter  Elaptime(2.101465) sec		 Object 0.665100 nz(291)
+		 4000 iter  Elaptime(2.899343) sec		 Object 0.655755 nz(295)
+		 5000 iter  Elaptime(3.696758) sec		 Object 0.647713 nz(298)
+		 6000 iter  Elaptime(4.494951) sec		 Object 0.640571 nz(300)
+		 7000 iter  Elaptime(5.294444) sec		 Object 0.634278 nz(300)
+		 8000 iter  Elaptime(6.092042) sec		 Object 0.628781 nz(296)
+		 9000 iter  Elaptime(6.891100) sec		 Object 0.623623 nz(296)
+````
