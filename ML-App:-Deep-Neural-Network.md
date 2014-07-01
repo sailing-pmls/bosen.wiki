@@ -117,7 +117,7 @@ The DNN configurations are stored in `<parameter_file>`. Each line corresponds t
 ```
 <parameter_name>: <parameter_value>
 ```
-`<parameter_name>` is the name of the parameter. It is followed by a `:` (there is no blank between `<parameter_name>` and `:`). <parameter_value> is the value of this parameter. Note that `:` and <parameter_value> must be separated by a blank.
+`<parameter_name>` is the name of the parameter. It is followed by a `:` (there is no blank between `<parameter_name>` and `:`). `<parameter_value>` is the value of this parameter. Note that `:` and `<parameter_value>` must be separated by a blank.
 
 The list of parameters are their meanings are:
 
