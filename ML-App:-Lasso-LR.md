@@ -1,6 +1,6 @@
 # Lasso regression and Logistic regression
 
-L1-regularized Logistic Regression Lasso 
+Lasso
 ============
 
 Given a design matrix X (possibly with some missing entries) and a response vector Y (no missing entries in Y), the Lasso app estimates one vector (regression coefficient vector) BETA, where coefficients corresponding to the features relevant to Y become nonzero. If X is N-by-M and Y is N-by-1, then BETA will be M-by-1.  Lasso is commonly used to perform feature selection, where X represents the M features of N samples, and Y represents an output of interest for the same N samples. The Lasso algorithm optimizes the following objective function:
@@ -24,15 +24,37 @@ python lassosingle.py
 It will run STRADS Lasso application with one machine creating three processes. Results will be similar the following. Due to the stochastic property of scheduling, your results might be slightly different. 
 
 ```sh
-		 1000 iter  Elaptime(0.647838) sec		 Object 0.687371 nz(281)
-		 2000 iter  Elaptime(1.303970) sec		 Object 0.675143 nz(287)
-		 3000 iter  Elaptime(2.101465) sec		 Object 0.665100 nz(291)
-		 4000 iter  Elaptime(2.899343) sec		 Object 0.655755 nz(295)
-		 5000 iter  Elaptime(3.696758) sec		 Object 0.647713 nz(298)
-		 6000 iter  Elaptime(4.494951) sec		 Object 0.640571 nz(300)
-		 7000 iter  Elaptime(5.294444) sec		 Object 0.634278 nz(300)
-		 8000 iter  Elaptime(6.092042) sec		 Object 0.628781 nz(296)
-		 9000 iter  Elaptime(6.891100) sec		 Object 0.623623 nz(296)
+		 1000 iter  Elaptime(0.845536) sec		 Object 0.001631 nz(4930)
+		 2000 iter  Elaptime(1.700898) sec		 Object 0.001600 nz(4664)
+		 3000 iter  Elaptime(2.513912) sec		 Object 0.001575 nz(4520)
+		 4000 iter  Elaptime(3.328590) sec		 Object 0.001554 nz(4421)
+		 5000 iter  Elaptime(4.160760) sec		 Object 0.001534 nz(4404)
+		 6000 iter  Elaptime(4.990915) sec		 Object 0.001517 nz(4381)
+		 7000 iter  Elaptime(5.814701) sec		 Object 0.001501 nz(4379)
+		 8000 iter  Elaptime(6.637410) sec		 Object 0.001485 nz(4388)
+		 9000 iter  Elaptime(7.462466) sec		 Object 0.001471 nz(4387)
+		 10000 iter  Elaptime(8.292242) sec		 Object 0.001457 nz(4358)
+		 11000 iter  Elaptime(9.113457) sec		 Object 0.001445 nz(4328)
+		 12000 iter  Elaptime(9.910599) sec		 Object 0.001433 nz(4294)
+		 13000 iter  Elaptime(10.709856) sec		 Object 0.001421 nz(4275)
+		 14000 iter  Elaptime(11.459291) sec		 Object 0.001410 nz(4323)
+		 15000 iter  Elaptime(12.187501) sec		 Object 0.001399 nz(4309)
+		 16000 iter  Elaptime(12.917369) sec		 Object 0.001389 nz(4277)
+		 17000 iter  Elaptime(13.640178) sec		 Object 0.001378 nz(4268)
+		 18000 iter  Elaptime(14.364920) sec		 Object 0.001368 nz(4228)
+		 19000 iter  Elaptime(15.087067) sec		 Object 0.001359 nz(4218)
+		 20000 iter  Elaptime(15.836900) sec		 Object 0.001350 nz(4175)
+		 21000 iter  Elaptime(16.627429) sec		 Object 0.001340 nz(4177)
+		 22000 iter  Elaptime(17.377234) sec		 Object 0.001331 nz(4185)
+		 23000 iter  Elaptime(18.126490) sec		 Object 0.001322 nz(4152)
+		 24000 iter  Elaptime(18.869651) sec		 Object 0.001314 nz(4149)
+		 25000 iter  Elaptime(19.608713) sec		 Object 0.001305 nz(4153)
+		 26000 iter  Elaptime(20.355096) sec		 Object 0.001298 nz(4166)
+		 27000 iter  Elaptime(21.109876) sec		 Object 0.001290 nz(4127)
+		 28000 iter  Elaptime(21.862709) sec		 Object 0.001283 nz(4138)
+		 29000 iter  Elaptime(22.603951) sec		 Object 0.001276 nz(4106)
+		 30000 iter  Elaptime(23.345057) sec		 Object 0.001269 nz(4123)
+Congratulation ! Finishing task.
 ````
 
 Run Lasso Sample on multiple Machines 
@@ -90,10 +112,6 @@ Regarding input files
 ``modelparams = ['--modelsize 20000'] \\ the number of coefficients``
 ``samples=['--samples 500'] \\ the number of samples``
 ```
-
-
-
-
 
 Logistic Regression    
 ============
