@@ -10,7 +10,11 @@ The DNN app can be found in `apps/dnn/`. **From this point on, all instructions 
 make
 ```
 
-This will put the DNN binary in the subdirectory `bin/`. You can test that the app works on the local machine (with 4 worker threads) using:
+This will put the DNN binary in the subdirectory `bin/`. Create a simulated dataset:
+```
+scripts/gen_data.sh 10000 440 1993 3 datasets
+```
+then you can test that the app works on the local machine (with 4 worker threads) using:
 
 ```
 scripts/run_dnn.sh 4 5 machinefiles/localserver datasets/para_imnet.txt datasets/data_ptt_file.txt weights.txt biases.txt
