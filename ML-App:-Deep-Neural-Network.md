@@ -40,7 +40,7 @@ Each client will be in charge of one piece. User needs to provide a file recordi
 ```
 <data_file> \t <num_data_in_partition>
 ```
-`<num_data_in_partition>` is the number of data points in this partition. `<data_file>` stores the class label and feature vector of a data sample in each line. The format of each line is:
+`<num_data_in_partition>` is the number of data points in this partition. `<data_file>` stores the class label and feature vector of a data sample in each line. `<data_file>` must be an absolute path. The format of each line in `<data_file>` is:
 ```
 <class_label> \t <feature vector>
 ```
@@ -78,7 +78,7 @@ In the directory `datasets`, you can find three data files 0_data.txt, 1_data.tx
 /home/pengtaox/petuum_junrel/petuum/apps/dnn/datasets/1_data.txt	3333
 /home/pengtaox/petuum_junrel/petuum/apps/dnn/datasets/2_data.txt	3334
 ```
-Each line corresponds to one data partition and contains the data file of this partition and number of data points in this partition. Note that the path of data file must be absolute path.
+Each line corresponds to one data partition and contains the data file of this partition and number of data points in this partition. Note that the path of data file must be an absolute path.
 
 # Running the Deep Neural Network Application
 
