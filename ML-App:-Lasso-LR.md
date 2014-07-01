@@ -77,18 +77,15 @@ You need to modify some entries to specify the location of configuration files a
 
 ``` sh
 Regarding configuration files, 
-
 ``machfile=['./mach5.vm']``
 ``node = [' --nodefile ./node5.conf ']`` 
 ``link = [' --linkfile ./star5.conf ']``
 
 Regarding input files
-
 ``udfile = ['--filename "./sparse.X20000.txt.unsorted.bin"'] \\ your design matrix A``
 ``udfile3 = ['--filename3 "./sparse_Y20000.txt.bin"'] \\ your response vector Y``
 ``modelparams = ['--modelsize 20000'] \\ the number of coefficients``
 ``samples=['--samples 500'] \\ the number of samples``
-
 ```
 
 
