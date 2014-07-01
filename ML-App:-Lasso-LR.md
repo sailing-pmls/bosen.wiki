@@ -71,13 +71,19 @@ Each line represent a link with source vertex id, port number, destination verte
 ```
 - Lasso script file (lasso.py) 
 You need to modify some entries to specify the location of configuration files and input file.
+''machfile=['./mach5.vm']''
+''node = [' --nodefile ./node5.conf ']'' 
+''link = [' --linkfile ./star5.conf ']''
+
+
+
+
 
 
 
 
 
 Logistic Regression    
-
 ============
 
 Given a design matrix X (possibly with some missing entries) and a response vector Y (binary value), the Logistic Regression app estimates one vector (regression coefficient vector) BETA, where coefficients are used to predict response value for a given sample. If X is N-by-M and Y is N-by-1, then BETA will be M-by-1.  Logistic Regression is commonly used to perform binary classification. We focus on L1-regularized Logistic Regression to resolve overfitting problem. The Logistic Regression algorithm optimizes the following objective function:
