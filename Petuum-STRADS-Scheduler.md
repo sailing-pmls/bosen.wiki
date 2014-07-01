@@ -9,6 +9,7 @@ Major Primitives of STRADS
 -------------------------
 STRADS provide the following low level primitives to facilitate distributed programming. 
 - Scheduling 
+aa
 - Model Parallelism 
 - Global Barrier 
 - Data Partitioning 
