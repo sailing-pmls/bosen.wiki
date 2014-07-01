@@ -157,7 +157,7 @@ The parameters are nearly the same as those in distributed DNN, except in "addit
 ```
 --ps_row_in_memory_limit <ps_row_in_memory_limit_value>
 ``` 
-which is the number of rows in weight matrices to store in memory. The rest will go to disk. 
+which is the number of rows of weight matrices to store in memory. The rest will go to disk. 
 Here is an example based off the Quick Start:
 ```
 scripts/run_dnn_sn.sh 4 5 datasets/para_imnet.txt datasets/data_ptt_file.txt weights.txt biases.txt
@@ -169,9 +169,9 @@ The app outputs two files:
 <model_bias_file>
 ```
 
-`weights.txt` saves the weight matrices. The order is: weight matrix between layer 1 (input layer) and layer 2 (the first hidden layer), weight matrix between layer 2 and layer 3, etc. All matrices are saved in row major order and each line corresponds to a row. Elements in each row are separated with blank.
+`<model_weight_file>` saves the weight matrices. The order is: weight matrix between layer 1 (input layer) and layer 2 (the first hidden layer), weight matrix between layer 2 and layer 3, etc. All matrices are saved in row major order and each line corresponds to a row. Elements in each row are separated with blank.
 
-`biases.txt` saves the bias vectors. The order is: bias vector on layer 2 (the first hidden layer), bias vector on layer 3, etc. Each line is a bias vector. Elements in each vector are separated with blank.
+`<model_bias_file>` saves the bias vectors. The order is: bias vector on layer 2 (the first hidden layer), bias vector on layer 3, etc. Each line is a bias vector. Elements in each vector are separated with blank.
 # Terminating the DNN app
 
 The DNN app runs in the background, and outputs its progress to stdout. If you need to terminate the app before it finishes, for distributed version, run
