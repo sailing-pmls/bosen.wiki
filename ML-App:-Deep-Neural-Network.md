@@ -68,7 +68,7 @@ scripts/gen_data.sh   <num_train_data> <dim_feature> <num_classes> <num_partitio
 
 The generator will generate an amount of `<num_partitions>` files storing class labels and feature vectors. The data files are automatically named as 0_data.txt, 1_data.txt, etc. The generator will also generate a file `data_ptt_file.txt` where each line stores the data file of one data partition and the number of points in this partition. 
 
-For example, you can create a dataset by running the following command. It will generate a dataset where the number of training examples is 10000, feature dimension is 440 and number of classes are 1993. Moreover, it will partition the dataset into 3 pieces. 
+For example, you can create a dataset by running the following command. It will generate a dataset where the number of training examples is 10000, feature dimension is 440 and number of classes are 1993. Moreover, it will partition the dataset into 3 pieces and save the generated files to `datasets`.
 ```
 scripts/gen_data.sh 10000 440 1993 3 datasets
 ```
