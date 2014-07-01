@@ -145,7 +145,7 @@ We also provide a single machine DNN, whose usage is almost the same as the dist
 To see the instructions for the single machine DNN app, run
 
 ```
-scripts/run_dnn.sh
+scripts/run_dnn_sn.sh
 ```
 
 The basic syntax is
