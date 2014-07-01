@@ -35,7 +35,7 @@ In addition to distributed ML programming tools, Petuum comes with distributed M
 
 * Latent Dirichlet Allocation (a.k.a Topic Modeling)
 * Least-squares Matrix Factorization (a.k.a Collaborative Filtering)
-* LASSO regression
+* Lasso regression and Logistic Regression
 * Deep Neural Network
 
 Future releases will include even more ML applications.
