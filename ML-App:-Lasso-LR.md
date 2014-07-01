@@ -1,13 +1,9 @@
-# Lasso regression and Logistic regression
-
-
-Lasso/LR INSTALL
+Lasso/Logistic Regression INSTALL
 ================
-
-Build Requirement
+Build Requirements
 -------------------
--OS: Ubuntu 12.04 LTS
--Tools: cmake 2.8.7, autoconfig, automake, libtool
+- OS: Ubuntu 12.04LTS / Ubuntu 14.04LTS 
+- cmake 2.8.7
 
 Build instructions
 -------------------
