@@ -75,7 +75,8 @@ Let's save this file as./pyscript/node5.conf
 - Lasso script file (lasso.py)
 You need to modify some entries to specify the location of configuration files and input file.
 
-**As for configuration files**, 
+``` sh
+As for configuration files, 
 
 ``machfile=['./mach5.vm']``
 
@@ -83,7 +84,8 @@ You need to modify some entries to specify the location of configuration files a
 
 ``link = [' --linkfile ./star5.conf ']``
 
-**As for input files** 
+As for input files
+
 ``udfile = ['--filename "./sparse.X20000.txt.unsorted.bin"'] \\ your design matrix A``
 
 ``udfile3 = ['--filename3 "./sparse_Y20000.txt.bin"'] \\ your response vector Y``
@@ -92,7 +94,7 @@ You need to modify some entries to specify the location of configuration files a
 
 ``samples=['--samples 500'] \\ the number of samples``
 
-
+```
 
 
 
