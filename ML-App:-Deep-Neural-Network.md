@@ -74,11 +74,11 @@ scripts/gen_data.sh 10000 440 1993 3 datasets
 ```
 In the directory `datasets`, you can find three data files 0_data.txt, 1_data.txt, 2_data.txt and a `data_ptt_file.txt` file in which you can find three lines:
 ```
-datasets/0_data.txt	3333
-datasets/1_data.txt	3333
-datasets/2_data.txt	3334
+/home/pengtaox/petuum_junrel/petuum/apps/dnn/datasets/0_data.txt	3333
+/home/pengtaox/petuum_junrel/petuum/apps/dnn/datasets/1_data.txt	3333
+/home/pengtaox/petuum_junrel/petuum/apps/dnn/datasets/2_data.txt	3334
 ```
-Each line corresponds to one data partition and contains the data file of this partition and number of data points in this partition.
+Each line corresponds to one data partition and contains the data file of this partition and number of data points in this partition. Note that the path of data file must be absolute path.
 
 # Running the Deep Neural Network Application
 
@@ -97,7 +97,7 @@ scripts/run_dnn.sh   <num_worker_threads> <staleness> <hostfile> <parameter_file
 * `<staleness>`: staleness value
 * `<hostfile>`: machine configuration file
 * `<parameter_file>`: configuration file on DNN parameters`
-* `<data_partition_file>`: a file containing the number of training points in each data partition
+* `<data_partition_file>`: a file containing the data file path and the number of training points in each data partition
 * `<model_weight_file>`: the path where the output weight matrices will be stored
 * `<model_bias_file>`: the path there the output bias vectors will be stored
 
