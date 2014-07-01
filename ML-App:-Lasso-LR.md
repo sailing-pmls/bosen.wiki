@@ -1,5 +1,34 @@
 # Lasso regression and Logistic regression
 
+
+Lasso/LR INSTALL
+================
+
+Build Requirement
+-------------------
+-OS: Ubuntu 12.04 LTS
+-Tools: cmake 2.8.7, autoconfig, automake, libtool
+
+Build instructions
+-------------------
+Assume that your current working directory is STRADS root directory (petuum/src/strads)
+- Building Lasso 
+``` sh
+  cd ./build
+  mkdir lasso 
+  cd ./lasso
+  cmake -D APP_COMPILE:string=LASSO -D CMAKE_CXX_COMPILER=g++ ../
+  make
+```
+- Building Logistic Regression 
+``` sh
+  cd ./build
+  mkdir logistic 
+  cd ./logistic
+  cmake -D APP_COMPILE:string=LOGI -D CMAKE_CXX_COMPILER=g++ ../
+  make
+```
+
 Lasso
 ============
 
