@@ -44,7 +44,7 @@ For demonstration purpose, we put Lasso script file together with small sized in
 
 ```sh
 cd pyscript 
-python lassosingle.py 
+python singlelasso.py 
 ```
 It will run STRADS Lasso application with one machine creating three processes. Results will be similar the following. Due to the stochastic property of scheduling, your results might be slightly different. 
 
