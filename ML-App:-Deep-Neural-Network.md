@@ -96,7 +96,7 @@ scripts/run_dnn.sh   <num_worker_threads> <staleness> <hostfile> <parameter_file
 * `<num_worker_threads>`: how many worker threads to use in each machine
 * `<staleness>`: staleness value
 * `<hostfile>`: machine configuration file
-* `<parameter_file>`: configuration file on DNN parameters`
+* `<parameter_file>`: configuration file on DNN parameters
 * `<data_partition_file>`: a file containing the data file path and the number of training points in each data partition
 * `<model_weight_file>`: the path where the output weight matrices will be stored
 * `<model_bias_file>`: the path there the output bias vectors will be stored
@@ -113,7 +113,7 @@ scripts/run_dnn.sh 4 5 machinefiles/localserver datasets/para_imnet.txt datasets
 ```
 
 ## Format of DNN Configuration File
-The DNN configurations are stored in <parameter_file>. Each line corresponds to a parameter and its format is
+The DNN configurations are stored in `<parameter_file>`. Each line corresponds to a parameter and its format is
 ```
 <parameter_name>: <parameter_value>
 ```
