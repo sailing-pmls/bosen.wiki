@@ -10,6 +10,7 @@ Build instructions
 Assume that your current working directory is STRADS root directory (petuum/src/strads)
 - Building Lasso 
 ``` sh
+  mkdir build
   cd ./build
   mkdir lasso 
   cd ./lasso
@@ -18,6 +19,7 @@ Assume that your current working directory is STRADS root directory (petuum/src/
 ```
 - Building Logistic Regression 
 ``` sh
+  mkdir build
   cd ./build
   mkdir logistic 
   cd ./logistic
