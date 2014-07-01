@@ -23,7 +23,14 @@ python lassosingle.py
 It will run STRADS Lasso application with one machine creating three processes. Results will be similar the following. Due to the stochastic property of scheduling, your results might be slightly different. 
 
 ```sh
-
+		 1000 iter  Elaptime(0.936836) sec		 Object 0.001631 nz(4930)
+		 2000 iter  Elaptime(1.760933) sec		 Object 0.001600 nz(4664)
+		 3000 iter  Elaptime(2.541277) sec		 Object 0.001575 nz(4520)
+		 4000 iter  Elaptime(3.307148) sec		 Object 0.001554 nz(4421)
+		 5000 iter  Elaptime(4.082175) sec		 Object 0.001534 nz(4404)
+		 6000 iter  Elaptime(4.859010) sec		 Object 0.001517 nz(4381)
+		 7000 iter  Elaptime(5.635453) sec		 Object 0.001501 nz(4409)
+		 8000 iter  Elaptime(6.392353) sec		 Object 0.001485 nz(4381)
 ````
 
 L1-regularized Logistic Regression Lasso 
