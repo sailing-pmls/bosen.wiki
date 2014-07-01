@@ -48,6 +48,7 @@ Each line contains a IP address of a machine you are going to use to run a MPI p
    10.55.1.4
    10.55.1.5
 ```
+Let's save this file as./pyscript/mach5.vm file 
 - Node file 
 Each entry represents an vertex with IP address, id, default handler. One example is following. 
 ```sh 
@@ -69,10 +70,14 @@ Each line represent a link with source vertex id, port number, destination verte
     2 46000 4 36003
     3 46000 4 36004
 ```
-- Lasso script file (lasso.py) 
+Let's save this file as./pyscript/node5.conf
+ 
+- Lasso script file (lasso.py)
 You need to modify some entries to specify the location of configuration files and input file.
 ``machfile=['./mach5.vm']``
+
 ``node = [' --nodefile ./node5.conf ']`` 
+
 ``link = [' --linkfile ./star5.conf ']``
 
 
