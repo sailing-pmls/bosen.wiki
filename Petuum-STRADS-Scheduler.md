@@ -37,6 +37,8 @@ STRADS provide the following low level primitives to facilitate distributed prog
 
 Programming Interface 
 ------------------
+STRADS provides programming interface that advanced ML developers can develop their own distributed ML algorithms as far as the algorithms fit into STRADS scatter/gather programming model. Programming with STRADS requires c++ programming skills since STRADS APIs is designed with C++ template primitives. 
 
+Basically, STRADS allows users to define functions to run on scheduler, coordinator, workers and aggregator vertexes. In addition to the functions, use can define message types as C++ template for communicating across different vertexes.  
 
 
