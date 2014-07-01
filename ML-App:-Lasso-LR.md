@@ -15,6 +15,9 @@ STRADS assume that Input Data is stored in the form of Matrix Market Exchange Fo
 Run Lasso Sample 
 ----------------
 For demonstration purpose, we put Lasso script file together with small sized input files. With assumption that Lasso is built according to the building instruction. Run the following command.
-
+```sh
+cd pyscript 
+python lassosingle.py 
+```
 
 
