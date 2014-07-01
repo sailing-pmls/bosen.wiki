@@ -47,22 +47,22 @@ Handler class is a template class<T1, T2, T3, T4, SYSMSG> where user can define 
 
 **Major User Functions**
 - T1 &dispatch_scheduling(SYSMSG, T3)
+- void do_work(T1, T2)
+- void do_msgcombiner(T2, stradsctx)
+- void do_aggregator(T3, stradsctx)
+- int check_dependency(list parameters)
+- set_initi_priority(list weight, model_cnt)
 
-- do_work(T1, T2)
-- do_msgcombiner(T2, stradsctx)
-- do_aggregator(T3, stradsctx)
-
-- update_weight(SYSMSG)
-
-
-
-
-- set_initi_priority(list weight, model_count)
-
-
-
+**Minor User Functions for progress checking**
+- void do_obj_calc(T4, stradsctx)
+- void do_msgcombiner_obj(T4, stradsctx)
+- void do_object_aggregation(T4, stradsctx)
 
 Message Class
 -------------
+Message class is a template class that allows user to define a type of messages that contains arbitrary number of elements. Logically, user can define any type for the element. STRADS provides several template classes that can make a message with one, two or three different kinds of element types. Again, you can put arbitrary number of elements with different types on a message. If you define your message type only with POD type, you can simply finish message class definition with defining elements type. 
+
+- element class 
+- message class 
 
 
