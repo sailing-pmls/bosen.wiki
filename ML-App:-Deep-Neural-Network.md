@@ -53,7 +53,7 @@ Note that class label starts from 0. If there are K classes, the range of class 
 We provide a synthetic data generator for testing purposes. The generator generates random data and automatically partitions the data into different files. To see detailed instructions, run
 
 ```
-scripts/run_dnn_sn.sh
+scripts/gen_data.sh
 ```
 The basic syntax is 
 
