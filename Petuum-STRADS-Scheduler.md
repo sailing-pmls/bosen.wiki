@@ -46,7 +46,7 @@ Handler Class
 Handler class is a template class<T1, T2, T3, T4> where user can define user functions as class method here. T1 ~ T4 are template of user defined messages and used as parameter and return type of class methods(user functions). STRADS requires 4 major user functions for scheduling/updating parameters and three minor function for checking progress such as calculating objective function value. 
 
 - set_initi_priority(list weight, model_count)
-- dispatch_scheduling(T1, T3 *)
+- dispatch_scheduling(T1, T3)
 - 
 
 
