@@ -35,10 +35,25 @@ STRADS provide the following low level primitives to facilitate distributed prog
 - Message abstraction
 
 
-Programming Interface 
-------------------
-STRADS provides programming interface that advanced ML developers can develop their own distributed ML algorithms as far as the algorithms fit into STRADS scatter/gather programming model. Programming with STRADS requires c++ programming skills since STRADS APIs is designed with C++ template primitives. 
+STRADS Programming Interface 
+==============================
+STRADS provides programming interface that advanced ML developers can develop their own distributed ML algorithms as far as the algorithms fit into STRADS scatter/gather programming model. Programming with STRADS requires c++ programming skills since STRADS APIs are designed with C++ template primitives. 
 
-Basically, STRADS allows users to define functions to run on scheduler, coordinator, workers and aggregator vertexes. In addition to the functions, use can define message types as C++ template for communicating across different vertexes.  
+Basically, STRADS allows users to define functions to run on scheduler, coordinator, workers and aggregator vertexes. In addition to the functions, use can define message types as C++ template for communicating across different vertexes. STRADS programming interfaces are implemented in the form of two classes.  
+
+Handler Class
+--------------
+Handler class is a template class<T1, T2, T3, T4> where user can define user functions as class method here. T1 ~ T4 are template of user defined messages and used as parameter and return type of class methods(user functions). STRADS requires 4 major user functions for scheduling/updating parameters and three minor function for checking progress such as calculating objective function value. 
+
+- set_initi_priority(list weight, model_count)
+- dispatch_scheduling(T1 dispatch, T3 **ret_message)
+- 
+
+
+
+
+
+Message Class
+-------------
 
 
