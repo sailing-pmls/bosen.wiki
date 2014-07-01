@@ -10,7 +10,8 @@ The DNN app can be found in `apps/dnn/`. **From this point on, all instructions 
 make
 ```
 
-This will put the DNN binary in the subdirectory `bin/`. Create a simulated dataset:
+This will put the DNN binary in the subdirectory `bin/`. 
+Create a simulated dataset:
 ```
 scripts/gen_data.sh 10000 440 1993 3 datasets
 ```
