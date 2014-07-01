@@ -71,9 +71,9 @@ Each line represent a link with source vertex id, port number, destination verte
 ```
 - Lasso script file (lasso.py) 
 You need to modify some entries to specify the location of configuration files and input file.
-''machfile=['./mach5.vm']''
-''node = [' --nodefile ./node5.conf ']'' 
-''link = [' --linkfile ./star5.conf ']''
+``machfile=['./mach5.vm']``
+``node = [' --nodefile ./node5.conf ']`` 
+``link = [' --linkfile ./star5.conf ']``
 
 
 
