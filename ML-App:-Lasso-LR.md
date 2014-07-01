@@ -14,11 +14,14 @@ STRADS assume that Input Data is stored in the form of Matrix Market Exchange Fo
 
 Run Lasso Sample 
 ----------------
-For demonstration purpose, we put Lasso script file together with small sized input files. With assumption that Lasso is built according to the building instruction. Run the following command.
+For demonstration purpose, we put Lasso script file together with small sized input files. With assumption that Lasso is built according to the building instruction and your current working directory is STRADS root directory. Run the following commands.
+
 ```sh
 cd pyscript 
 python lassosingle.py 
 ```
+It will run STRADS Lasso application with one machine creating three processes. Results will be similar the following. Due to the stochastic property of scheduling, your results might be slightly different. 
+
 ```sh
 		 1000 iter  Elaptime(0.647838) sec		 Object 0.687371 nz(281)
 		 2000 iter  Elaptime(1.303970) sec		 Object 0.675143 nz(287)
