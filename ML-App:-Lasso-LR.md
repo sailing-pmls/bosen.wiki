@@ -39,7 +39,7 @@ Run Lasso Sample on multiple Machines
 ----------------
 To run STRADS LS in a cluster, you need to create configuration files and modify lasso.py to point to the location of configuration files. 
 
-- MPI machine file
+**- MPI machine file**
 Each line contains a IP address of a machine you are going to use to run a MPI program. One example is following with the assumption that your cluster has five machines with IP address 10.55.1.1 ~ 5. 
 ```sh 
    10.55.1.1
@@ -49,7 +49,8 @@ Each line contains a IP address of a machine you are going to use to run a MPI p
    10.55.1.5
 ```
 Let's save this file as./pyscript/mach5.vm file 
-- Node file 
+**- Node file **
+
 Each entry represents an vertex with IP address, id, default handler. One example is following. 
 ```sh 
    10.55.1.1   0     default_handler
@@ -58,7 +59,8 @@ Each entry represents an vertex with IP address, id, default handler. One exampl
    10.55.1.4   3     default_handler
    10.55.1.5   4     default_handler
 ```
-- Link file
+**- Link file**
+
 Each line represent a link with source vertex id, port number, destination vertex id, port number. Current version of STRADS support start topology. Center vertex is a coordinator and neighbors of the center vertex are divided into scheduler and workers. Examples are following. Port numbers (46000 ~ 46003, 36000 ~ 36004) are randomly chosen. You should make sure that no other process in the system is using your chosen port numbers.    
 ```sh
     4 46000 0 36000
@@ -72,7 +74,8 @@ Each line represent a link with source vertex id, port number, destination verte
 ```
 Let's save this file as./pyscript/node5.conf
  
-- Lasso script file (lasso.py)
+**- Lasso script file (lasso.py)**
+
 You need to modify some entries to specify the location of configuration files and input file.
 
 ``` sh
