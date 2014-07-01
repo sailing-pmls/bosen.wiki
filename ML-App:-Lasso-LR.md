@@ -79,7 +79,7 @@ where lambda parameter determines the level of sparsity of BETA vector. The larg
 
 Data Format
 -----------
-STRADS assume that Input Data is stored in the form of Matrix Market Exchange Format called MMT format (For details, refer to http://math.nist.gov/MatrixMarket/formats.html). For fast data uploading, it is required to convert MMT format into STRADS binary format. For the convenience of conversion, file converter from MMT format to STRADS binary format is provided.
+See data format in Lasso. Logistic Regression use the same data forms as Lasso.
 
 Run Lasso Sample 
 ----------------
