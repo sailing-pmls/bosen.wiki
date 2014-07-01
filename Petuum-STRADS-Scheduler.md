@@ -44,9 +44,10 @@ Basically, STRADS allows users to define functions to run on scheduler, coordina
 Handler Class
 --------------
 Handler class is a template class<T1, T2, T3, T4, SYSMSG> where user can define user functions as class method here. T1 ~ T4 are template of user defined messages and used as parameter and return type of class methods(user functions). STRADS requires 4 major user functions for scheduling/updating parameters and three minor function for checking progress such as calculating objective function value. 
-Major User Functions
---------------------
+
+**Major User Functions**
 - T1 &dispatch_scheduling(SYSMSG, T3)
+
 - do_work(T1, T2)
 - do_msgcombiner(T2, stradsctx)
 - do_aggregator(T3, stradsctx)
