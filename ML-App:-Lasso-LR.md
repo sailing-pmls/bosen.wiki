@@ -19,5 +19,14 @@ For demonstration purpose, we put Lasso script file together with small sized in
 cd pyscript 
 python lassosingle.py 
 ```
-
-
+```sh
+		 1000 iter  Elaptime(0.647838) sec		 Object 0.687371 nz(281)
+		 2000 iter  Elaptime(1.303970) sec		 Object 0.675143 nz(287)
+		 3000 iter  Elaptime(2.101465) sec		 Object 0.665100 nz(291)
+		 4000 iter  Elaptime(2.899343) sec		 Object 0.655755 nz(295)
+		 5000 iter  Elaptime(3.696758) sec		 Object 0.647713 nz(298)
+		 6000 iter  Elaptime(4.494951) sec		 Object 0.640571 nz(300)
+		 7000 iter  Elaptime(5.294444) sec		 Object 0.634278 nz(300)
+		 8000 iter  Elaptime(6.092042) sec		 Object 0.628781 nz(296)
+		 9000 iter  Elaptime(6.891100) sec		 Object 0.623623 nz(296)
+````
