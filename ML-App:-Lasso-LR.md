@@ -11,19 +11,19 @@ Assume that your current working directory is STRADS root directory (petuum/src/
 - Building Lasso 
 ``` sh
   mkdir build
-  cd ./build
+  cd build
   mkdir lasso 
-  cd ./lasso
-  cmake -D APP_COMPILE:string=LASSO -D CMAKE_CXX_COMPILER=g++ ../
+  cd lasso
+  cmake -D APP_COMPILE:string=LASSO -D CMAKE_CXX_COMPILER=g++ ../../
   make
 ```
 - Building Logistic Regression 
 ``` sh
   mkdir build
-  cd ./build
+  cd build
   mkdir logistic 
-  cd ./logistic
-  cmake -D APP_COMPILE:string=LOGI -D CMAKE_CXX_COMPILER=g++ ../
+  cd logistic
+  cmake -D APP_COMPILE:string=LOGI -D CMAKE_CXX_COMPILER=g++ ../../
   make
 ```
 
