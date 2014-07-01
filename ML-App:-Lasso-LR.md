@@ -7,7 +7,7 @@ Build Requirements
 
 Build instructions
 -------------------
-Assume that your current working directory is STRADS root directory `petuum/src/strads`
+Assume that your current working directory is STRADS root directory `src/strads`
 - Building Lasso 
 ``` sh
   mkdir build
@@ -40,7 +40,7 @@ STRADS assume that Input Data is stored in the form of Matrix Market Exchange Fo
 
 Run Lasso Sample on single machine
 ----------------
-For demonstration purpose, we put Lasso script file together with small sized input files. With assumption that Lasso is built according to the building instruction and your current working directory is the STRADS root directory `petuum/src/strads`. Run the following commands.
+For demonstration purpose, we put Lasso script file together with small sized input files. With assumption that Lasso is built according to the building instruction and your current working directory is the STRADS root directory `src/strads`. Run the following commands.
 
 ```sh
 cd pyscript 
