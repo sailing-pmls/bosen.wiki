@@ -44,11 +44,8 @@ STRADS assume that Input Data is stored in the form of Matrix Market Exchange Fo
 
 ```sh 
     cd /tool/mmt2bin
-    make
-```
-    You will get mmt2bin executable.
-```sh 
-mmt2bin <input_mmt_file> <output_stradsfile_name>
+    make 
+    mmt2bin <input_mmt_file> <output_stradsfile_name>
 ```
 
 Run Lasso Sample on single machine
