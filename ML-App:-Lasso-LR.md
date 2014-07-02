@@ -53,8 +53,8 @@ Run Lasso Sample on single machine
 For demonstration purpose, we put Lasso script file together with small sized input files. With assumption that Lasso is built according to the building instruction and your current working directory is the STRADS root directory `src/strads`. Run the following commands.
 
 ```sh
-cd pyscript 
-python singlelasso.py 
+    cd pyscript 
+    python singlelasso.py 
 ```
 It will run STRADS Lasso application with one machine creating three processes. Results will be similar the following. Due to the stochastic property of scheduling, your results might be slightly different. 
 
