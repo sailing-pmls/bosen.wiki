@@ -48,6 +48,20 @@ STRADS assume that Input Data is stored in the form of Matrix Market Exchange Fo
     mmt2bin <input_mmt_file> <output_stradsfile_name>
 ```
 
+Here is a simple example of an MMT-formatted file, representing a 3-by-3 matrix with 5 nonzero entries:
+
+```
+%%MatrixMarket matrix coordinate real general
+% First line: rows cols entries
+% Subsequent lines = entries: i j val (1-indexed)
+3 3 5
+1 1 1.0
+2 2 3.0
+3 3 5.0
+1 3 2.0
+2 3 3.0
+```
+
 Run Lasso Sample on single machine
 ----------------
 For demonstration purpose, we put Lasso script file together with small sized input files. With assumption that Lasso is built according to the building instruction and your current working directory is the STRADS root directory `src/strads`. Run the following commands.
