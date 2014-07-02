@@ -43,7 +43,7 @@ STRADS assume that Input Data is stored in the form of Matrix Market Exchange Fo
   Assume that your current working directory is STRADS root directory
 
 ```sh 
-    cd /tool/mmt2bin
+    cd tool/mmt2bin
     make 
     mmt2bin <input_mmt_file> <output_stradsfile_name>
 ```
