@@ -38,6 +38,19 @@ Data Format
 -----------
 STRADS assume that Input Data is stored in the form of Matrix Market Exchange Format called MMT format (For details, refer to http://math.nist.gov/MatrixMarket/formats.html). For fast data uploading, it is required to convert MMT format into STRADS binary format. For the convenience of conversion, file converter from MMT format to STRADS binary format is provided.
 
+- Building of Data Converter 
+
+  Assume that your current working directory is STRADS root directory
+
+```sh 
+    cd /tool/mmt2bin
+    make
+```
+    You will get mmt2bin executable.
+```sh 
+mmt2bin <input_mmt_file> <output_stradsfile_name>
+```
+
 Run Lasso Sample on single machine
 ----------------
 For demonstration purpose, we put Lasso script file together with small sized input files. With assumption that Lasso is built according to the building instruction and your current working directory is the STRADS root directory `src/strads`. Run the following commands.
