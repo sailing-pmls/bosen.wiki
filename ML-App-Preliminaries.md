@@ -1,3 +1,7 @@
+# Make sure password-less SSH is set up correctly
+
+You should be able to `ssh` into all machines without a password. For example, if you are going to use your local machine, make sure that `ssh 127.0.0.1` allows you to login without a password. See 
+
 # Parameter Server configuration files
 
 Many Petuum ML applications require Parameter Server configuration files, in the following format:
