@@ -1,6 +1,6 @@
 # Make sure password-less SSH is set up correctly
 
-You should be able to `ssh` into all machines without a password. For example, if you are running Petuum on your local machine, make sure that `ssh 127.0.0.1` allows you to login without a password. See [[Installing Petuum|Installation]] for instructions on how to do this.
+**You must be able to `ssh` into all machines without a password, no exceptions.** For example, if you are running Petuum on your local machine, make sure that `ssh 127.0.0.1` allows you to login without a password. See [[Installing Petuum|Installation]] for instructions on how to do this.
 
 # Parameter Server configuration files
 
