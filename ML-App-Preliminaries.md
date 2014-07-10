@@ -4,7 +4,7 @@ This is the most common issue people have when running Petuum. Please read!
 
 **You must be able to `ssh` into all machines without a password - even if you are only using your local machine.** The Petuum apps will fail in unexpected ways if password-less `ssh` is not working. When this happens, you will not see any error output stating that this is the problem!
 
-**Hence, you will save yourself a lot of trouble by taking the time to ensure password-less `ssh` actually works, before you attempt to run the Petuum apps.** For example, if you are going to run Petuum on your local machine, make sure that `ssh 127.0.0.1` logs you in without a password. See [[Installing Petuum|Installation]] for instructions on how to do this.
+**Hence, you will save yourself a lot of trouble by taking the time to ensure password-less `ssh` actually works, before you attempt to run the Petuum apps.** For example, if you are going to run Petuum on your local machine, make sure that `ssh 127.0.0.1` logs you in without asking for a password. See [[Installing Petuum|Installation]] for instructions on how to do this.
 
 # Parameter Server configuration files
 
