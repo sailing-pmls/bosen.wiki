@@ -55,7 +55,7 @@ row_2 col_2 value_2
 ...
 ```
 
-This says that the matrix has elements `(row_0,col_0) = value_0`, `(row_1,col_1) = value_1`, and so on. If a matrix element is not explicitly specified, it is treated as a missing value, which is **not** the same as a zero value. In the Collaborative Filtering task, missing values are those that you want to predict, e.g. “How much will user x like product y?”
+This says that the matrix has elements `(row_0,col_0) = value_0`, `(row_1,col_1) = value_1`, and so on. The row and column indices are 0-indexed (meaning that the upper left corner is 0,0). If a matrix element is not explicitly specified, it is treated as a missing value, which is **not** the same as a zero value. In the Collaborative Filtering task, missing values are those that you want to predict, e.g. “How much will user x like product y?”
 
 ## Creating synthetic data
 
