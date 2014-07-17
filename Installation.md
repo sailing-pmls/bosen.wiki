@@ -13,6 +13,7 @@ You can download Petuum as a zip file from GitHub: navigate to http://github.com
 Alternatively, you can install `git` and clone the Petuum repository from GitHub. You will need to set up a GitHub account and upload a public SSH key. Once done, enter the following commands to install `git` and clone the Petuum repository into the current directory:
 
 ```
+sudo apt-get update
 sudo apt-get install git
 git clone git@github.com:sailinglab/petuum.git
 ```
@@ -36,6 +37,7 @@ We provide commands for installing these packages on 64-bit Ubuntu Desktop 14.04
 All packages can be easily installed through `apt-get`:
 
 ```
+sudo apt-get update
 sudo apt-get install g++ autoconf libtool uuid-dev openssh-server cmake libopenmpi-dev openmpi-bin libssl-dev
 ```
 
