@@ -8,7 +8,7 @@ We have also successfully tested Petuum on some versions of RedHat and CentOS. H
 
 # Obtaining Petuum
 
-You can download Petuum as a zip file from GitHub: navigate to http://github.com/sailinglab/petuum, and click on the “Download Zip” link on the right.
+You can download Petuum as a zip file from GitHub: navigate to http://github.com/sailinglab/petuum, and click on the “Download Zip” link on the right (or use `wget` to download it on Linux).
 
 Alternatively, you can install `git` and clone the Petuum repository from GitHub. You will need to set up a GitHub account and upload a public SSH key. Once done, enter the following commands to install `git` and clone the Petuum repository into the current directory:
 
