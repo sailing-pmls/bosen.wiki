@@ -214,3 +214,5 @@ In this example, we have only allowed 6 (out of 9) rows of `L`, `R` to be held i
 **Note 3:** The single machine MF also supports `--offsetsfile`. This way, you can keep both the input matrix and the factors `L`, `R` on disk, without worrying about memory limits.
 
 **Note 4:** The single machine MF does not support snapshots and recovery. `--ps_snapshot_clock` and `--ps_resume_clock` have absolutely no effect.
+
+**Note 5:** The `--ps_row_cache_size` option has no effect on the single machine MF. Instead, `<ps_row_in_memory_limit>` controls the memory usage.
