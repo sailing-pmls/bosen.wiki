@@ -96,6 +96,7 @@ The final argument, `"additional options"`, is an optional quote-enclosed string
 * `--lambda x`: sets the L2 regularization strength to `x`; default is 0
 * `--offsetsfile x`: used to provide an "offsets file" for limited-memory situations; this will be explained in a later section
 * `--init_step_size x`, `--step_size_offset y`, `--step_size_pow z`: used to control the SGD step size. The step size at iteration `t` is `x * (y+t)^(-z)`. Default values are `x=0.5`, `y=100`, `z=0.5`.
+* `--ps_row_cache_size x`: Used to control the cache size of each client. By default, this is set to cover the entire `L` and `R` matrices, which means that every machine can hold a full copy of `L` and `R`. If you are short on memory, set `x` to the maximum number of `L` rows and `R` columns you wish to store. For example, `--ps_row_cache_size 100` forces every client to only cache 100 rows of `L` and 100 columns of `R`.
 
 For example, to use staleness 5 and lambda 0.1 in the Quick Start example, run
 
