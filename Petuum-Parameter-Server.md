@@ -1,3 +1,5 @@
+Please find the parameter server reference manual here for more details:[ps_refman.pdf](https://github.com/petuum/public/blob/release_0.93/ps_refman.pdf?raw=true).
+
 # General Description
 The Petuum Parameter Server (PS) is a distributed key-value store. It allows multiple processes, typically one per physical machine, to share a large number of parameters. The interface of accessing the globally shared parameters closely mimics that of a in-memory hash table. The PS supports the classic BSP consistency model and the novel SSP consistency model. One may also choose to use the SSPPush model which communicates writes more aggressively with SSP as the worst case guarantee. This document describes how to create a distributed machine learning application using the parameter server step by step. In this document, we will use the provided Matrix Factorization (MF) application as an example.
 
