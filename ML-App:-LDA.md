@@ -31,7 +31,7 @@ I0629 18:34:52.735905 17623 lda_main.cpp:191] LDA shut down!
 
 The three columns are: `iteration-number` `log-likelihood` `time so far in seconds`. You should get similar log-likelihood, but the time will depends on your machine spec. The log likelihood outputs is also stored in `output/lda.S0.M1.T1/lda_out.llh`. Note that the log-likelihood is still increasing and hasn't converged in 5 iterations. It should converge to around `-1.24e+07` when running 100 iterations (with 100 topics, and both hyperparameters of LDA set to 0.1).
 
-To get the topic vocabularies and topic vectors, please see the "Running the LDA Application" section below.
+To get the topic vocabularies and topic vectors, please see "Execution Parameters" under "Running the LDA Application" below.
 
 # Data Format and Processing
 
