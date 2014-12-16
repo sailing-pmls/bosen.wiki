@@ -84,8 +84,8 @@ There are many parameters involved for running LDA. We provide default values fo
     * `num_iters_per_work_unit=1`: Number of iterations per work unit. Has to be integer. Default to 1 iteration per work unit.
     * `num_clocks_per_work_unit=1`: Number of clocks per work unit. Higher values generally uses more bandwidth. Tune this in conjunction with `num_iters_per_work_unit`
     * `compute_ll_interval=1`: Compute log-likelihood every `compute_ll_interval` work units. `-1` turns off log-likelihood computation. The log-likelihood computation is usually pretty fast compared with the sampling time.
-    * `output_topic_word=false`: Set to true to output the topic word estimates ("phi") to output_file_prefix.phi.
-    * `output_doc_topic=false`: Set to true to output the doc topic estimates ("theta") to output_file_prefix.theta.X where X is the client ID.
+    * `output_topic_word=false`: Set to true to output the topic word estimates ("phi") to output_file_prefix.phi. Every line represents one topic.
+    * `output_doc_topic=false`: Set to true to output the doc topic estimates ("theta") to output_file_prefix.theta.X where X is the client ID. Every line represents one document.
 
 - System parameters
     * `client_worker_threads=1`: Number of threads running LDA.
