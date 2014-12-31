@@ -40,6 +40,10 @@ Simply create this localhost configuration file:
 0 127.0.0.1 9999
 ```
 
+## What if my cluster does not have shared directories?
+
+Make sure the machine configuration file is present on every machine (at the same path). Different apps have different requirements for input data; if no requirements are explicitly stated, you should make sure the input data is present on every machine.
+
 ## Caution - Please Read!
 
 **You cannot `crtl-c` to terminate a Parameter Server app**, because they are invoked in the background via `ssh`. Each PS app comes with a kill script for this purpose; please see the individual app sections in this manual for instructions.
@@ -89,3 +93,7 @@ If you only have 1 machine, use this STRADS machine file with 2 Workers (plus th
 127.0.0.1
 127.0.0.1
 ```
+
+## What if my cluster does not have shared directories?
+
+Make sure the machine configuration file is present on every machine (at the same path). Different apps have different requirements for input data; if no requirements are explicitly stated, you should make sure the input data is present on every machine.
