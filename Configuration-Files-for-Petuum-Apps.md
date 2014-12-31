@@ -70,8 +70,8 @@ worker1-ip-address
 worker2-ip-address
 worker3-ip-address
 worker4-ip-address
-scheduler-ip-address
-coordinator-ip-address
+scheduler-coordinator-ip-address
+scheduler-coordinator-ip-address
 ```
 
 Example 2: Let's say you only have 2 machines, and you want to spawn 2 Workers on the 1st machine, and the Scheduler and the Coordinator on the 2nd machine. The machine file looks like this:
