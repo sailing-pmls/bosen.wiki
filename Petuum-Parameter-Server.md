@@ -1,1 +1,1 @@
-For instructions on how to program with the Petuum v1.0 Parameter Server, please consult the following pdf: [Parameter Server Reference Manual](https://github.com/petuum/public/blob/release_1.0/docs/PetuumUserManual.pdf?raw=true)
+For instructions on how to program with the Petuum v1.0 Parameter Server, please consult the following pdf: [Parameter Server Reference Manual](https://github.com/petuum/public/blob/release_1.0/docs/ps_refman.pdf?raw=true)
