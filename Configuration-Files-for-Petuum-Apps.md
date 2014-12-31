@@ -59,8 +59,6 @@ STRADS creates three types of processes: Workers, the Scheduler, and the Coordin
 
 You may put multiple processes on the same machine.
 
-**NOTE: STRADS applications currently require a shared filesystem (e.g. NFS) for multi-machine operation. Support for clusters with no shared filesystem will be added in the future.**
-
 Example 1: If you want 4 workers, then the machine file looks like this:
 
 ```
