@@ -1,3 +1,51 @@
-# Down for maintenance
+# Petuum v1.0 manual
 
-We are in the process of releasing Petuum v1.0.
+1. [[Installing Petuum|Installation]]
+  1. [[Configuration and Machine Files for Petuum Apps|Configuration-Files-for-Petuum-Apps]]
+1. ML Applications
+  1. Topic Models
+    1. [[Latent Dirichlet Allocation (topic modeling)|Latent-Dirichlet-Allocation]]
+    1. [[MedLDA (constrained topic modeling)|MedLDA]]
+  1. Deep Learning
+    1. [[Convolutional Neural Network (CNN): Caffe on Petuum|CNN:-Caffe-on-Petuum]]
+    1. [[General-purpose Deep Neural Network (DNN)|General-purpose-Deep-Neural-Network-(DNN)]]
+    1. [[DNN for Speech Recognition|DNN-for-Speech-Recognition]]
+  1. Matrix Factorization and Sparse Coding
+    1. [[Matrix Factorization (collaborative filtering)|Matrix-Factorization]]
+    1. [[Non-negative Matrix Factorization (NMF)|Non-negative-Matrix-Factorization-(NMF)]]
+    1. [[Sparse Coding|Sparse-Coding]]
+  1. Regression
+    1. [[Multi-class Logistic Regression|Multi-class-Logistic-Regression]]
+  1. Metric Learning
+    1. [[Distance Metric Learning|Distance-Metric-Learning]]
+  1. Clustering
+    1. [[K-means Clustering|Kmeans-Clustering]]
+  1. Classification
+    
+1. Programming API
+  1. [[Petuum Parameter Server|Petuum-Parameter-Server]]
+
+# Introduction to Petuum
+
+Petuum is a distributed machine learning framework. It takes care of the difficult system "plumbing work", allowing you to focus on the ML. Petuum runs efficiently at scale on research clusters and cloud compute like Amazon EC2 and Google GCE.
+
+Petuum provides essential distributed programming tools to tackle the challenges of ML at scale: **Big Data** (many data samples), and **Big Models** (very large parameter and intermediate variable spaces). To address these challenges, Petuum provides two key platforms:
+
+* Parameter Server for Data-Parallel ML algorithms
+* STRADS Scheduler for Model-Parallel ML algorithms
+
+Unlike general-purpose distributed programming platforms, Petuum is designed specifically for ML algorithms. This means that Petuum takes advantage of data correlation, staleness, and other statistical properties to maximize the performance for ML algorithms.
+
+ML programs are built around update functions that are iterated repeatedly until convergence, as the following diagram illustrates:
+
+![Data and Model Parallelism](http://petuum.org/images/data_model_parallelism.png)
+
+An update function updates the model parameters and/or latent model states 𝜃 by some function 𝚫𝜃(𝓓) of the data 𝓓. **Data parallelism** divides the data 𝓓 among different workers, whereas **model parallelism** divides the parameters (and/or latent states) 𝜃 among different workers. Both styles of parallelism can be found in modern ML algorithms: for example, Sparse Coding via Stochastic Gradient Descent is a data-parallel algorithm, while LASSO regression via Coordinate Descent is a model-parallel algorithm. The Petuum Parameter Server and STRADS Scheduler are built to enable data-parallel and model-parallel styles, respectively.
+
+## Ready-to-run ML applications
+
+In addition to distributed ML programming tools, Petuum comes with distributed ML algorithms that not only serve to demo Petuum’s capabilities, but can also be used at massive scale for real Big Data analytics. All programs are implemented on top of the Petuum framework for speed and scalability. For a full list of applications, see the table of contents at the top of this page.
+
+## What does "Petuum" mean?
+
+Petuum comes from "perpetuum mobile," which is a musical style characterized by a continuous steady stream of notes. [Paganini's Moto Perpetuo](https://www.youtube.com/watch?feature=player_detailpage&v=dPRWshWq9E4#t=3) is an excellent example. It is our goal to build a system that runs efficiently and reliably -- in perpetual motion.
