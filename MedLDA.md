@@ -198,7 +198,7 @@ The last IP is always the coordinator, and the servers come immediately before i
 
 **Note: remember to partition your data for the correct number of workers.**
 
-To use multiple machines, simply change the machine file IPs to the desired machines. **You may repeat IP addresses to assign multiple processes to the same machine, but the repeat IPs must be contiguous - `ip1` followed by `ip2` followed by `ip1` is invalid.**
+To use multiple machines, simply change the machine file IPs to point to the desired machines. **You may repeat IP addresses to assign multiple processes to the same machine, but the repeat IPs must be contiguous - `ip1` followed by `ip2` followed by `ip1` is invalid.**
 
 **Important: do not forget to prepare the test script (e.g. `single_test.py`) in the same fashion. You must use the same machine configuration as the training script.**
 
