@@ -61,7 +61,7 @@ STRADS creates three types of processes: Workers, the Scheduler, and the Coordin
 - The Scheduler creates and dispatches model variables for the Workers to update. The Scheduler is spawned on the 2nd last IP in the machine file.
 - The Workers perform the actual variable updates to the ML program. They are spawned on the remaining IPs in the machine file. **At least 2 workers are required.**
 
-**You may put multiple processes on the same machine. However, IPs from the same machine must occur contiguously.**
+**You may repeat IP addresses to put multiple processes on the same machine. However, the repeat IPs must be contiguous.**
 
 Example 1: If you want 4 workers, then the machine file looks like this:
 
