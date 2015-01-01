@@ -58,7 +58,7 @@ Some Petuum ML applications require STRADS scheduler machine configuration files
 
 STRADS creates three types of processes: Workers, the Scheduler, and the Coordinator.
 - The Coordinator is the master process that oversees the Scheduler and Workers, and is spawned on the last IP in the machine file.
-- The Scheduler creates and dispatches model variables for the Workers to update. The Scheduler is spawned on the 2nd last IP in the machine file.
+- The Scheduler creates and dispatches model variables for the Workers to update. Unless otherwise stated, there is only one Scheduler, spawned on the 2nd last IP in the machine file.
 - The Workers perform the actual variable updates to the ML program. They are spawned on the remaining IPs in the machine file. **At least 2 workers are required.**
 
 **You may repeat IP addresses to put multiple processes on the same machine. However, the repeat IPs must be contiguous.**
