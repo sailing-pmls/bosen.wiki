@@ -58,10 +58,10 @@ Some Petuum ML applications require STRADS scheduler machine configuration files
 
 STRADS creates three types of processes: Workers, the Scheduler, and the Coordinator.
 - The Coordinator is the master process that oversees the Scheduler and Workers, and is spawned on the last IP in the machine file.
-- The Scheduler creates and dispatches model variables for the Workers to update. The Scheduler is spawned on the 2nd last IP in the machine file, and **must have the same IP as the Coordinator.**
+- The Scheduler creates and dispatches model variables for the Workers to update. The Scheduler is spawned on the 2nd last IP in the machine file.
 - The Workers perform the actual variable updates to the ML program. They are spawned on the remaining IPs in the machine file. **At least 2 workers are required.**
 
-You may put multiple processes on the same machine.
+**You may put multiple processes on the same machine. However, IPs from the same machine must occur contiguously.**
 
 Example 1: If you want 4 workers, then the machine file looks like this:
 
@@ -80,6 +80,15 @@ Example 2: Let's say you only have 2 machines, and you want to spawn 2 Workers o
 ip-address-1
 ip-address-1
 ip-address-2
+ip-address-2
+```
+
+Because IPs for the same machine must occur contiguously, the following configuration is invalid:
+
+```
+ip-address-1
+ip-address-2
+ip-address-1
 ip-address-2
 ```
 
