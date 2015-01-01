@@ -83,7 +83,7 @@ ip-address-2
 ip-address-2
 ```
 
-Because IPs for the same machine must occur contiguously, the following configuration is invalid:
+Because repeat IPs must be contiguous, the following configuration is invalid:
 
 ```
 ip-address-1   (this configuration WILL NOT WORK)
