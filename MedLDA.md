@@ -198,7 +198,7 @@ The last IP is always the coordinator, and the servers come immediately before i
 
 **Note: remember to partition your data for the correct number of workers.**
 
-To use multiple machines, simply change the machine file IPs to the desired machines. There is no restriction on how workers/schedulers/coordinator are assigned to machines. As a starting point, you might have each machine house 1 worker and 1 server. The coordinator can be placed on any worker/server machine, or a separate machine if desired.
+To use multiple machines, simply change the machine file IPs to the desired machines. **You may repeat IP addresses to assign multiple processes to the same machine, but the repeat IPs must be contiguous - `ip1` followed by `ip2` followed by `ip1` is invalid.**
 
 **Important: do not forget to prepare the test script (e.g. `single_test.py`) in the same fashion. You must use the same machine configuration as the training script.**
 
