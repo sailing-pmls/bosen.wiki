@@ -32,7 +32,7 @@ host work-machine-1.mycluster.com
 
 Each line in the server configuration file format specifies an ID (0, 1, 1000, 2000, etc.), the IP address of the machine assigned to that ID, and a starting port number (9999). Every machine is assigned to one ID and one starting port number. We say "starting port number" because some applications may use additional consecutive ports, up to a maximum of 100 ports (i.e. the port range 9999-10998).
 
-## What if I want to run on just my local machine?
+## I want to run on my local machine
 
 Simply create this localhost configuration file:
 
@@ -40,7 +40,7 @@ Simply create this localhost configuration file:
 0 127.0.0.1 9999
 ```
 
-## What if my cluster does not have shared directories?
+## My cluster does not have shared directories
 
 Make sure the machine configuration file is present on every machine (at the same path). Different apps have different requirements for input data; if no requirements are explicitly stated, you should make sure the input data is present on every machine.
 
@@ -92,7 +92,7 @@ ip-address-1
 ip-address-2
 ```
 
-## What if I want to run on just my local machine?
+## I want to run on my local machine
 
 If you only have 1 machine, use this STRADS machine file with 2 Workers (plus the Scheduler and Coordinator):
 
@@ -103,6 +103,6 @@ If you only have 1 machine, use this STRADS machine file with 2 Workers (plus th
 127.0.0.1
 ```
 
-## What if my cluster does not have shared directories?
+## My cluster does not have shared directories
 
 Make sure the machine configuration file is present on every machine (at the same path). Different apps have different requirements for input data; if no requirements are explicitly stated, you should make sure the input data is present on every machine.
