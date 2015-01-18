@@ -16,9 +16,9 @@ Some Petuum ML applications require Parameter Server configuration files, in the
 
 ```
 0 ip_address_0 9999
-1000 ip_address_1 9999
-2000 ip_address_2 9999
-3000 ip_address_3 9999
+1 ip_address_1 9999
+2 ip_address_2 9999
+3 ip_address_3 9999
 ...
 ```
 
