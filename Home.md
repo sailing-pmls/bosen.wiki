@@ -21,6 +21,7 @@
   1. Clustering
     1. [[K-means Clustering|Kmeans-Clustering]]
   1. Classification
+    1. [[Random Forest|Random-Forest]]
     
 1. Programming API
   1. [[Petuum Parameter Server|Petuum-Parameter-Server]]
