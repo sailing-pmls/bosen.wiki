@@ -30,9 +30,9 @@ Here are several important parameters that should be paid attention to.
 - **train_file**: Path of training set file.
 - **test_file**: Path of test set file.
 - **num_trees**: Overall number of trees in the forest,
-- **max_depth**: Maximum depth of each tree (set to 0 if you want it to grow freely).
-- **num_data_subsample**: Number of samples used to train each tree.
-- **num_feature_subsample**: Number of features used to find best split of each node.
+- **max_depth**: Maximum depth of each tree (ignore it  or set to 0 if you want it to grow freely).
+- **num_data_subsample**: Number of samples used to train each tree (ignore it  or set to 0 if you want it to use all the data).
+- **num_feature_subsample**: Number of features used to find best split of each node (ignore it  or set to 0 if you want it to use all the feature).
 - **host_filename**: Path of hostfile.
 - **num_app_threads**: Number of threads used by each client (machine).
 - **perform_test**: Do the test if true.
