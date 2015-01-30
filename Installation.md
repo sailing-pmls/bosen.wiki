@@ -28,6 +28,7 @@ git clone git@github.com:petuum/public.git
 Petuum requires the following packages:
 * `g++` version 4.8 (`clang` is known to work, but we do not officially support it)
 * `autoconf` version 2.68
+* `git`
 * `libtool`
 * `uuid-dev` (libuuid)
 * `openssh-server`
@@ -50,7 +51,7 @@ All packages can be easily installed through `apt-get`:
 
 ```
 sudo apt-get update
-sudo apt-get install g++ autoconf libtool uuid-dev openssh-server cmake libopenmpi-dev openmpi-bin libssl-dev libnuma-dev python-numpy python-scipy python-yaml protobuf-compiler subversion
+sudo apt-get install g++ autoconf git libtool uuid-dev openssh-server cmake libopenmpi-dev openmpi-bin libssl-dev libnuma-dev python-numpy python-scipy python-yaml protobuf-compiler subversion
 ```
 
 ## Ubuntu 12.04
