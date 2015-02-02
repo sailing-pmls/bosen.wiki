@@ -33,6 +33,8 @@ The LDA app takes a single file as input, with the following format:
 ...
 ```
 
+**Caution: the input file must use UNIX line endings. Windows or Mac line endings will cause a crash.**
+
 Each line represents a single document: the first item is the document ID (0-indexed), followed by any character string (represented by `dummyword`), and finally a list of tokens in the document, each represented by its word ID.
 
 # Output format
