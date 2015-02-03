@@ -15,9 +15,9 @@ The input data needs to be in the libsvm format or binary format.
 The ip addresses and ports of all the machines used should be included in the hostfile. You also need to assign client id to each machine in the following format.
 
     # Client id, IP, Port (do not include this line)
-    0    192.168.1.1 10000
-    1000 192.168.1.2 10000
-    2000 192.168.1.3 10000
+    0 192.168.1.1 10000
+    1 192.168.1.2 10000
+    2 192.168.1.3 10000
     ...
 
 See this [[page|Configuration-Files-for-Petuum-Apps]] for more details.
