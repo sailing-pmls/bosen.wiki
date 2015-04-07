@@ -45,6 +45,8 @@ Petuum requires the following packages:
 
 We provide commands for installing these packages on 64-bit Ubuntu Desktop 14.04. We also provide some guidance for Ubuntu 12.04, but do not officially support it.
 
+**Warning:** Some parts of Petuum require openmpi, but are incompatible with mpich2 (e.g. in the Anaconda scientific toolkit for Python). If you have both openmpi and mpich2 installed, make sure `mpirun` points to openmpi's executable.
+
 ## Ubuntu 14.04
 
 All packages can be easily installed through `apt-get`:
