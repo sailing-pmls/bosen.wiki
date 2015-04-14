@@ -72,8 +72,8 @@ In the directory datasets, you can find three data files 0_data.txt, 1_data.txt,
 ```
 Each line corresponds to one data partition and contains the data file of this partition and number of data points in this partition. Note that the path of data file must be an absolute path.
 
-Running the Deep Neural Network Application
-To see the instructions for the DNN app, run
+# Running the Deep Neural Network Application
+To see the instructions for the DNN training, run
 ```
 scripts/run_dnn.sh
 ```
@@ -100,6 +100,21 @@ For example, to run the DNN app on local machine (one client) where the number o
 ```
 scripts/run_dnn.sh 4 5 machinefiles/localserver datasets/para_imnet.txt datasets/data_ptt_file.txt weights.txt biases.txt
 ```
+
+To see the instructions for the DNN prediction, run
+```
+scripts/predict.sh
+```
+The basic syntax is
+```
+Usage: scripts/predict.sh    <hostfile> <parameter_file> <data_partition_file> <model_weight_file> <model_bias_file>
+```
+- `<hostfile>`: machine configuration file
+- `<parameter_file>`: configuration file on DNN parameters
+- `<data_partition_file>`: a file containing the data file path and the number of training points in each data partition
+- `<model_weight_file>`: the file storing the weight matrices
+- `<model_bias_file>`: the file storing the bias vectors
+
 # Format of DNN Configuration File
 
 The DNN configurations are stored in <parameter_file>. Each line corresponds to a parameter and its format is
