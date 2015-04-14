@@ -115,6 +115,11 @@ Usage: scripts/predict.sh    <hostfile> <parameter_file> <data_partition_file> <
 - `<model_weight_file>`: the file storing the weight matrices
 - `<model_bias_file>`: the file storing the bias vectors
 
+For example, to make the DNN prediction on local machine (one client) where machine file is machinefiles/localserver, DNN configuration file is datasets/para_imnet.txt, data partition file is datasets/data_ptt_file.txt, weight matrices path is weights.txt, bias vectors path is biases.txt, use the following command:
+```
+scripts/predict.sh machinefiles/localserver datasets/para_imnet.txt datasets/data_ptt_file.txt weights.txt biases.txt
+```
+
 # Format of DNN Configuration File
 
 The DNN configurations are stored in <parameter_file>. Each line corresponds to a parameter and its format is
