@@ -107,4 +107,6 @@ If you only have 1 machine, use this STRADS machine file with 2 Workers (plus th
 
 ## My cluster does not have shared directories
 
-Make sure the machine configuration file is present on every machine (at the same path). Different apps have different requirements for input data; if no requirements are explicitly stated, you should make sure the input data is present on every machine.
+Make sure that Petuum is compiled on every machine, and the machine configuration files are present on every machine. The paths to Petuum and machine configuration files must be identical across machines.
+
+Different apps have different requirements for input data; if no requirements are explicitly stated, you should make sure the input data is present on every machine.
