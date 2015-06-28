@@ -14,7 +14,7 @@
     1. [[Matrix Factorization (collaborative filtering)|Matrix-Factorization]]
     1. [[Non-negative Matrix Factorization (NMF)|Non-negative-Matrix-Factorization-(NMF)]]
     1. [[Sparse Coding|Sparse-Coding]]
-  1. Regression
+  1. Linear Methods and Regression
     1. [[Logistic Regression, Lasso, SVM|Logistic-regression-Lasso-SVM]]
   1. Metric Learning
     1. [[Distance Metric Learning|Distance-Metric-Learning]]
