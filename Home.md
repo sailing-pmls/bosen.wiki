@@ -15,7 +15,7 @@
     1. [[Non-negative Matrix Factorization (NMF)|Non-negative-Matrix-Factorization-(NMF)]]
     1. [[Sparse Coding|Sparse-Coding]]
   1. Regression
-    1. [[Lasso|Logistic-regression-Lasso-SVM]] (Coming soon)
+    1. [[Lasso Regression|Logistic-regression-Lasso-SVM]] (Coming soon)
   1. Metric Learning
     1. [[Distance Metric Learning|Distance-Metric-Learning]]
   1. Clustering
