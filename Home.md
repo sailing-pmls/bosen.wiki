@@ -15,13 +15,14 @@
     1. [[Non-negative Matrix Factorization (NMF)|Non-negative-Matrix-Factorization-(NMF)]]
     1. [[Sparse Coding|Sparse-Coding]]
   1. Regression
-    1. [[Multi-class Logistic Regression|Multi-class-Logistic-Regression]]
+    1. [[Logistic Regression, Lasso, SVM|Logistic-regression-Lasso-SVM]]
   1. Metric Learning
     1. [[Distance Metric Learning|Distance-Metric-Learning]]
   1. Clustering
     1. [[K-means Clustering|Kmeans-Clustering]]
   1. Classification
     1. [[Random Forest|Random-Forest]]
+    1. [[Multi-class Logistic Regression|Multi-class-Logistic-Regression]]
     
 1. Programming API
   1. [[Petuum Parameter Server|Petuum-Parameter-Server]]
