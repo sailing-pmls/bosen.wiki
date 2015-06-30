@@ -36,7 +36,7 @@ Using the MNIST dataset, you can test that the app works on the local machine (w
 The DML app runs in the background (progress is output to stdout). After the app terminates, you should get one output file:
 
 ```
-dismat.txt
+datasets/dismat.txt
 ```
 
 `dismat.txt` saves the distance matrix in row major order and each line corresponds to a row.
