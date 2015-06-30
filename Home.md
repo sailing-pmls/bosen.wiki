@@ -1,7 +1,10 @@
+# We are currently updating the wiki for a new release of Petuum. Please excuse any inaccuracies.
+
 # Petuum v1.0 manual
 
 1. [[Installing Petuum|Installation]]
   1. [[Configuration and Machine Files for Petuum Apps|Configuration-Files-for-Petuum-Apps]]
+  1. [[Running on Hadoop clusters with YARN/HDFS|Running-on-YARN-HDFS]] (Coming soon)
 1. ML Applications
   1. Topic Models
     1. [[Latent Dirichlet Allocation (topic modeling)|Latent-Dirichlet-Allocation]]
