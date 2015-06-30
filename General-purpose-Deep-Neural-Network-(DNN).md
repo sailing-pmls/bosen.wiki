@@ -22,8 +22,8 @@ then you can test that the app works on the local machine (with 4 worker threads
 ```
 The DNN app runs in the background (progress is output to stdout). After the app terminates, you should get 2 output files:
 ```
-weights.txt
-biases.txt
+datasets/weights.txt
+datasets/biases.txt
 ```
 `weights.txt` saves the weight matrices. The order is: weight matrix between layer 1 (input layer) and layer 2 (the first hidden layer), weight matrix between layer 2 and layer 3, etc. All matrices are saved in row major order and each line corresponds to a row.
 
