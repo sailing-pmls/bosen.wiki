@@ -68,7 +68,7 @@ Training a Neural Network involves several configuration files. Some examples ha
   - Some system parameters are specified in the script:
     * `solver_filename`: (absolute) path of the solver configuration file.
     * `host_file`: The server file. See [ML App Preliminaries](https://github.com/petuum/public/wiki/ML-App-Preliminaries#parameter-server-configuration-files).
-    * `num_app_threads`: number of threads per client
+    * `num_app_threads`: number of threads per client (*Currently does not support multiple GPU on single machine, so set to `1` if using GPU*)
     * `param_table_staleness`: staleness of parameter (weights/biases) tables
     * `loss_table_staleness`: staleness of loss tables
     * `num_rows_per_table`: number of rows per ps table. It is related to table partition in the parameter server. Simply set it to `1` if the model size is not too big (e.g. #param <= 250M). 
