@@ -3,9 +3,9 @@
 # Foreword
 
 The Petuum project is organized into 3 Github repositories:
-[Bosen (C++ bounded-async key-value store)](https://github.com/petuum/bosen)
-[STRADS (C++ model-parallel scheduler)](https://github.com/petuum/strads)
-[JBosen (Java bounded-async key-value store)](https://github.com/petuum/jbosen)
+* [Bosen (C++ bounded-async key-value store)](https://github.com/petuum/bosen)
+* [STRADS (C++ model-parallel scheduler)](https://github.com/petuum/strads)
+* [JBosen (Java bounded-async key-value store)](https://github.com/petuum/jbosen)
 
 To install Bosen and STRADS, please continue reading this manual. If you have a Java environment and want to use JBosen, please start [here](https://github.com/petuum/jbosen/wiki).
 
