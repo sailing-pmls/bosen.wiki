@@ -72,7 +72,7 @@ Training a Neural Network involves several configuration files. Some examples ha
     * `param_table_staleness`: staleness of parameter (weights/biases) tables
     * `loss_table_staleness`: staleness of loss tables
     * `num_rows_per_table`: number of rows per ps table. It is related to table partition in the parameter server. Simply set it to `1` if the model size is not too big (e.g. #param <= 250M). 
-    * `svb`: true to use sufficient vector broadcast (SVB) if 
+    * `svb`: true to use sufficient vector broadcast (SVB).
 
 To start training, specify the paths in above files according to your setting, then run:
 
