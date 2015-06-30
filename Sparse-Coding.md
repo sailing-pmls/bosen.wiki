@@ -197,3 +197,34 @@ In the above `X`, the feature dimension is 4, and the size of data is 5. Suppose
 Each machine only needs to read part of data, so we provide a parameter `is_partitoned`. In order to use partitioned data (for example, when each client's disk is not enough to hold all data), `is_partitioned` shall be set to true, and data needs to be partitioned according to the above partitioning strategy. Note that the name of partitioned data on each client needs to be `data_filename`.client_id. We have provided a tool for partitioning data in `scripts/partition_data.py`. Run `python scripts/partition_data.py` for its usage.
 
 When using multiple machines, the result coefficients `S` will be stored distributedly corresponding to the part of input data that client reads. For example, In the above example, machine 0 will store `S.txt.0`, which is the 1-st, 4-th row of `X`. We have provided a tool for merging partitioned `S.txt.i` together in `scripts/merge_data.py`. Run `python scripts/merge_data.py` for its usage.
+
+
+## File IO from HDFS
+
+Put datasets to HDFS
+```
+hadoop fs -mkdir -p /user/pengtaox/dataset/sc
+hadoop fs -put sample /user/pengtaox/dataset/sc
+```
+
+Change the corresponding file paths in `script/run_local.py` to the right HDFS path. Comment out the local path.
+```
+# , "output_path": join(app_dir, "sample/output")
+, "output_path": "hdfs://cogito.local:8020/user/pengtaox/dataset/sc/sample/output"
+# , "data_file": join(app_dir, "sample/data/sample.txt")
+, "data_file": "hdfs://cogito.local:8020/user/pengtaox/dataset/sc/sample/data/sample.txt"
+```
+Launch it over ssh
+```
+./script/launch.py
+```
+
+Check the output
+```
+hadoop fs -cat /user/pengtaox/dataset/sc/sample/output/time.txt
+```
+
+## Use Yarn to launch DML app
+```
+./script/launch_on_yarn.py
+```
