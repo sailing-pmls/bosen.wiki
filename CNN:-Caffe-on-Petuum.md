@@ -1,4 +1,4 @@
-Caffe is a deep learning framework originally developed by Yangqing Jia / BVLC (<http://caffe.berkeleyvision.org/>), where single GPU on single machine was used for model training. Here we provide a *distributed (GPU/CPU)* version of Caffe based on Petuum. Most of Caffe interfaces are kept unchanged.
+Caffe is a deep learning framework originally developed by Yangqing Jia / BVLC (<http://caffe.berkeleyvision.org/>), where single GPU on single machine was used for model training. Here we provide a **distributed (GPU/CPU)** version of Caffe based on Petuum. Most of Caffe interfaces are kept unchanged.
 
 # Installation
 The Caffe app can be found in `apps/caffe/`. From this point on, all instructions will assume you are in `apps/caffe/`. You need first build the specialized parameter server in `ps/`:
@@ -12,7 +12,7 @@ Next, install some prerequisites by running the following commands:
 
 Enter `Y` when you are asked `Do you want to continue [Y/n]?`. 
 
-After setting up the packages, run the following commands to install Caffe (you may want to configure `Makefile.config` according to your environment; see the instructions in `Makefile.config` for details):
+After setting up the packages, run the following commands to install Caffe (you may want to configure `Makefile.config` for your environment; see the instructions in `Makefile.config` for details):
 
     cp Makefile.config.example Makefile.config
     make all -j 4
@@ -43,13 +43,13 @@ After that there should be NUM_PARTITIONS partitioned datasets, `cifar10_leveldb
 
 # Running the Caffe Application
 ## Model Training
-Training a Neural Network involves several files. Some examples have been provided in `./examples/`, **but you will need to configure them for your environment**. We shall explain how to do so, using the CIFAR-10 image classification task as a running example:
+Training a Neural Network involves several configuration files. Some examples have been provided in `./examples/`, **but you will need to configure them for your environment**. We shall explain how to do so, using the CIFAR-10 image classification task as a running example:
 
 * Network definition file: `./examples/cifar10/cifar10_quick_train_test.prototxt`
 
   - This defines the model architecture by specifying neural layers one by one. Please refer to [Caffe Layer Tutorial](http://caffe.berkeleyvision.org/tutorial/layers.html) for the details of neural layer definition.
 
-  - The grammer is almost the same with that of original Caffe, except that we introduce an addition parameter for data layers (specifically, for data layers with type `DATA` and `IMAGE_DATA`), i.e., `shared_file_system`. If clients share a file system and access the same data copy, set `shared_file_system` to `true`, and the clients will read the data you specified in `source`; Otherwise (and by default), `shared_file_system` is set to `false`, and client k will append `_k` to the `source` and read the corresponding data piece. For example, if you set:
+  - The grammar is almost the same with that of original Caffe, except that we introduce an addition parameter for data layers (specifically, for data layers with type `DATA` and `IMAGE_DATA`), i.e., `shared_file_system`. If clients share a file system and access the same data copy, set `shared_file_system` to `true`, and the clients will read the data you specified in `source`; Otherwise (and by default), `shared_file_system` is set to `false`, and client k will append `_k` to the `source` and read the corresponding data piece. For example, if you set:
 
             source: "CAFFE_ROOT/examples/cifar10/cifar10_train_leveldb"
             shared_file_system: false
