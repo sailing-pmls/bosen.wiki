@@ -2,7 +2,7 @@
 In this app, we implemented Deep Neural Network (DNN) for multi-class classification. The DNN consists of an input layer, arbitrary number of hidden layers and an output layer. Each layer contains a certain amount of neuron units. Each unit in the input layer corresponds to an element in the feature vector. We represent the class label using 1-of-K coding and each unit in the output layer corresponds to a class label. The number of hidden layers and the number of units in each hidden layer are configured by the users. Units between adjacent layers are fully connected. In terms of DNN learning, we use the cross entropy loss and stochastic gradient descent where the gradient is computed using backpropagation method.
 
 # Quick start
-The DNN app can be found in apps/dnn/. From this point on, all instructions will assume you are in apps/dnn/. After building the main Petuum libraries (as explained earlier in this manual), you can build the DNN app from apps/dnn by running
+The DNN app can be found in `apps/dnn`. From this point on, all instructions will assume you are in `apps/dnn`. After building the main Petuum libraries (as explained earlier in this manual), you can build the DNN app from `apps/dnn` by running
 ```
 make
 ```
@@ -10,13 +10,13 @@ This will put the DNN binary in the subdirectory `bin/`.
 
 Create a simulated dataset:
 ```
-scripts/gen_data.sh 10000 360 2001 3 datasets
+script/gen_data.sh 10000 360 2001 3 datasets
 ```
-Change app_dir in run_local.py. See example below. We cannot auto discover path relative to the path of this file because this fille will be copied to another location by Yarn.
+Change `app_dir` in `script/run_local.py`. See example below. We cannot auto discover path relative to the path of this file because this file will be copied to another location by Yarn.
 ```
 app_dir = "/home/pengtaox/petuum_yarn/petuum-yarn/app/dnn"
 ```
-then you can test that the app works on the local machine (with 4 worker threads). From the `apps/dml/` directory, run:
+then you can test that the app works on the local machine (with 4 worker threads). From the `apps/dml` directory, run:
 ```
 ./script/launch.py
 ```
@@ -77,7 +77,7 @@ In the directory datasets, you can find three data files 0_data.txt, 1_data.txt,
 Each line corresponds to one data partition and contains the data file of this partition and number of data points in this partition. Note that the path of data file must be an absolute path.
 
 # Running the Deep Neural Network Application
-Parameters of the DNN training are specified in run_local.py, including:
+Parameters of the DNN training are specified in `script/run_local.py`, including:
 - `<num_worker_threads>`: how many worker threads to use in each machine
 - `<staleness>`: staleness value
 - `<parafile>`: configuration file on DNN parameters
@@ -85,23 +85,29 @@ Parameters of the DNN training are specified in run_local.py, including:
 - `<model_weight_file>`: the path where the output weight matrices will be stored
 - `<model_bias_file>`: the path there the output bias vectors will be stored
 
-The machine file is specified in launch.py:
+The machine file is specified in `script/launch.py`:
 ```
 hostfile_name = "machinefiles/localserver"
 ```
 
+After configuring these parameters, perform DNN training by:
+```
+./script/launch.py
+```
 
-
-Parameters of the DNN prediction are specified in run_local.py, including:
+Parameters of the DNN prediction are specified in `script/run_local.py`, including:
 - `<parafile>`: configuration file on DNN parameters
 - `<data_ptt_file>`: a file containing the data file path and the number of training points in each data partition
 - `<model_weight_file>`: the file storing the weight matrices
 - `<model_bias_file>`: the file storing the bias vectors
-The machine file is specified in launch_pred.py:
+The machine file is specified in `script/launch_pred.py`:
 ```
 hostfile_name = "machinefiles/localserver"
 ```
-
+After configuring these parameters, perform prediction by:
+```
+./script/launch_pred.py
+```
 
 # Format of DNN Configuration File
 
@@ -139,7 +145,12 @@ The DNN app runs in the background, and outputs its progress to stdout. If you n
 ./script/kill.py <petuum_ps_hostfile>
 ```
 
-## Read from HDFS
+For example
+```
+./script/kill.py machinefiles/localserver
+```
+
+## File IO from HDFS
 
 Put datasets to HDFS
 ```
@@ -147,15 +158,15 @@ hadoop fs -mkdir -p /user/pengtaox/dataset/dnn
 hadoop fs -put datasets /user/pengtaox/dataset/dnn
 ```
 
-Change the corresponding file paths in ‘script/run_local.py’ to the right HDFS path. Comment out the local path.
+Change the corresponding file paths in `script/run_local.py` to the right HDFS path. Comment out the local path.
 ```
 # , "parafile": join(app_dir, "datasets/para_imnet.txt")
 , "parafile": "hdfs://cogito.local:8020/user/pengtaox/dataset/dnn/datasets/para_imnet.txt"
 # , "data_ptt_file": join(app_dir, "datasets/data_ptt_file.txt")
 , "data_ptt_file": "hdfs://cogito.local:8020/user/pengtaox/dataset/dnn/datasets/data_ptt_file.txt"
-# , "model_weight_file": join(app_dir, "weights.txt")
+# , "model_weight_file": join(app_dir, "datasets/weights.txt")
 , "model_weight_file": "hdfs://cogito.local:8020/user/pengtaox/dataset/dnn/datasets/weights.txt"
-# , "model_bias_file": join(app_dir, "biases.txt")
+# , "model_bias_file": join(app_dir, "datasets/biases.txt")
 , "model_bias_file": "hdfs://cogito.local:8020/user/pengtaox/dataset/dnn/datasets/biases.txt"
 ```
 Launch it over ssh
@@ -165,8 +176,10 @@ Launch it over ssh
 
 Check the output
 ```
-hadoop fs -cat /user/pengtaox/dataset/dnn/biases.txt
+hadoop fs -cat /user/pengtaox/dataset/dnn/datasets/biases.txt
 ```
+
+Similar configurations apply to DNN prediction.
 
 ## Use Yarn to launch DML app
 ```
