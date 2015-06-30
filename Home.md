@@ -1,6 +1,15 @@
 # We are currently updating the wiki for a new release of Petuum. Please excuse any inaccuracies.
 
-# Petuum v1.1 manual
+# Foreword
+
+The Petuum project is organized into 3 Github repositories:
+[Bosen (C++ bounded-async key-value store)](https://github.com/petuum/bosen)
+[STRADS (C++ model-parallel scheduler)](https://github.com/petuum/strads)
+[JBosen (Java bounded-async key-value store)](https://github.com/petuum/jbosen)
+
+To install Bosen and STRADS, please continue reading this manual. If you have a Java environment and want to use JBosen, please start [here](https://github.com/petuum/jbosen/wiki).
+
+# Petuum Bosen/STRADS v1.1 manual
 
 1. [[Installing Petuum|Installation]]
   1. [[Configuration and Machine Files for Petuum Apps|Configuration-Files-for-Petuum-Apps]]
