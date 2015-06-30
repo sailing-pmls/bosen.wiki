@@ -61,7 +61,7 @@ Training a Neural Network involves several configuration files. Some examples ha
   - **Note that since we are running in the distributed setting, *absolute path* is required when specifying the paths of `source` and `mean_file`. Replace `CAFFE_ROOT` according to your setting.**
 
 * Solver configuration file: `./examples/cifar10/cifar10_quick_solver.prototxt`
-  - This specifies the optimization configuration for model training, including the solver type, learning rate, etc. The grammer is exactly the same with original Caffe, and please refer to [Caffe Solver Tutorial](http://caffe.berkeleyvision.org/tutorial/solver.html) for the details.
+  - This specifies the optimization configuration for model training, including the GPU/CPU modes, solver type, and learning rate, etc. The grammer is exactly the same with original Caffe, and please refer to [Caffe Solver Tutorial](http://caffe.berkeleyvision.org/tutorial/solver.html) for the details.
    - Again, make sure to use absolute paths when specifying the paths of `net`, `snapshot_prefix`. (Replace `CAFFE_ROOT` according to your setting.) 
 
 * Execution script: `./examples/cifar10/train_cifar10.sh`
