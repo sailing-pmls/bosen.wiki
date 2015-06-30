@@ -1,17 +1,20 @@
-Caffe is a deep learning framework originally developed by Yangqing Jia / BVLC (<http://caffe.berkeleyvision.org/>), where GPU was used to speedup the model training. Here we provide a *distributed CPU* version of Caffe based on Petuum. Good speedup and scalability can be achieved. We have kept most of Caffe interfaces unchanged.
+Caffe is a deep learning framework originally developed by Yangqing Jia / BVLC (<http://caffe.berkeleyvision.org/>), where GPU was used to speedup the model training. Here we provide a *distributed (GPU/CPU)* version of Caffe based on Petuum. Most of Caffe interfaces are kept unchanged.
 
 # Installation
-The Caffe app can be found in `apps/caffe/`. From this point on, all instructions will assume you are in `apps/caffe/`. After building the main Petuum libraries (as explained earlier in this manual), you need to install several software packages and then compile Caffe.
+The Caffe app can be found in `apps/caffe/`. From this point on, all instructions will assume you are in `apps/caffe/`. You need first build the specialized parameter server in `ps/`:
 
-To install the prerequisites, run the following commands:
+    cd ps
+    make
+
+Next, install some prerequisites by running the following commands:
     
-    cp Makefile.config.example Makefile.config
     sh scripts/setup_third_party.sh
 
-Enter `Y` when it asks you `Do you want to continue [Y/n]?`.
+Enter `Y` when you are asked `Do you want to continue [Y/n]?`. 
 
-After setting up the packages, run the following commands to install Caffe:
+After setting up the packages, run the following commands to install Caffe (you may want to configure `Makefile.config` according to your environment; see the instructions in `Makefile.config` for details):
 
+    cp Makefile.config.example Makefile.config
     make all -j 4
 
 # Data Preparation
