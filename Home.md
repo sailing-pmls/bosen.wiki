@@ -1,6 +1,6 @@
 # We are currently updating the wiki for a new release of Petuum. Please excuse any inaccuracies.
 
-# Petuum v1.0 manual
+# Petuum v1.1 manual
 
 1. [[Installing Petuum|Installation]]
   1. [[Configuration and Machine Files for Petuum Apps|Configuration-Files-for-Petuum-Apps]]
