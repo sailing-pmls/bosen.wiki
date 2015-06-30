@@ -69,9 +69,10 @@ Training a Neural Network involves several configuration files. Some examples ha
     * `solver_filename`: (absolute) path of the solver configuration file.
     * `host_file`: The server file. See [ML App Preliminaries](https://github.com/petuum/public/wiki/ML-App-Preliminaries#parameter-server-configuration-files).
     * `num_app_threads`: number of threads per client
-    * `staleness`: staleness of weight tables
+    * `param_table_staleness`: staleness of parameter (weights/biases) tables
     * `loss_table_staleness`: staleness of loss tables
     * `num_rows_per_table`: number of rows per ps table. It is related to table partition in the parameter server. Simply set it to `1` if the model size is not too big (e.g. #param <= 250M). 
+    * `svb`: true to use sufficient vector broadcast (SVB) if 
 
 To start training, specify the paths in above files according to your setting, then run:
 
@@ -83,12 +84,11 @@ When training a model, you will see output like this:
     
     I1126 20:40:16.731869 29444 solver.cpp:294] Iteration 100, loss: 1.64066, time: 141.762
     I1126 20:40:16.731956 29444 solver.cpp:318]     Train net output #0: loss = 1.64066 (* 1 = 1.64066 loss)
-    I1126 20:40:16.731969 29444 solver.cpp:712]  Iteration 100, lr = 0.0005
     ...
     I1126 20:42:27.374675 29444 solver.cpp:456] Iteration 200, Testing net (#0)
     I1126 20:42:27.375102 29444 solver.cpp:486]     Test net output #0: accuracy = 0.4592
     I1126 20:42:27.375174 29444 solver.cpp:486]     Test net output #1: loss = 1.49516 (* 1 = 1.49516 loss)
-For each training iteration, `lr` is the learning rate of that iteration, and `loss` is the training function evalued at thread 0 on client 0. For the output of the testing phase, score 0 is the accuracy, and score 1 is the testing loss function. Again, both scores are evaluated at thread 0 on client 0.
+For each training iteration, `loss` is the training function evalued at thread 0 on client 0. For the output of the testing phase, score 0 is the accuracy, and score 1 is the testing loss function. Again, both scores are evaluated at thread 0 on client 0.
 
 After the training is completed, there will be some output files in `output/caffe.cifar10.S0.M1.T2`, where `S`, `M`, and `T` represents the setting of staleness, #client, and #thread, respectively. Among the files, `cifar-netoutputs` records the loss and accuracy scores of each iteration, where the values are averaged across all threads, and thus more accurate than the outputs on the fly.
 
