@@ -12,9 +12,13 @@ Create a simulated dataset:
 ```
 scripts/gen_data.sh 10000 360 2001 3 datasets
 ```
-then you can test that the app works on the local machine (with 4 worker threads) using:
+Change app_dir in run_local.py. See example below. We cannot auto discover path relative to the path of this file because this fille will be copied to another location by Yarn.
 ```
-scripts/run_dnn.sh 4 5 machinefiles/localserver datasets/para_imnet.txt datasets/data_ptt_file.txt weights.txt biases.txt
+app_dir = "/home/pengtaox/petuum_yarn/petuum-yarn/app/dnn"
+```
+then you can test that the app works on the local machine (with 4 worker threads). From the `apps/dml/` directory, run:
+```
+./script/launch.py
 ```
 The DNN app runs in the background (progress is output to stdout). After the app terminates, you should get 2 output files:
 ```
@@ -23,9 +27,9 @@ biases.txt
 ```
 `weights.txt` saves the weight matrices. The order is: weight matrix between layer 1 (input layer) and layer 2 (the first hidden layer), weight matrix between layer 2 and layer 3, etc. All matrices are saved in row major order and each line corresponds to a row.
 
-then you can make predictions with the learned model using:
+then you can make predictions with the learned model by running:
 ```
-scripts/predict.sh machinefiles/localserver datasets/para_imnet.txt datasets/data_ptt_file.txt weights.txt biases.txt
+./script/launch_pred.py
 ```
 After the app terminates, you should get a prediction result file for each of the input data file. Please check the directory where you put the data files. Each line of the prediction result file contains the prediction for the corresponding data.
 
@@ -73,52 +77,31 @@ In the directory datasets, you can find three data files 0_data.txt, 1_data.txt,
 Each line corresponds to one data partition and contains the data file of this partition and number of data points in this partition. Note that the path of data file must be an absolute path.
 
 # Running the Deep Neural Network Application
-To see the instructions for the DNN training, run
-```
-scripts/run_dnn.sh
-```
-The basic syntax is
-```
-scripts/run_dnn.sh   <num_worker_threads> <staleness> <hostfile> <parameter_file> <data_partition_file> <model_weight_file> <model_bias_file> "additional options"
-```
+Parameters of the DNN training are specified in run_local.py, including:
 - `<num_worker_threads>`: how many worker threads to use in each machine
 - `<staleness>`: staleness value
-- `<hostfile>`: machine configuration file
-- `<parameter_file>`: configuration file on DNN parameters
-- `<data_partition_file>`: a file containing the data file path and the number of training points in each data partition
+- `<parafile>`: configuration file on DNN parameters
+- `<data_ptt_file>`: a file containing the data file path and the number of training points in each data partition
 - `<model_weight_file>`: the path where the output weight matrices will be stored
 - `<model_bias_file>`: the path there the output bias vectors will be stored
 
-The final argument, `"additional options"`, is an optional quote-enclosed string of the form `"--opt1 x --opt2 y ..."` (you may omit this if you wish). This is used to pass in the following optional arguments:
-
-- `ps_snapshot_clock x`: take snapshots every x iterations
-- `ps_snapshot_dir x`: save snapshots to directory x (please make sure x already exists!)
-- `ps_resume_clock x`: if specified, resume from iteration x (note: if --staleness s is specified, then we resume from iteration x-s instead)
-- `ps_resume_dir x`: resume from snapshots in directory x. You can continue to take snapshots by specifying `ps_snapshot_dir y`, but do make sure directory y is not the same as x!
-
-For example, to run the DNN app on local machine (one client) where the number of worker thread is 4, staleness is 5, machine file is machinefiles/localserver, DNN configuration file is datasets/para_imnet.txt, data partition file is datasets/data_ptt_file.txt, weight matrices path is weights.txt, bias vectors path is biases.txt, use the following command:
+The machine file is specified in launch.py:
 ```
-scripts/run_dnn.sh 4 5 machinefiles/localserver datasets/para_imnet.txt datasets/data_ptt_file.txt weights.txt biases.txt
+hostfile_name = "machinefiles/localserver"
 ```
 
-To see the instructions for the DNN prediction, run
-```
-scripts/predict.sh
-```
-The basic syntax is
-```
-Usage: scripts/predict.sh    <hostfile> <parameter_file> <data_partition_file> <model_weight_file> <model_bias_file>
-```
-- `<hostfile>`: machine configuration file
-- `<parameter_file>`: configuration file on DNN parameters
-- `<data_partition_file>`: a file containing the data file path and the number of training points in each data partition
+
+
+Parameters of the DNN prediction are specified in run_local.py, including:
+- `<parafile>`: configuration file on DNN parameters
+- `<data_ptt_file>`: a file containing the data file path and the number of training points in each data partition
 - `<model_weight_file>`: the file storing the weight matrices
 - `<model_bias_file>`: the file storing the bias vectors
+The machine file is specified in launch_pred.py:
+```
+hostfile_name = "machinefiles/localserver"
+```
 
-For example, to make the DNN prediction on local machine (one client) where machine file is machinefiles/localserver, DNN configuration file is datasets/para_imnet.txt, data partition file is datasets/data_ptt_file.txt, weight matrices path is weights.txt, bias vectors path is biases.txt, use the following command:
-```
-scripts/predict.sh machinefiles/localserver datasets/para_imnet.txt datasets/data_ptt_file.txt weights.txt biases.txt
-```
 
 # Format of DNN Configuration File
 
@@ -153,5 +136,39 @@ num_iters_evaluate: 100
 # Terminating the DNN app
 The DNN app runs in the background, and outputs its progress to stdout. If you need to terminate the app before it finishes, run
 ```
-scripts/kill_dnn.sh <petuum_ps_hostfile>
+./script/kill.py <petuum_ps_hostfile>
+```
+
+## Read from HDFS
+
+Put datasets to HDFS
+```
+hadoop fs -mkdir -p /user/pengtaox/dataset/dnn
+hadoop fs -put datasets /user/pengtaox/dataset/dnn
+```
+
+Change the corresponding file paths in ‘script/run_local.py’ to the right HDFS path. Comment out the local path.
+```
+# , "parafile": join(app_dir, "datasets/para_imnet.txt")
+, "parafile": "hdfs://cogito.local:8020/user/pengtaox/dataset/dnn/datasets/para_imnet.txt"
+# , "data_ptt_file": join(app_dir, "datasets/data_ptt_file.txt")
+, "data_ptt_file": "hdfs://cogito.local:8020/user/pengtaox/dataset/dnn/datasets/data_ptt_file.txt"
+# , "model_weight_file": join(app_dir, "weights.txt")
+, "model_weight_file": "hdfs://cogito.local:8020/user/pengtaox/dataset/dnn/datasets/weights.txt"
+# , "model_bias_file": join(app_dir, "biases.txt")
+, "model_bias_file": "hdfs://cogito.local:8020/user/pengtaox/dataset/dnn/datasets/biases.txt"
+```
+Launch it over ssh
+```
+./script/launch.py
+```
+
+Check the output
+```
+hadoop fs -cat /user/pengtaox/dataset/dnn/biases.txt
+```
+
+## Use Yarn to launch DML app
+```
+./script/launch_on_yarn.py
 ```
