@@ -40,7 +40,8 @@ To install Bosen and STRADS, please continue reading this manual. If you have a 
     1. [[Multi-class Logistic Regression|Multi-class-Logistic-Regression]]
     
 1. Programming API
-  1. [[Petuum Parameter Server|Petuum-Parameter-Server]]
+  1. [[Bosen Bounded-Async Key-Value Store|Bosen-Bounded-Async-Key-Value-Store]]
+  1. [[STRADS Model-Parallel Scheduler|STRADS-Model-Parallel-Scheduler]] (Coming soon)
 
 # Introduction to Petuum
 
