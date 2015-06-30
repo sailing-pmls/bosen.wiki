@@ -12,7 +12,7 @@ Next, install some prerequisites by running the following commands:
 
 Enter `Y` when you are asked `Do you want to continue [Y/n]?`. 
 
-After setting up the packages, run the following commands to install Caffe (you may want to configure `Makefile.config` for your environment; see the instructions in `Makefile.config` for details):
+After setting up the packages, run the following commands to install Caffe (you may want to configure `Makefile.config` for your environment; see the instructions in `Makefile.config.example` for details):
 
     cp Makefile.config.example Makefile.config
     make all -j 4
