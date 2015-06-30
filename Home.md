@@ -36,7 +36,8 @@ To install Bosen and STRADS, please continue reading this manual. If you have a 
     1. [[K-means Clustering|Kmeans-Clustering]]
   1. Classification
     1. [[Random Forest|Random-Forest]]
-    1. [[Logistic Regression and SVM|Logistic-regression-Lasso-SVM]] (Coming soon)
+    1. [[Logistic Regression|Logistic-regression-Lasso-SVM]] (Coming soon)
+    1. [[SVM|Logistic-regression-Lasso-SVM]] (Coming soon)
     1. [[Multi-class Logistic Regression|Multi-class-Logistic-Regression]]
     
 1. Programming API
