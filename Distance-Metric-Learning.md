@@ -14,7 +14,7 @@ make
 
 This will put the DML binary in the subdirectory `bin/`. 
 
-Next, download the proprocessed MNIST dataset from http://www.cs.cmu.edu/~pengtaox/dataset/mnist_petuum.zip. Unzip the files and copy them to the `datasets` folder. You can use the following commands:
+Next, download the proprocessed MNIST dataset from `http://www.cs.cmu.edu/~pengtaox/dataset/mnist_petuum.zip`. Unzip the files and copy them to the `datasets` folder. You can use the following commands:
 
 ```
 cd datasets
@@ -23,7 +23,7 @@ unzip mnist_petuum.zip
 cd ..
 ```
 
-Change app_dir in run_local.py. See example below. We cannot auto discover path relative to the path of this file because this fille will be copied to another location by Yarn.
+Change `app_dir` in `script/run_local.py`. See example below. We cannot auto discover path relative to the path of this file because this file will be copied to another location by Yarn.
 ```
 app_dir = "/home/pengtaox/petuum_yarn/petuum-yarn/app/dml"
 ```
@@ -33,7 +33,7 @@ Using the MNIST dataset, you can test that the app works on the local machine (w
 ./script/launch.py
 ```
 
-The DML app runs in the background (progress is output to stdout). After the app terminates, you should get 1 output file:
+The DML app runs in the background (progress is output to stdout). After the app terminates, you should get one output file:
 
 ```
 dismat.txt
@@ -44,7 +44,7 @@ dismat.txt
 
 # Running the Distance Metric Learning Application
 
-Parameters of the DML app are specified in run_local.py, including:
+Parameters of the DML app are specified in `script/run_local.py`, including:
 * `<num_worker_threads>`: how many worker threads to use in each machine
 * `<staleness>`: staleness value
 * `<parafile>`: configuration file of DML parameters
@@ -53,11 +53,15 @@ Parameters of the DML app are specified in run_local.py, including:
 * `<diff_pairs_file> `: file storing dissimilar pairs
 * `<model_weight_file>`: the path where the learned distance matrix will be stored
 
-The machine file is specified in launch.py:
+The machine file is specified in `script/launch.py`:
 ```
 hostfile_name = "machinefiles/localserver"
 ```
 
+After configuring these parameters, launch the app by:
+```
+./script/launch.py
+```
 
 ## Format of DML Configuration File
 The DML configurations are stored in `<parameter_file>`. Each line corresponds to a parameter and its format is
@@ -130,7 +134,7 @@ For example
 ./script/kill.py machinefiles/localserver
 ```
 
-## Read from HDFS
+## File IO from HDFS
 
 Put datasets to HDFS
 ```
@@ -138,19 +142,18 @@ hadoop fs -mkdir -p /user/pengtaox/dataset/dml
 hadoop fs -put datasets /user/pengtaox/dataset/dml
 ```
 
-Change the corresponding file paths in ‘script/run_local.py’ to the right HDFS path. Comment out the local path.
+Change the corresponding file paths in `script/run_local.py` to the right HDFS path. Comment out the local path.
 ```
 # , "parafile": join(app_dir, "datasets/dml_para.txt")
 , "parafile": "hdfs://cogito.local:8020/user/pengtaox/dataset/dml/datasets/dml_para.txt"
 # , "feature_file": join(app_dir, "datasets/mnist_petuum/minist_reformatted.txt")
-, "feature_file":
-"hdfs://cogito.local:8020/user/pengtaox/dataset/dml/datasets/mnist_petuum/minist_reformatted.txt"
+, "feature_file": "hdfs://cogito.local:8020/user/pengtaox/dataset/dml/datasets/mnist_petuum/minist_reformatted.txt"
 # , "simi_pairs_file": join(app_dir, "datasets/mnist_petuum/mnist_simi_pairs.txt")
 , "simi_pairs_file": "hdfs://cogito.local:8020/user/pengtaox/dataset/dml/datasets/mnist_petuum/mnist_simi_pairs.txt"
 # , "diff_pairs_file": join(app_dir, "datasets/mnist_petuum/mnist_diff_pairs.txt")
 , "diff_pairs_file": "hdfs://cogito.local:8020/user/pengtaox/dataset/dml/datasets/mnist_petuum/mnist_diff_pairs.txt"
-# , "model_weight_file": join(app_dir, "dismat.txt")
-, "model_weight_file": "hdfs://cogito.local:8020/user/pengtaox/dataset/dml/dismat.txt"
+# , "model_weight_file": join(app_dir, "datasets/dismat.txt")
+, "model_weight_file": "hdfs://cogito.local:8020/user/pengtaox/dataset/dml/datasets/dismat.txt"
 ```
 Launch it over ssh
 ```
@@ -159,7 +162,7 @@ Launch it over ssh
 
 Check the output
 ```
-hadoop fs -cat /user/pengtaox/dataset/dml/dismat.txt
+hadoop fs -cat /user/pengtaox/dataset/dml/datasets/dismat.txt
 ```
 
 ## Use Yarn to launch DML app
