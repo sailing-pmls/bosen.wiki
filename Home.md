@@ -1,6 +1,6 @@
 # We are currently updating the wiki for a new release of Petuum. Please excuse any inaccuracies.
 
-# Foreword
+# Foreword - please read
 
 The Petuum project is organized into 3 Github repositories:
 * [Bosen (C++ bounded-async key-value store)](https://github.com/petuum/bosen)
