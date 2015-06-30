@@ -72,7 +72,7 @@ Training a Neural Network involves several configuration files. Some examples ha
     * `param_table_staleness`: staleness of parameter (weights/biases) tables
     * `loss_table_staleness`: staleness of loss tables
     * `num_rows_per_table`: number of rows per ps table. It is related to table partition in the parameter server. Simply set it to `1` if the model size is not too big (e.g. #param <= 250M). 
-    * `svb`: true to use sufficient vector broadcast (SVB).
+    * `svb`: true to use sufficient vector broadcast (SVB, please see the end of this page for a brief introduction of SVB).
 
 To start training, specify the paths in above files according to your setting, then run:
 
@@ -134,3 +134,7 @@ After finishing the extaction, run
     sh scripts/kill_feature_extractor.sh ../../machinefiles/localserver
 
 to terminate the app.
+
+## Sufficient Vector Broadcast (SVB)
+
+The system enables SVB for synchronization of fully-connected layers (by setting `svb=true` in the running script), which reduces communication cost. Assume the weights of a fully-connected layer is a `MxN` matrix `W`, where `M` is the dimension of the input of the layer, and `N` is the output dimension. The gradient of `W` is also a `MxN` matrix.
