@@ -188,7 +188,6 @@ With the data in place, let's look at the input parameters for MLR in `script/la
     * `hostfile="scripts/localserver"`: Machine file. See [[Configuration Files for Petuum Apps|Configuration Files for Petuum Apps]]
     * `num_app_threads=4`: Number of application worker threads.
     * `staleness=0`: Staleness for the weight table (the main table).
-    * `loss_table_staleness=0`: Staleness for the table that aggregate loss (0 is generally fine).
     * `num_comm_channels_per_client=1`: The number of threads running server and back ground communication. Usually 1~2 is good enough.
 
 #### Terminating the MLR app
