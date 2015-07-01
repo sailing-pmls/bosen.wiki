@@ -1,12 +1,10 @@
 # Upgrading from previous versions of Petuum
 
-To be safe, we recommend doing a clean installation of Petuum v1.0, and following the instructions in this guide.
-
-Note that existing Petuum applications have undergone substantial improvements. In particular, the LDA and Matrix Factorization applications have been migrated to our STRADS scheduler platform for higher performance. If you'd like to use the older, Parameter Server-based LDA and MF, you may download Petuum v0.93 [[here|https://github.com/petuum/public/tree/release_0.93]].
+To be safe, we recommend doing a clean installation of Petuum v1.1, and following the instructions in this guide.
 
 # Which Linux distro to use?
 
-Petuum has been tested on **64-bit Ubuntu Desktop 14.04** (available at: http://www.ubuntu.com/download/desktop). The instructions on this guide assume a fresh installation of Ubuntu 14.04.
+Petuum has been tested on **64-bit Ubuntu Desktop 14.04** (available at: http://www.ubuntu.com/download/desktop). The instructions on this guide assume a fresh installation of Ubuntu 14.04. Older versions of Ubuntu are not officially supported.
 
 We have also successfully tested Petuum on some versions of RedHat and CentOS. However, the commands for installing dependencies in this manual are specific to 64-bit Ubuntu Desktop 14.04. They do not apply to RedHat/CentOS; you will need to know the corresponding packages in `yum`.
 
@@ -14,14 +12,21 @@ We have also successfully tested Petuum on some versions of RedHat and CentOS. H
 
 # Obtaining Petuum
 
-You can download Petuum as a zip file from GitHub: navigate to https://github.com/petuum/public, and click on the “Download Zip” link on the right (or use `wget` to download it on Linux).
-
-Alternatively, you can install `git` and clone the Petuum repository from GitHub. You will need to set up a GitHub account and upload a public SSH key. Once done, enter the following commands to install `git` and clone the Petuum repository into the current directory:
+We recommend using `git` to obtain Petuum. If you haven't installed `git` and are using Ubuntu, you may run
 
 ```
-sudo apt-get update
-sudo apt-get install git
-git clone git@github.com:petuum/public.git
+sudo apt-get -y update
+sudo apt-get -y install git
+```
+
+Then, run the following commands to download all Petuum components:
+
+```
+git clone https://github.com/petuum/bosen.git
+git clone https://github.com/petuum/strads.git
+cd bosen
+git clone https://github.com/petuum/third_party.git
+cd ..
 ```
 
 # Necessary packages
