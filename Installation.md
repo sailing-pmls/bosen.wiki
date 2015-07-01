@@ -56,6 +56,8 @@ make
 cd ..
 ```
 
+**Tip: you can speed up `make` by adding the `-jX` argument, where `X` is the number of cores you wish to use.**
+
 The first make builds STRADS, and the second and third makes build additional Bosen dependencies and Bosen itself. All commands will take between 5-30 minutes each, depending on your machine. We’ll explain how to compile and run Petuum’s built-in apps later in this manual.
 
 # Very important: Setting up password-less SSH authentication
