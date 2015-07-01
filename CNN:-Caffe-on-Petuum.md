@@ -89,7 +89,7 @@ When training a model, you will see output like this:
     I1126 20:42:27.375174 29444 solver.cpp:486]     Test net output #1: loss = 1.49516 (* 1 = 1.49516 loss)
 For each training iteration, `loss` is the training function evalued at thread 0 on client 0. For the output of the testing phase, score 0 is the accuracy, and score 1 is the testing loss function. Again, both scores are evaluated at thread 0 on client 0.
 
-After the training is completed, there will be some output files in `output/caffe.cifar10.S0.M1.T2`, where `S`, `M`, and `T` represents the setting of staleness, #client, and #thread, respectively. Among the files, `cifar-netoutputs` records the loss and accuracy scores of each iteration, where the values are averaged across all threads, and thus more accurate than the outputs on the fly.
+After the training is completed, there will be some output files in `output/cifar10/`. Among the files, `cifar-netoutputs` records the loss and accuracy scores of each iteration, where the values are averaged across all threads, and thus more accurate than the outputs on the fly.
 
 ### Terminating model training
 
