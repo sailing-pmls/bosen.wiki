@@ -60,7 +60,7 @@ The first make builds STRADS, and the second and third makes build additional Bo
 
 # Very important: Setting up password-less SSH authentication
 
-By default, Petuum uses `ssh` (and `mpirun`, which invokes `ssh`) to coordinate tasks on different machines, **even if you are only using a single machine**. This requires password-less key-based authentication on all machines you are going to use (Petuum will fail if a password prompt appears).
+Petuum uses `ssh` (and `mpirun`, which invokes `ssh`) to coordinate tasks on different machines, **even if you are only using a single machine**. This requires password-less key-based authentication on all machines you are going to use (Petuum will fail if a password prompt appears).
 
 If you don't already have an SSH key, generate one via
 
