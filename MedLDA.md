@@ -2,14 +2,14 @@
 
 Maximum entropy discrimination latent Dirichlet allocation (MedLDA, [JMLR'12 paper](http://bigml.cs.tsinghua.edu.cn/~jun/pub/MedLDA_jmlr.pdf)) is a supervised topic model that jointly learns classifier and latent topic representation from the text, by integrating max-margin principle to hierarchical Bayesian topic model. Here we provide multi-class MedLDA using Gibbs sampling algorithm described in the [KDD'13 paper](http://bigml.cs.tsinghua.edu.cn/~jun/large-scale-gibbs-medlda.pdf).
 
-MedLDA is built on top of the STRADS scheduler system, but uses a data-parallel style (unlike typical STRADS apps, which are model-parallel). A similar (but much more complicated) implementation can be found [here](http://bigml.cs.tsinghua.edu.cn/~jun/gibbs-medlda.shtml).
+MedLDA is built on top of the **STRADS** scheduler system, but uses a data-parallel style (unlike typical STRADS apps, which are model-parallel). A similar (but much more complicated) implementation can be found [here](http://bigml.cs.tsinghua.edu.cn/~jun/gibbs-medlda.shtml).
 
 # Installation
-The application can be found at `src/strads/apps/medlda_release/`. All subsequent operations are done under this directory:
+The application can be found at `strads/apps/medlda_release/`. All subsequent operations are done under this directory:
 
-    cd src/strads/apps/medlda_release/
+    cd strads/apps/medlda_release/
 
-Assuming you have completed the Petuum installation instructions,
+Assuming you have completed the STRADS installation instructions,
 
     make
 
