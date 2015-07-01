@@ -159,9 +159,9 @@ python script/run_gen_data.py
 
 and find the data at `datasets/lr2_dim10_s100_nnz10.x1.libsvm.X.0`.
 
-# Running MLR
+# MLR Details
 
-With the data in place, let's look at the input parameters for MLR in `scripts/run_mlr.sh`:
+With the data in place, let's look at the input parameters for MLR in `script/launch.py` (similar set of parameters are also in `script/run_local.py` which is for Yarn.):
 
 - Input Files:
     * `train_file="covtype.scale.train.small"`: Training file. This assumes the existence of two files:    `datasets/covtype.scale.train.small` and the meta file `datasets/covtype.scale.train.small.meta`.
@@ -181,13 +181,15 @@ With the data in place, let's look at the input parameters for MLR in `scripts/r
     * `num_batches_per_eval=300`: Evaluate (approximately) the training (and test error if `perform_test=true`) every `num_batches_per_eval`. Usually set to `num_batches_per_epoch` to evaluate after each epoch.  
     * `num_train_eval=10000`: Number of training examples used to evaluate the intermediate training error. The final evaluation will use all training example.
     * `num_test_eval=20`: Number of test examples used to evaluate the approximate training error.
+    * `lambda=0`: L2 regularization parameter
+    * `init_lr` and `lr_decay_rate`: Learning rate is `init_lr*lr_decay_rate^T` where `T` is the epoch number.
 
 - System Parameters:
-    * `host_filename="scripts/localserver"`: Machine file. See [[Configuration Files for Petuum Apps|Configuration Files for Petuum Apps]]
+    * `hostfile="scripts/localserver"`: Machine file. See [[Configuration Files for Petuum Apps|Configuration Files for Petuum Apps]]
     * `num_app_threads=4`: Number of application worker threads.
     * `staleness=0`: Staleness for the weight table (the main table).
     * `loss_table_staleness=0`: Staleness for the table that aggregate loss (0 is generally fine).
-    * `num_comm_channels_per_client=1`: The number of threads running server and back ground communication. See Parameter Server guide.
+    * `num_comm_channels_per_client=1`: The number of threads running server and back ground communication. Usually 1~2 is good enough.
 
 #### Terminating the MLR app
 
