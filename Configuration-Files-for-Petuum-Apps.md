@@ -42,7 +42,7 @@ Simply create this localhost configuration file:
 
 ## My cluster does not have shared directories
 
-Petuum is meant to be used from a shared filesystem, such as NFS - you can find instructions for how to set up NFS on Ubuntu machines [here](https://help.ubuntu.com/community/SettingUpNFSHowTo).
+Petuum is meant to be used from a shared filesystem, such as NFS - you can find instructions for how to set up NFS on Ubuntu machines [here](https://help.ubuntu.com/14.04/serverguide/network-file-system.html).
 
 If you don't have NFS, you can still run Petuum, but you need to pay attention to the following points:
 
@@ -113,7 +113,7 @@ If you only have 1 machine, use this STRADS machine file with 2 Workers (plus th
 
 ## My cluster does not have shared directories
 
-Petuum is meant to be used from a shared filesystem, such as NFS - you can find instructions for how to set up NFS on Ubuntu machines [here](https://help.ubuntu.com/community/SettingUpNFSHowTo).
+Petuum is meant to be used from a shared filesystem, such as NFS - you can find instructions for how to set up NFS on Ubuntu machines [here](https://help.ubuntu.com/14.04/serverguide/network-file-system.html).
 
 If you don't have NFS, you can still run Petuum, but you need to pay attention to the following points:
 
