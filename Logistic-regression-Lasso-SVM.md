@@ -35,7 +35,7 @@ The output file of lasso/LR also follows the MatrixMarket format.
 
 
 # Machine configuration 
-See [STRADS machine configuration](https://github.com/petuum/bosen/wiki/Configuration-Files-for-Petuum-Apps#strads-configuration-files)
+See [STRADS configuration files](https://github.com/petuum/bosen/wiki/Configuration-Files-for-Petuum-Apps#strads-configuration-files)
 
 #Program Options 
 
