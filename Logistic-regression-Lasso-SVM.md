@@ -7,7 +7,7 @@ Test the app (on your local machine) by running
 
 `python lasso.py`  for lasso 
 
-`python logistic.py' for LR 
+`python logistic.py` for LR 
 
 This will perform Lasso/LR on two separate synthetic data sets in `./input`. Estimated weights are stored  in `./output`.
 
