@@ -59,7 +59,7 @@ ML programs are built around update functions that are iterated repeatedly until
 
 ![Data and Model Parallelism](http://petuum.org/images/data_model_parallelism.png)
 
-An update function updates the model parameters and/or latent model states 𝜃 by some function 𝚫𝜃(𝓓) of the data 𝓓. **Data parallelism** divides the data 𝓓 among different workers, whereas **model parallelism** divides the parameters (and/or latent states) 𝜃 among different workers. Both styles of parallelism can be found in modern ML algorithms: for example, Sparse Coding via Stochastic Gradient Descent is a data-parallel algorithm, while Lasso regression via Coordinate Descent is a model-parallel algorithm. The Petuum Bosen and STRADS systems are built to enable data-parallel and model-parallel styles, respectively.
+At the core of all ML programs is an iterative update function, which takes the data and model parameters as input, and outputs new model parameters. **Data parallelism** divides the data among different workers, whereas **model parallelism** divides the parameters among different workers. Both styles of parallelism can be found in modern ML algorithms: for example, Sparse Coding via Stochastic Gradient Descent is a data-parallel algorithm, while Lasso regression via Coordinate Descent is a model-parallel algorithm. The Petuum Bosen and STRADS systems are built to enable data-parallel and model-parallel styles, respectively.
 
 ## Ready-to-run ML applications
 
