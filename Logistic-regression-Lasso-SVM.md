@@ -81,15 +81,15 @@ ds[0]+" -weight_sampling=false -check_interference=false -algorithm lasso");
 ```
 The basic options are:
 
-* `datafilex`: Path to the design matrix file, which must be present/visible to all machines. We storngly recommend providing the full path name to the data file. 
-* `datafiley`: Path to the observation file, which must be present/visible to all machines. We storngly recommend providing the full path name to the data file. 
+* `datafilex`: Path to the design matrix file, which must be present/visible to all machines. We strongly recommend providing the full path name to the data file. 
+* `datafiley`: Path to the observation file, which must be present/visible to all machines. We strongly recommend providing the full path name to the data file. 
 * `samples`, `columns`: The number of rows and columns of the design matrix.
 * `threads`: The number of threads to create per worker machine.
 * `scheduler`: The number of scheduler machine.
 * `threads_per_scheduler`: The number of threads to create per scheduler machine.
 * `weight_sampling`, `check_interference`: flags to disable/enable parameter weight based dynamic scheduling and parameter dependency checking. We strongly recommend to set both of them to the same value(false/true).
 * `max_iter`: the maximum number of iterations  
-* `schedule_size`: the number of parameter to scheduler per iteration  
+* `schedule_size`: the number of parameter to schedule per iteration  
 * `algorithm`: flag to specify algorithm to run (lasso/logistic). 
 
 
