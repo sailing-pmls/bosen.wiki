@@ -78,7 +78,8 @@ The basic options are:
 * `scheduler`: The number of scheduler machine.
 * `threads_per_scheduler`: The number of threads to create per scheduler machine.
 * `weight_sampling`, `check_interference`: flags to disable/enable parameter weight based dynamic scheduling and parameter dependency checking. We strongly recommend to set both of them to the same value(false/true).
+* `max_iter`: the maximum number of iterations  
+* `schedule_size`: the number of parameter to scheduler per iteration  
 * `algorithm`: flag to specify algorithm to run (lasso/logistic). 
-
 
 
