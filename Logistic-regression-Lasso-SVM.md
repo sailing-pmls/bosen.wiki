@@ -1,4 +1,4 @@
-### Quick start
+### Quick start for Lasso/Logistic Regression
 Petuum linear solver provide Lasso and Logistic Regression, which are found in `./apps/linear-solver_release` directory. From this point on, all instructions will assume you are in `./apps/linear-solver_release`. After building the STRADS main libraries (as explained under installation), you may build the the linear solver from `./apps/linear-solver_release` by running 
 
 `make`
@@ -29,3 +29,4 @@ The first line is the MatrixMarket header, and should be copied as-is. The secon
 # Output format
 
 The output file of lasso/LR also follows the MatrixMarket format.
+
