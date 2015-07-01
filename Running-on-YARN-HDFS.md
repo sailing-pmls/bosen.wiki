@@ -1,6 +1,6 @@
 # Petuum YARN+HDFS support
 
-As of version 1.1, Petuum includes support for running apps on YARN and HDFS. To enable support for YARN and HDFS, please follow the instructions below.
+As of version 1.1, Petuum includes support for running apps on YARN and HDFS (Hadoop version 2.4 or later). To enable support for YARN and HDFS, please follow the instructions below.
 
 ## Setup
 
