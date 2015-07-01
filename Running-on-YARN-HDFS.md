@@ -57,9 +57,9 @@ STRADS YARN/HDFS support will be coming in a future update.
 
 # Troubleshooting
 
-## Running out of memory when using YARN
+## Running out of virtual memory when using YARN
 
-If you are running out of memory when launching Petuum apps via YARN, you may need to edit `$HADOOP_CONF_DIR/yarn-site.xml` in order to increase the maximum amount of virtual memory that can be allocated to containers. Search for the lines
+If you are running out of virtual memory when launching Petuum apps via YARN, you may need to edit `$HADOOP_CONF_DIR/yarn-site.xml` in order to increase the maximum amount of virtual memory that can be allocated to containers. Search for the lines
 
 ```
 <property> 
