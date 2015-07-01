@@ -1,10 +1,10 @@
-# Multi-class Logistic Regression
+# Multi-class Logistic Regression (Bosen)
 
 Multi-class logistic regression, or Multinomial Logistic Regression (MLR) generalizes binary logistic regression to handle settings with multiple classes. It can be applied directly to multiclass classification problem or used within other models such as the last layer of deep neural net.
 
 ### Preliminaries:
 
-MLR uses the `ml` module in Petuum. If you followed the installation instructions, this should already be built, but if not, go to the repo's root directory and run
+MLR uses the `ml` module in Bosen. If you followed the installation instructions, this should already be built, but if not, go to `bosen/` and run
 
 ```
 make ml_lib
@@ -12,32 +12,41 @@ make ml_lib
 
 # Quick Start
 
-Petuum MLR can be found in `apps/mlr`. From this point on, all instructions will assume you are in `apps/mlr`.  After building the main Petuum libraries (as explained earlier in this manual), you can build the MLR app from apps/mlr by running
+Petuum MLR can be found in `bosen/apps/mlr`. From this point on, all instructions will assume you are in `bosen/apps/mlr`.  After building the main Petuum libraries (as explained earlier in this manual), you can build the MLR app from `bosen/apps/mlr` by running
 
 ```
-make
+make -j2
 ```
 
-This will put the MLR binaries in the subdirectory `bin`. You can test that the app works on the local machine (using a subset of the [Covertype dataset](https://archive.ics.uci.edu/ml/datasets/Covertype)) using:
+This will put the MLR binaries in the subdirectory `bin`.
+
+We now turn to the run scripts. A template is provided for you:
 
 ```
-sh scripts/run_mlr.sh
+cp script/launch.py.template script/launch.py
+
+# Make it executable
+chmod +x script/launch.py
+
+# Launch it through ssh.
+./script/launch.py
 ```
 
-You should see something like
+The last command launches 4 threads on local node (single node) using a subset of the [Covertype dataset](https://archive.ics.uci.edu/ml/datasets/Covertype). You should see something like
 
 ```
-38 11400 0.245833 0.605974 1200 0.180000 50 6.92929
-39 11700 0.244167 0.60558 1200 0.180000 50 7.11052
-40 12000 0.244167 0.605211 1200 0.180000 50 7.29074
-40 12000 0.244167 0.605211 1200 0.180000 50 7.29166
-I1227 03:38:29.503470  8009 mlr_engine.cpp:283] Final eval: 40 12000 train-0-1: 0.244167 train-entropy: 0.605211 num-train-used: 1200 test-0-1: 0.180000 num-test-used: 50 time: 7.29166
-I1227 03:38:29.505100  8009 mlr_engine.cpp:410] Loss up to 40 (exclusive) is saved to /home/wdai/petuum/apps/mlr/output/mlr.covtype.scale.train.small.S0.E40.M1.T4/mlr_out.loss in 0.0016155
-I1227 03:38:29.506687  8009 mlr_sgd_solver.cpp:183] Saved weight to /home/wdai/petuum/apps/mlr/output/mlr.covtype.scale.train.small.S0.E40.M1.T4/mlr_out.weight
-I1227 03:38:29.776325  8002 mlr_main.cpp:150] MLR finished and shut down!
+37 370 0.257692 0.618548 520 0.180000 50 6.85976
+38 380 0.261538 0.61826 520 0.180000 50 7.03964
+39 390 0.257692 0.616067 520 0.180000 50 7.22944
+40 400 0.253846 0.61287 520 0.180000 50 7.41488
+40 400 0.253846 0.61287 520 0.180000 50 7.43618
+I0701 00:35:00.550900  9086 mlr_engine.cpp:298] Final eval: 40 400 train-0-1: 0.253846 train-entropy: 0.61287 num-train-used: 520 test-0-1: 0.180000 num-test-used: 50 time: 7.43618
+I0701 00:35:00.551867  9086 mlr_engine.cpp:425] Loss up to 40 (exclusive) is saved to /home/wdai/petuum-yarn/app/mlr/out.loss in 0.000955387
+I0701 00:35:00.552652  9086 mlr_sgd_solver.cpp:160] Saved weight to /home/wdai/petuum-yarn/app/mlr/out.weight
+I0701 00:35:00.553907  9031 mlr_main.cpp:150] MLR finished and shut down!
 ```
 
-The numbers will be slightly different as it's executed indeterministically with multi-threads. The results are saved to `output/mlr.covtype.scale.train.small.S0.E40.M1.T4` such as the final weights (`output/mlr.covtype.scale.train.small.S0.E40.M1.T4/mlr_out.weight`) and the loss over time (`output/mlr.covtype.scale.train.small.S0.E40.M1.T4/mlr_out.loss`).
+The numbers will be slightly different as it's executed indeterministically with multi-threads. The evaluations are saved to `output/out.loss` and model weights saved to `output/out.weight`.
 
 Now that you got it working, let's delve into the details.
 
