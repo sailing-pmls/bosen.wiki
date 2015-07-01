@@ -4,9 +4,9 @@ As of version 1.1, Petuum includes support for running apps on YARN and HDFS. To
 
 ## Setup
 
-First, install Petuum on every machine in the YARN cluster, as described in the [[installation|]] page.
+First, install Petuum on every machine in the YARN cluster, as described in [[Installation|Installation]]. You may install Petuum to the local filesystem; NFS is not required for YARN operation.
 
-Open `bosen/defns.mk`, and note the following lines:
+Then, on each machine, open `bosen/defns.mk`, and note the following lines:
 
 ```
 JAVA_HOME = /usr/lib/jvm/java-7-openjdk-amd64
@@ -19,11 +19,27 @@ Change these lines to:
 
 ```
 JAVA_HOME = <path to Java on your machines>
-HADOOP_HOME = /usr/local/hadoop/hadoop-2.6.0
-HAS_HDFS = # Leave empty to build without hadoop.
-#HAS_HDFS = -DHAS_HADOOP # Uncomment this line to enable hadoop
+HADOOP_HOME = <path to Hadoop on your machines>
+HAS_HDFS = -DHAS_HADOOP # Uncomment this line to enable hadoop
 ```
 
+Finally, recompile Bosen and the supported Bosen apps on each machine. Recompile Bosen using
+
+```
+cd bosen
+make clean
+make
+```
+
+The list of supported apps can be found below. Recompile the apps you want to use via
+
+```
+cd bosen/apps/path_to_app
+make clean
+make
+```
+
+For instructions on how to run each app, see the following pages.
 
 # Which applications are supported?
 
