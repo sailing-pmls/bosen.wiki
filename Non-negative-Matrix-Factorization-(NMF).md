@@ -187,7 +187,7 @@ Launch it over ssh
 
 Check the output
 ```
-hadoop fs -cat /user/pengtaox/dataset/sc/sample/output/time.txt
+hadoop fs -cat /user/pengtaox/dataset/nmf/sample/output/time.txt
 ```
 
 ## Use Yarn to launch NMF app
