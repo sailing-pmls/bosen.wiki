@@ -48,7 +48,48 @@ I0701 00:35:00.553907  9031 mlr_main.cpp:150] MLR finished and shut down!
 
 The numbers will be slightly different as it's executed indeterministically with multi-threads. The evaluations are saved to `output/out.loss` and model weights saved to `output/out.weight`.
 
-Now that you got it working, let's delve into the details.
+# Use HDFS
+
+MLR supports HDFS read and output. You need to build Bosen with `HAS_HDFS = -DHAS_HADOOP` in `bosen/defns.mk`. See the Hadoop setup page for more detail.
+
+Rebuild the binary if you rebuilt the library with Hadoop enabled (under `bosen/apps/mlr`:
+
+```
+make clean all
+```
+
+Let's copy the demo data to HDFS, where `/path/to/mlr_data/` should be replaced:
+
+```
+hadoop fs -mkdir -p /path/to/mlr_data/
+hadoop fs -put datasets/covtype.scale.t* /path/to/mlr_data/
+
+# quickly verify
+hadoop fs -ls /path/to/mlr_data/
+```
+
+Change a few paths in `script/launch.py`, where <ip>:<port> points to HDFS (You can find them on the HDFS web UI):
+
+```
+"train_file": "hdfs://<ip>:<port>/path/to/mlr_data/covtype.scale.train.small"
+"trest_file": "hdfs://<ip>:<port>/path/to/mlr_data/covtype.scale.test.small"
+"output_file_prefix": "hdfs://<ip>:<port>/path/to/mlr_data/out"
+```
+
+Also uncomment `cmd += "export CLASSPATH=`hadoop classpath --glob`:$CLASSPATH; "` in `script/launch.py` to add hadoop path. Older hadoop might not have `hadoop classpath --glob`. You need to make sure the class path is set appropriately.
+
+Then launch it as before:
+
+```
+./script/launch.py
+
+# Check the result
+hadoop fs -cat /path/to/mlr_data/out.loss
+```
+
+# Use Yarn
+
+
 
 # Data Format
 
