@@ -52,6 +52,7 @@ make
 cd ../bosen/third_party
 make
 cd ../../bosen
+cp defns.mk.template defns.mk
 make
 cd ..
 ```
