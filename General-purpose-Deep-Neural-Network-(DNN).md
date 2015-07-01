@@ -95,11 +95,12 @@ After configuring these parameters, perform DNN training by:
 ./script/launch.py
 ```
 
-Parameters of the DNN prediction are specified in `script/run_local.py`, including:
+Parameters of the DNN prediction are specified in `script/predict.py`, including:
 - `<parafile>`: configuration file on DNN parameters
 - `<data_ptt_file>`: a file containing the data file path and the number of training points in each data partition
 - `<model_weight_file>`: the file storing the weight matrices
 - `<model_bias_file>`: the file storing the bias vectors
+
 The machine file is specified in `script/launch_pred.py`:
 ```
 hostfile_name = "machinefiles/localserver"
