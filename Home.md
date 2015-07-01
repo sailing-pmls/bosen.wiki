@@ -23,7 +23,7 @@ To install Bosen and STRADS, please continue reading this manual. If you have a 
   1. Deep Learning
     1. [[Convolutional Neural Network (CNN): Caffe on Petuum|CNN:-Caffe-on-Petuum]]
     1. [[General-purpose Deep Neural Network (DNN)|General-purpose-Deep-Neural-Network-(DNN)]]
-    1. [[DNN for Speech Recognition|DNN-for-Speech-Recognition]]
+      1. [[DNN for Speech Recognition|DNN-for-Speech-Recognition]]
   1. Matrix Factorization and Sparse Coding
     1. [[Matrix Factorization (collaborative filtering)|Matrix-Factorization]]
     1. [[Non-negative Matrix Factorization (NMF)|Non-negative-Matrix-Factorization-(NMF)]]
