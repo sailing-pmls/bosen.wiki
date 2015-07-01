@@ -129,10 +129,6 @@ The DML app runs in the background, and outputs its progress to stdout. If you n
 ./script/kill.py <hostfile>
 ```
 
-For example
-```
-./script/kill.py machinefiles/localserver
-```
 
 ## File IO from HDFS
 
