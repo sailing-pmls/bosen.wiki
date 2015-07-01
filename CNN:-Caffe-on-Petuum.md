@@ -18,17 +18,17 @@ After setting up the packages, run the following commands to install Caffe (you 
     make all -j 4
 
 # Data Preparation
-Data can be in different format, including LevelDB/LMDB/image files etc, which is spesified in the model configuration files (see below for more details). We take the CIFAR-10 dataset for example.
+Data can be in different format, including LevelDB/LMDB/image files etc, which is specified in the model configuration files (see below for more details). We take the CIFAR-10 dataset for example.
 
-Caffe has already provided scipts for downloading and converting CIFAR-10 data. Simply run the following commands:
+Caffe has already provided scripts for downloading and converting CIFAR-10 data. Simply run the following commands:
 
     # download dataset
     sh data/cifar10/get_cifar10.sh
 
-    # convert to leveldb format
+    # convert to lmdb format
     sh examples/cifar10/create_cifar10.sh
 
-The script creates the leveldb dataset directories `examples/cifar10/cifar10_test_leveldb` and `examples/cifar10/cifar10_train_leveldb`, and the data set image mean `examples/cifar10/mean.binaryproto`.
+The script creates the lmdb dataset directories `examples/cifar10/cifar10_test_lmdb` and `examples/cifar10/cifar10_train_lmdb`, and the data set image mean `examples/cifar10/mean.binaryproto`.
 
 ## Data Partitioning
 In the distributed setting you sometimes need to partition the whole dataset into M pieces, where M is the total number of clients (machines). Each client will be in charge of one piece. (Note: You can skip this step if you are using one client or multiple clients with a shared file system.)
@@ -71,6 +71,7 @@ Training a Neural Network involves several configuration files. Some examples ha
     * `table_staleness`: staleness of parameter server tables
     * `num_rows_per_table`: number of rows per ps table. It is related to table partition in the parameter server. Simply set it to `1` if the model size is not too big (e.g. #param <= 250M). 
     * `svb`: true to use sufficient vector broadcast (SVB, can reduce communication cost of fully-connected layers. Not recommended for small NN).
+  - Replace `CAFFE_ROOT` according to your setting.
 
 To start training, specify the paths in above files according to your setting, then run:
 
