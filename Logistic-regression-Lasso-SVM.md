@@ -1,5 +1,7 @@
 # Quick start for Lasso/Logistic Regression
-Petuum linear solver provide Lasso and Logistic Regression, which are found in `./apps/linear-solver_release` directory. From this point on, all instructions will assume you are in `./apps/linear-solver_release`. After building the STRADS main libraries (as explained under installation), you may build the the linear solver from `./apps/linear-solver_release` by running 
+Petuum provides a linear solver for Lasso and Logistic Regression, using the **STRADS** scheduler system. These apps can be found in `strads/apps/linear-solver_release/`. From this point on, all instructions will assume you are in `strads/apps/linear-solver_release/`.
+
+After building the STRADS main libraries (as explained under installation), you may build the the linear solver from `strads/apps/linear-solver_release/` by running 
 
 `make`
 
@@ -9,7 +11,7 @@ Test the app (on your local machine) by running
 
 `python logistic.py` for LR 
 
-This will perform Lasso/LR on two separate synthetic data sets in `./input`. Estimated weights are stored  in `./output`.
+This will perform Lasso/LR on two separate synthetic data sets in `./input`. The estimated model weights can be found in `./output`.
 
 **SVM support will be released very soon**
 
