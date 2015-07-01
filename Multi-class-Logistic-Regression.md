@@ -171,7 +171,7 @@ With the data in place, let's look at the input parameters for MLR in `scripts/r
 
 - Initialization:
     * `use_weight_file=false`: true to continue from a previous run.
-    * `weight_file=`: When `use_weight_file=true`, `weight_file` is the file output by previous run, e.g. `output/mlr.covtype.scale.train.small.S0.E40.M1.T4/mlr_out.weight` generated from Quick Start above. `weight_File` is ignored otherwise.
+    * `weight_file=`: When `use_weight_file=true`, `weight_file` is the file output by previous run, e.g. `output/mlr.covtype.scale.train.small.S0.E40.M1.T4/mlr_out.weight` generated from Quick Start above. `weight_File` is ignored if `use_weight_file=false`.
 
 - Execution Parameteres:
     * `num_epochs=40`: Number of passes over the entire data set.
