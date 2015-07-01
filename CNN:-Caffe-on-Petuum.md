@@ -130,7 +130,7 @@ The features are stored to LevelDBs `examples/_temp/features_c_t`, where `c` is 
 
 After finishing the extaction, run
 
-    sh scripts/kill_feature_extractor.sh ../../machinefiles/localserver
+    ./scripts/kill_feature_extractor.py ../../machinefiles/localserver
 
 to terminate the app.
 
