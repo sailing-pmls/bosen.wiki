@@ -14,7 +14,7 @@ make
 
 This will put the DML binary in the subdirectory `bin/`. 
 
-Next, download the preprocessed MNIST dataset from `http://www.cs.cmu.edu/~pengtaox/dataset/mnist_petuum.zip`. Unzip the files and copy them to the `datasets` folder. You can use the following commands:
+Next, download the preprocessed MNIST dataset from [http://www.cs.cmu.edu/~pengtaox/dataset/mnist_petuum.zip](http://www.cs.cmu.edu/~pengtaox/dataset/mnist_petuum.zip). Unzip the files and copy them to the `datasets` folder. You can use the following commands:
 
 ```
 cd datasets
