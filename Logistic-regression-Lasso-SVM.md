@@ -13,7 +13,7 @@ Test the app (on your local machine) by running
 
 This will perform Lasso/LR on two separate synthetic data sets in `./input`. The estimated model weights can be found in `./output`.
 
-**SVM support will be released very soon**
+**We will be adding SVM support soon.**
 
 # Input data format
 
