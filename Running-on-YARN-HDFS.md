@@ -1,6 +1,14 @@
+# Petuum YARN+HDFS support
+
+As of version 1.1, Petuum includes support for running apps on YARN and HDFS. To enable support for YARN and HDFS, please follow the instructions below.
+
+## Setup
+
+
+
 # Which applications are supported?
 
-The following Bosen apps are supported:
+The following Bosen apps have YARN+HDFS support:
 
   * [[General-purpose Deep Neural Network (DNN)|General-purpose-Deep-Neural-Network-(DNN)]]
   * [[Non-negative Matrix Factorization (NMF)|Non-negative-Matrix-Factorization-(NMF)]]
