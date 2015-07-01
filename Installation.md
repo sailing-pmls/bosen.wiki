@@ -121,7 +121,10 @@ If the machines do not have a shared filesystem, you need to upload your public 
 
 # Shared directories
 
-**We highly recommend using Petuum in an cluster environment with a shared filesystem** (e.g. shared home directories). Provided all machines are identically configured and have the necessary packages/libraries, you only need to compile Petuum (and any apps you want to use) once, from one machine. The Petuum ML applications are all designed to work in this environment, as long as the input data and configuration files are also available through the shared filesystem.
+**We highly recommend using Petuum in an cluster environment with a shared filesystem, such as NFS**. To set up NFS on Ubuntu machines, you may refer to this [documentation](https://help.ubuntu.com/community/SettingUpNFSHowTo).**
+
+
+Provided all machines are identically configured and have the necessary packages/libraries, you only need to compile Petuum (and any apps you want to use) once, from one machine. The Petuum ML applications are all designed to work in this environment, as long as the input data and configuration files are also available through the shared filesystem.
 
 If your cluster doesn't have shared directories, some Petuum applications can still work, but we do not officially support this. You'll need to take the following extra steps:
 
