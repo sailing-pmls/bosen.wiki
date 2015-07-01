@@ -121,10 +121,9 @@ If the machines do not have a shared filesystem, you need to upload your public 
 
 # Shared directories
 
-**We highly recommend using Petuum in an cluster environment with a shared filesystem, such as NFS**. To set up NFS on Ubuntu machines, you may refer to this [documentation](https://help.ubuntu.com/community/SettingUpNFSHowTo).
+**We highly recommend using Petuum in an cluster environment with a shared filesystem, such as NFS**. To set up NFS on Ubuntu machines, you may refer to [here](https://help.ubuntu.com/14.04/serverguide/network-file-system.html).
 
-
-Provided all machines are identically configured and have the necessary packages/libraries, you only need to compile Petuum (and any apps you want to use) once, from one machine. The Petuum ML applications are all designed to work in this environment, as long as the input data and configuration files are also available through the shared filesystem.
+Provided all machines are identically configured and have the necessary packages/libraries from `apt-get`, you only need to compile Petuum (and any apps you want to use) once, from one machine. The Petuum ML applications are all designed to work in this environment, as long as the input data and configuration files are also available through the shared filesystem.
 
 If your cluster doesn't have shared directories, some Petuum applications can still work, but we do not officially support this. You'll need to take the following extra steps:
 
@@ -135,8 +134,8 @@ If your cluster doesn't have shared directories, some Petuum applications can st
 # Network ports to open
 If you have a firewall, you must open these ports on all machines:
 * SSH port: 22
-* Petuum Parameter Server apps: port range 9999-10998 (you can change these)
-* Petuum STRADS Scheduler apps: port ranges 47000-47999 and 38000-38999
+* Bosen apps: port range 9999-10998 (you can change these)
+* STRADS apps: port ranges 47000-47999 and 38000-38999
 
 # Cloud compute support
 Petuum should run in any Linux-based cloud environment that supports SSH; we recommend using 64-bit Ubuntu 14.04. If you wish to run Petuum on Amazon EC2, we recommend using the official 64-bit Ubuntu 14.04 Amazon Machine Images provided by Canonical: http://cloud-images.ubuntu.com/releases/14.04/release/.
