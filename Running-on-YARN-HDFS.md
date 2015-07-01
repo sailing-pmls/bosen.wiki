@@ -1,3 +1,17 @@
+# Which applications are supported?
+
+The following Bosen apps are supported:
+
+  * [[General-purpose Deep Neural Network (DNN)|General-purpose-Deep-Neural-Network-(DNN)]]
+  * [[Non-negative Matrix Factorization (NMF)|Non-negative-Matrix-Factorization-(NMF)]]
+  * [[Sparse Coding|Sparse-Coding]]
+  * [[Distance Metric Learning|Distance-Metric-Learning]]
+  * [[K-means Clustering|Kmeans-Clustering]]
+  * [[Random Forest|Random-Forest]]
+  * [[Multi-class Logistic Regression|Multi-class-Logistic-Regression]]
+
+STRADS YARN/HDFS support will be coming in a future update.
+
 # Troubleshooting
 
 ## Running out of memory when using YARN
