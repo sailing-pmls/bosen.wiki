@@ -73,7 +73,6 @@ The basic options are:
 * `datafilex`: Path to the design matrix file, which must be present/visible to all machines. We storngly recommend providing the full path name to the data file. 
 * `datafiley`: Path to the observation file, which must be present/visible to all machines. We storngly recommend providing the full path name to the data file. 
 * `samples`, `columns`: The number of rows and columns of the design matrix.
-* `samples`, `columns`: The number of rows and columns of the design matrix.
 * `threads`: The number of threads to create per worker machine.
 * `scheduler`: The number of scheduler machine.
 * `threads_per_scheduler`: The number of threads to create per scheduler machine.
