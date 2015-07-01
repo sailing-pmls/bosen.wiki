@@ -32,3 +32,10 @@ The first line is the MatrixMarket header, and should be copied as-is. The secon
 # Output format
 
 The output file of lasso/LR also follows the MatrixMarket format.
+
+
+# Machine configuration 
+See [STRADS machine configuration](https://github.com/petuum/bosen/wiki/Configuration-Files-for-Petuum-Apps#strads-configuration-files)
+
+#Program Options 
+
