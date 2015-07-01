@@ -11,7 +11,8 @@ Test the app (on your local machine) by running
 
 This will perform Lasso/LR on two separate synthetic data sets in `./input`. Estimated weights are stored  in `./output`.
 
- # Input data format
+
+# Input data format
 
 The MF app uses the [[MatrixMarket format|http://math.nist.gov/MatrixMarket/formats.html]]:
 
