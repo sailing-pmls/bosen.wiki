@@ -50,8 +50,8 @@ Petuum is a distributed machine learning framework. It takes care of the difficu
 
 Petuum provides essential distributed programming tools to tackle the challenges of ML at scale: **Big Data** (many data samples), and **Big Models** (very large parameter and intermediate variable spaces). To address these challenges, Petuum provides two key platforms:
 
-* Bosen bounded-asynchronous key-value store for Data-Parallel ML algorithms
-* STRADS scheduler for Model-Parallel ML algorithms
+* Bosen, a bounded-asynchronous key-value store for Data-Parallel ML algorithms
+* STRADS, a scheduler for Model-Parallel ML algorithms
 
 Unlike general-purpose distributed programming platforms, Petuum is designed specifically for ML algorithms. This means that Petuum takes advantage of data correlation, staleness, and other statistical properties to maximize the performance for ML algorithms.
 
