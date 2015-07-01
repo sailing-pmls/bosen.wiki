@@ -10,7 +10,7 @@ This will put the DNN binary in the subdirectory `bin/`.
 
 Create a simulated dataset:
 ```
-script/gen_data.sh 10000 360 2001 3 datasets
+script/gen_data.sh 10000 360 2001 1 datasets
 ```
 Change `app_dir` in `script/run_local.py`; see example below. You need to provide the full path to the DNN directory. This will allow for correct YARN operation (if required).
 ```
