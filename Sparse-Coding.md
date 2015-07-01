@@ -175,8 +175,8 @@ When using multiple machines, the result coefficients `S` will be stored distrib
 
 Put datasets to HDFS
 ```
-hadoop fs -mkdir -p /user/pengtaox/dataset/nmf
-hadoop fs -put sample /user/pengtaox/dataset/nmf
+hadoop fs -mkdir -p /user/pengtaox/dataset/sc
+hadoop fs -put sample /user/pengtaox/dataset/sc
 ```
 
 Change the corresponding file paths in `script/run_local.py` to the right HDFS path. Comment out the local path.
@@ -193,10 +193,10 @@ Launch it over ssh
 
 Check the output
 ```
-hadoop fs -cat /user/pengtaox/dataset/nmf/sample/output/time.txt
+hadoop fs -cat /user/pengtaox/dataset/sc/sample/output/time.txt
 ```
 
-## Use Yarn to launch DML app
+## Use Yarn to launch Sparse Coding app
 ```
 ./script/launch_on_yarn.py
 ```
