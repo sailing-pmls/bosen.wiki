@@ -12,7 +12,7 @@ make ml_lib
 
 # Quick Start
 
-Petuum MLR can be found in `bosen/apps/mlr`. From this point on, all instructions will assume you are in `bosen/apps/mlr`.  After building the main Petuum libraries (as explained earlier in this manual), you can build the MLR app from `bosen/apps/mlr` by running
+Petuum MLR can be found in `bosen/app/mlr`. From this point on, all instructions will assume you are in `bosen/app/mlr`.  After building the main Petuum libraries (as explained earlier in this manual), you can build the MLR app from `bosen/app/mlr` by running
 
 ```
 make -j2
@@ -52,7 +52,7 @@ The numbers will be slightly different as it's executed indeterministically with
 
 MLR supports HDFS read and output. You need to build Bosen with `HAS_HDFS = -DHAS_HADOOP` in `bosen/defns.mk`. See the Hadoop setup page for more detail.
 
-Rebuild the binary if you rebuilt the library with Hadoop enabled (under `bosen/apps/mlr`:
+Rebuild the binary if you rebuilt the library with Hadoop enabled (under `bosen/app/mlr`:
 
 ```
 make clean all
@@ -96,7 +96,7 @@ hadoop fs -cat /path/to/mlr_data/out.loss
 
 We will launch job through Yarn and read/output to HDFS. Make sure you've built Yarn by running `gradle build` under `bosen/src/yarn` and have HDFS enabled in `bosen/defns.mk` like before.
 
-In `scripts/run_local.py`, set `train_file`, `test_file`, `output_file_prefix` as previously described in the Use HDFS section. Also set the `app_dir` to the absolute path, e.g., `/path/to/bosen/apps/mlr`.
+In `scripts/run_local.py`, set `train_file`, `test_file`, `output_file_prefix` as previously described in the Use HDFS section. Also set the `app_dir` to the absolute path, e.g., `/path/to/bosen/app/mlr`.
 
 Remove the outputs from previous runs:
 
