@@ -194,5 +194,5 @@ With the data in place, let's look at the input parameters for MLR in `scripts/r
 The MLR app runs in the background, and outputs its progress to standard error. If you need to terminate the app before it finishes, just run
 
 ```
-sh scripts/kill_mlr.sh <petuum_ps_hostfile>
+python scripts/kill_mlr.py <petuum_ps_hostfile>
 ```
