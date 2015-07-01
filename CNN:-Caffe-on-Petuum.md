@@ -15,7 +15,7 @@ Next, install some prerequisites by running the following commands:
 
 Enter `Y` when you are asked `Do you want to continue [Y/n]?`. 
 
-After setting up the packages, copy the Caffe configuration file
+After setting up the packages, create the Caffe configuration file:
 
     cp Makefile.config.example Makefile.config
 
