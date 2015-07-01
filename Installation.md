@@ -4,7 +4,7 @@ To be safe, we recommend doing a clean installation of Petuum v1.1, and followin
 
 # Which Linux distro to use?
 
-Petuum has been tested on **64-bit Ubuntu Desktop 14.04** (available at: http://www.ubuntu.com/download/desktop). The instructions on this guide assume a fresh installation of Ubuntu 14.04. Older versions of Ubuntu are not officially supported.
+Petuum has been tested on **64-bit Ubuntu Desktop 14.04** (available at: http://www.ubuntu.com/download/desktop). The instructions on this guide assume a fresh installation of Ubuntu 14.04. Older versions of Ubuntu are not officially supported, because they lack GCC 4.8.
 
 We have also successfully tested Petuum on some versions of RedHat and CentOS. However, the commands for installing dependencies in this manual are specific to 64-bit Ubuntu Desktop 14.04. They do not apply to RedHat/CentOS; you will need to know the corresponding packages in `yum`.
 
@@ -29,53 +29,16 @@ git clone https://github.com/petuum/third_party.git
 cd ..
 ```
 
-# Necessary packages
-Petuum requires the following packages:
-* `g++` version 4.8 (`clang` is known to work, but we do not officially support it)
-* `autoconf` version 2.68
-* `git`
-* `libtool`
-* `uuid-dev` (libuuid)
-* `openssh-server`
-* `cmake`
-* `libopenmpi-dev`
-* `openmpi-bin`
-* `libssl-dev`
-* `libnuma-dev`
-* `python-numpy`
-* `python-scipy`
-* `python-yaml`
-* `protobuf-compiler`
-* `subversion`
+# Necessary packages and dependencies
 
-We provide commands for installing these packages on 64-bit Ubuntu Desktop 14.04. We also provide some guidance for Ubuntu 12.04, but do not officially support it.
+On Ubuntu 14.04, please run the following commands to install all Petuum dependencies:
+
+```
+sudo apt-get -y update
+sudo apt-get -y install g++ make autoconf git libtool uuid-dev openssh-server cmake libopenmpi-dev openmpi-bin libssl-dev libnuma-dev python-dev python-numpy python-scipy python-yaml protobuf-compiler subversion libxml2-dev libxslt-dev zlibc zlib1g zlib1g-dev libbz2-1.0 libbz2-dev
+```
 
 **Warning:** Some parts of Petuum require openmpi, but are incompatible with mpich2 (e.g. in the Anaconda scientific toolkit for Python). If you have both openmpi and mpich2 installed, make sure `mpirun` points to openmpi's executable.
-
-## Ubuntu 14.04
-
-All packages can be easily installed through `apt-get`:
-
-```
-sudo apt-get update
-sudo apt-get install g++ autoconf git libtool uuid-dev openssh-server cmake libopenmpi-dev openmpi-bin libssl-dev libnuma-dev python-numpy python-scipy python-yaml protobuf-compiler subversion
-```
-
-## Ubuntu 12.04
-
-We do not officially support Ubuntu 12.04, so the following instructions have not been thoroughly tested. In particular, some dependencies may have to be installed from external repositories.
-
-First, follow the above instructions for Ubuntu 14.04. This will install everything except `g++` 4.8, which is not in Ubuntu 12.04's default package repository. You will need to add an external repository to install it:
-
-```
-sudo add-apt-repository ppa:ubuntu-toolchain-r/test
-sudo apt-get update
-sudo apt-get install gcc-4.8 g++-4.8
-sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.8 50
-sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-4.8 50
-```
-
-This should be all you need to get Petuum running on Ubuntu 12.04.
 
 # Compiling Petuum
 
