@@ -23,7 +23,7 @@ unzip mnist_petuum.zip
 cd ..
 ```
 
-Change `app_dir` in `script/run_local.py`. See example below. We cannot auto discover path relative to the path of this file because this file will be copied to another location by Yarn.
+Change `app_dir` in `script/run_local.py`see example below. You need to provide the full path to the DML directory. This will allow for correct YARN operation (if required).
 ```
 app_dir = "/home/pengtaox/petuum_yarn/petuum-yarn/app/dml"
 ```
