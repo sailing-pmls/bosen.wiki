@@ -94,6 +94,21 @@ hadoop fs -cat /path/to/mlr_data/out.loss
 
 # Use Yarn
 
+We will launch job through Yarn and read/output to HDFS. Make sure you've built Yarn by running `gradle build` under `bosen/src/yarn` and have HDFS enabled in `bosen/defns.mk` like before.
+
+Set `train_file`, `test_file`, `output_file_prefix` in `scripts/run_local.py` as previously described in the Use HDFS section. Remove the outputs from previous runs:
+
+```
+hadoop fs -rm /path/to/mlr_data/out.*
+```
+
+Then launch it:
+
+```
+chmod +x script/launch_on_yarn.py
+./script/launch_on_yarn.py
+```
+
 
 
 # Data Format
