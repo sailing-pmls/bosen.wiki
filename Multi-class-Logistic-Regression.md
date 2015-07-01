@@ -149,15 +149,15 @@ Similarly for test set meta file `datasets/covtype.scale.test.small.meta`.
 
 # Synthetic Data
 
-While we are on the topic of data, let's look at the synthetic data generator which was built in previous `make`. An example script is provided for generating sparse synthetic data in `scripts/run_gen_data_sparse.sh`. The parameters in the scripts are explained in the source code's flag definitions `src/tools/gen_data_sparse.cpp`. In particular, `num_train`, `feature_dim`, `nnz_per_col` will primarily determine the size of your data set. The generation mechanism is well documented in the header comment in the source code if you are interested in how multi-class sparse data is generated. The generator will automatically output both the data file and the associated meta data required by MLR to make it easy for MLR to consume.
+While we are on the topic of data, let's look at the synthetic data generator which was built in previous `make`. An example script is provided for generating sparse synthetic data in `scripts/run_gen_data.py`. The parameters in the scripts are explained in the source code's flag definitions `bosen/app/mlr/src/tools/gen_data_sparse.cpp`. In particular, `num_train`, `feature_dim`, `nnz_per_col` will primarily determine the size of your data set. The generation mechanism is well documented in the header comment in the source code if you are interested in how multi-class sparse data is generated. The generator will automatically output both the data file and the associated meta data required by MLR to make it easy for MLR to consume.
 
-You can run it with the default parameters:
+You can run it with default parameters:
 
 ```
-sh scripts/run_gen_data_sparse.sh
+python script/run_gen_data.py
 ```
 
-and find the data at `datasets/lr10sp_dim200_s10000_nnz100`.
+and find the data at `datasets/lr2_dim10_s100_nnz10.x1.libsvm.X.0`.
 
 # Running MLR
 
