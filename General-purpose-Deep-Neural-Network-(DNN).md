@@ -27,7 +27,7 @@ datasets/biases.txt
 ```
 `weights.txt` saves the weight matrices. The order is: weight matrix between layer 1 (input layer) and layer 2 (the first hidden layer), weight matrix between layer 2 and layer 3, etc. All matrices are saved in row major order and each line corresponds to a row.
 
-## Making predictions
+### Making predictions
 Change `app_dir` in `script/predict.py`; see example below. You need to provide the full path to the DNN directory.
 
 ```
