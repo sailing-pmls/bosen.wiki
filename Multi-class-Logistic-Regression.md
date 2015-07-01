@@ -76,7 +76,12 @@ Change a few paths in `script/launch.py`, where <ip>:<port> points to HDFS (You 
 "output_file_prefix": "hdfs://<ip>:<port>/path/to/mlr_data/out"
 ```
 
-Also uncomment `cmd += "export CLASSPATH=`hadoop classpath --glob`:$CLASSPATH; "` in `script/launch.py` to add hadoop path. Older hadoop might not have `hadoop classpath --glob`. You need to make sure the class path is set appropriately.
+Also uncomment 
+```
+cmd += "export CLASSPATH=`hadoop classpath --glob`:$CLASSPATH; "
+```
+
+in `script/launch.py` to add hadoop path. Older hadoop might not have `hadoop classpath --glob`. You need to make sure the class path is set appropriately.
 
 Then launch it as before:
 
