@@ -68,3 +68,7 @@ In addition to distributed ML programming tools, Petuum comes with distributed M
 ## What does "Petuum" mean?
 
 Petuum comes from "perpetuum mobile," which is a musical style characterized by a continuous steady stream of notes. [Paganini's Moto Perpetuo](https://www.youtube.com/watch?feature=player_detailpage&v=dPRWshWq9E4#t=3) is an excellent example. It is our goal to build a system that runs efficiently and reliably -- in perpetual motion.
+
+## Support and Bug reports
+
+For support, or to simply report a bug, please send email to petuum-user@googlegroups.com. Please provide your name and affiliation; we do not support anonymous inquiries.
