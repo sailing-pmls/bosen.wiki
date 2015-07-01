@@ -25,10 +25,10 @@ Caffe has already provided scripts for downloading and converting CIFAR-10 data.
     # download dataset
     sh data/cifar10/get_cifar10.sh
 
-    # convert to lmdb format
+    # convert to leveldb format
     sh examples/cifar10/create_cifar10.sh
 
-The script creates the lmdb dataset directories `examples/cifar10/cifar10_test_lmdb` and `examples/cifar10/cifar10_train_lmdb`, and the data set image mean `examples/cifar10/mean.binaryproto`.
+The script creates the leveldb dataset directories `examples/cifar10/cifar10_test_leveldb` and `examples/cifar10/cifar10_train_leveldb`, and the data set image mean `examples/cifar10/mean.binaryproto`.
 
 ## Data Partitioning
 In the distributed setting you sometimes need to partition the whole dataset into M pieces, where M is the total number of clients (machines). Each client will be in charge of one piece. (Note: You can skip this step if you are using one client or multiple clients with a shared file system.)
