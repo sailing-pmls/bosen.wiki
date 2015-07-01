@@ -31,8 +31,19 @@ The first line is the MatrixMarket header, and should be copied as-is. The secon
 
 # Output format
 
-The output file of lasso/LR also follows the MatrixMarket format.
+The output file of Lasso/LR also follows the MatrixMarket format, and looks something like this:
 
+```
+%MatrixMarket matrix coordinate real general
+1 1000 108
+1 6 -0.02388
+1 9 -0.08180
+1 40 -0.13945
+1 63 -0.07788
+...
+```
+
+This represents the model weights as a single row vector.
 
 # Machine configuration 
 See [STRADS configuration files](https://github.com/petuum/bosen/wiki/Configuration-Files-for-Petuum-Apps#strads-configuration-files)
