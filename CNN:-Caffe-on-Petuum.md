@@ -64,19 +64,17 @@ Training a Neural Network involves several configuration files. Some examples ha
   - This specifies the optimization configuration for model training, including the GPU/CPU modes, solver type, and learning rate, etc. The grammer is exactly the same with original Caffe, and please refer to [Caffe Solver Tutorial](http://caffe.berkeleyvision.org/tutorial/solver.html) for the details.
    - Again, make sure to use absolute paths when specifying the paths of `net`, `snapshot_prefix`. (Replace `CAFFE_ROOT` according to your setting.) 
 
-* Execution script: `./examples/cifar10/train_cifar10.sh`
+* Execution script: `./examples/cifar10/run_local.py`
   - Some system parameters are specified in the script:
-    * `solver_filename`: (absolute) path of the solver configuration file.
-    * `host_file`: The server file. See [ML App Preliminaries](https://github.com/petuum/public/wiki/ML-App-Preliminaries#parameter-server-configuration-files).
-    * `num_app_threads`: number of threads per client (*currently does not support multiple GPU on single machine, so set to `1` if using GPU.* Will support multi-GPU per single machine soon.)
-    * `param_table_staleness`: staleness of parameter (weights/biases) tables
-    * `loss_table_staleness`: staleness of loss tables
+    * `solver`: (absolute) path of the solver configuration file.
+    * `num_table_threads`: equal to the number of worker threads per client + 1 (*currently does not support multiple GPU on single machine, so set to `1` if using GPU.* Will support multi-GPU per single machine soon.)
+    * `table_staleness`: staleness of parameter server tables
     * `num_rows_per_table`: number of rows per ps table. It is related to table partition in the parameter server. Simply set it to `1` if the model size is not too big (e.g. #param <= 250M). 
     * `svb`: true to use sufficient vector broadcast (SVB, can reduce communication cost of fully-connected layers. Not recommended for small NN).
 
 To start training, specify the paths in above files according to your setting, then run:
 
-    sh examples/cifar10/train_cifar10.sh
+    python examples/cifar10/train_cifar10.py
 
 
 ### Output
@@ -96,7 +94,7 @@ After the training is completed, there will be some output files in `output/caff
 
 Th Caffe app runs in the background, and outputs its progress to standard error. If you need to terminate the app before it finishes, just run
 
-    sh scripts/kill_caffe.sh <petuum_ps_hostfile>
+    ./scripts/kill_caffe.py <petuum_ps_hostfile>
 
 ##Feature Extraction
 
