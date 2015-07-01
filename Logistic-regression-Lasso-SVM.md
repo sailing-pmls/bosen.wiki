@@ -1,4 +1,6 @@
-Lasso 
+Quick Start
+***
+ 
 
 Logistic Regression
 
