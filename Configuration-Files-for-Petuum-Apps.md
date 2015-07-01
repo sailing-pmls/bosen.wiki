@@ -6,13 +6,13 @@ This is the most common issue people have when running Petuum. Please read!
 
 **Hence, you will save yourself a lot of trouble by taking the time to ensure password-less `ssh` actually works, before you attempt to run the Petuum apps.** For example, if you are going to run Petuum on your local machine, make sure that `ssh 127.0.0.1` logs you in without asking for a password. See [[Installing Petuum|Installation]] for instructions on how to do this.
 
-# Parameter Server and STRADS Scheduler
+# Bosen and STRADS
 
-Petuum includes two platforms for writing and running ML applications: the Parameter Server for data-parallel execution, and the STRADS Scheduler for model-parallel execution. Each Petuum ready-to-run application is either a Parameter Server application, or a STRADS application. The two systems use different machine configuration files; please see the following guides.
+Petuum includes two platforms for writing and running ML applications: Bosen for data-parallel execution, and STRADS for model-parallel execution. Each Petuum ready-to-run application is either a Bosen application, or a STRADS application. The two systems use different machine configuration files; please see the following guides.
 
-# Parameter Server configuration files
+# Bosen configuration files
 
-Some Petuum ML applications require Parameter Server configuration files, in the following format:
+Some Petuum ML applications require Bosen configuration files, in the following format:
 
 ```
 0 ip_address_0 9999
@@ -24,7 +24,7 @@ Some Petuum ML applications require Parameter Server configuration files, in the
 
 **IMPORTANT: There cannot be any trailing blank lines in the configuration file. If there are trailing blank lines, the applications will fail.**
 
-Note that the Petuum v1.0 PS configuration has changed from v0.93. You can give your configuration file whatever filename you want (you will pass the filename as an argument to the ML app). The placeholders `ip_address_0`, `ip_address_1`, etc. are the IP addresses of each machine you want to use. If you only know the hostname of the machine, for example `work-machine-1.mycluster.com`, use `host` to get the actual IP (the hostname will not work):
+You can give your configuration file any filename. The placeholders `ip_address_0`, `ip_address_1`, etc. are the IP addresses of each machine you want to use. If you only know the hostname of the machine, for example `work-machine-1.mycluster.com`, use `host` to get the actual IP (the hostname will not work):
 
 ```
 host work-machine-1.mycluster.com
@@ -50,19 +50,19 @@ Make sure that Petuum is compiled on every machine, and the machine configuratio
 
 Different apps have different requirements for input data; if no requirements are explicitly stated, you should make sure the input data is present on every machine.
 
-Some apps store their arguments and parameters in script files. If you modify these script files, you must copy them to every machine.
+Some apps store their arguments and parameters in script files. If you modify these script files, you should copy them to every machine, to be safe.
 
 ## Caution - Please Read!
 
-**You cannot `crtl-c` to terminate a Parameter Server app**, because they are invoked in the background via `ssh`. Each PS app comes with a kill script for this purpose; please see the individual app sections in this manual for instructions.
+**You cannot `crtl-c` to terminate a Bosen app**, because they are invoked in the background via `ssh`. Each Bosen app comes with a kill script for this purpose; please see the individual app sections in this manual for instructions.
 
-If you want to simultaneously run two Petuum apps on the same machines, make sure you give them separate Parameter Server configuration files with different starting ports, separated by at least 1000 (e.g. 9999 and 10999). **The apps cannot share the same port ranges!**
+If you want to simultaneously run two Petuum apps on the same machines, make sure you give them separate Bosen configuration files with different starting ports, separated by at least 1000 (e.g. 9999 and 10999). **The apps cannot share the same port ranges!**
 
 If you cannot run an app - especially if you see error messages with “Check failure stack trace” - the cause is probably another running (or hung) Petuum app using the same ports. In that case, you should use the offending app's kill script to terminate it.
 
-# STRADS Scheduler configuration files
+# STRADS configuration files
 
-Some Petuum ML applications require STRADS scheduler machine configuration files, which are simply a list of machine IP addresses (like an MPI hostfile). Unlike Parameter Server configuration files, STRADS configuration files may repeat IP addresses (and is in fact necessary for single-machine operation).
+Some Petuum ML applications require STRADS machine configuration files, which are simply a list of machine IP addresses (like an MPI hostfile). Unlike Bosen configuration files, STRADS configuration files may repeat IP addresses.
 
 STRADS creates three types of processes: Workers, the Scheduler, and the Coordinator.
 - The Coordinator is the master process that oversees the Scheduler and Workers, and is spawned on the last IP in the machine file.
@@ -113,6 +113,12 @@ If you only have 1 machine, use this STRADS machine file with 2 Workers (plus th
 
 ## My cluster does not have shared directories
 
+Petuum is meant to be used from a shared filesystem, such as NFS - you can find instructions for how to set up NFS on Ubuntu machines [here](https://help.ubuntu.com/community/SettingUpNFSHowTo).
+
+If you don't have NFS, you can still run Petuum, but you need to pay attention to the following points:
+
 Make sure that Petuum is compiled on every machine, and the machine configuration files are present on every machine. The paths to Petuum and machine configuration files must be identical across machines.
 
 Different apps have different requirements for input data; if no requirements are explicitly stated, you should make sure the input data is present on every machine.
+
+Some apps store their arguments and parameters in script files. If you modify these script files, you should copy them to every machine, to be safe.
