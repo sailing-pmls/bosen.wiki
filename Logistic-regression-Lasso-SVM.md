@@ -1,5 +1,4 @@
-Quick Start
-***
+### Quick start
  
 
 Logistic Regression
