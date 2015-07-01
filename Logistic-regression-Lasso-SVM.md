@@ -14,7 +14,7 @@ This will perform Lasso/LR on two separate synthetic data sets in `./input`. Est
 
 # Input data format
 
-The MF app uses the [[MatrixMarket format|http://math.nist.gov/MatrixMarket/formats.html]]:
+The Lasso/LR apps use the [[MatrixMarket format|http://math.nist.gov/MatrixMarket/formats.html]]:
 
 ```
 %%MatrixMarket matrix coordinate real general
