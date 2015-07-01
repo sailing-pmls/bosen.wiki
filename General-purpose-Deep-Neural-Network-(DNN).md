@@ -146,10 +146,6 @@ The DNN app runs in the background, and outputs its progress to stdout. If you n
 ./script/kill.py <petuum_ps_hostfile>
 ```
 
-For example
-```
-./script/kill.py machinefiles/localserver
-```
 
 ## File IO from HDFS
 
