@@ -15,9 +15,12 @@ Next, install some prerequisites by running the following commands:
 
 Enter `Y` when you are asked `Do you want to continue [Y/n]?`. 
 
-After setting up the packages, run the following commands to install Caffe (you may want to configure `Makefile.config` for your environment; see the instructions in `Makefile.config.example` for details):
+After setting up the packages, copy the Caffe configuration file
 
     cp Makefile.config.example Makefile.config
+
+You may want to configure `Makefile.config` for your environment; see the instructions inside the file for details. By default, `Makefile.config` assumes that GPU support is available; CPU-only users will need to modify it. Finally, build Caffe using
+
     make all -j 4
 
 # Data Preparation
