@@ -50,8 +50,8 @@ Petuum is a distributed machine learning framework. It takes care of the difficu
 
 Petuum provides essential distributed programming tools to tackle the challenges of ML at scale: **Big Data** (many data samples), and **Big Models** (very large parameter and intermediate variable spaces). To address these challenges, Petuum provides two key platforms:
 
-* Parameter Server for Data-Parallel ML algorithms
-* STRADS Scheduler for Model-Parallel ML algorithms
+* Bosen bounded-asynchronous key-value store for Data-Parallel ML algorithms
+* STRADS scheduler for Model-Parallel ML algorithms
 
 Unlike general-purpose distributed programming platforms, Petuum is designed specifically for ML algorithms. This means that Petuum takes advantage of data correlation, staleness, and other statistical properties to maximize the performance for ML algorithms.
 
@@ -59,7 +59,7 @@ ML programs are built around update functions that are iterated repeatedly until
 
 ![Data and Model Parallelism](http://petuum.org/images/data_model_parallelism.png)
 
-An update function updates the model parameters and/or latent model states 𝜃 by some function 𝚫𝜃(𝓓) of the data 𝓓. **Data parallelism** divides the data 𝓓 among different workers, whereas **model parallelism** divides the parameters (and/or latent states) 𝜃 among different workers. Both styles of parallelism can be found in modern ML algorithms: for example, Sparse Coding via Stochastic Gradient Descent is a data-parallel algorithm, while LASSO regression via Coordinate Descent is a model-parallel algorithm. The Petuum Parameter Server and STRADS Scheduler are built to enable data-parallel and model-parallel styles, respectively.
+An update function updates the model parameters and/or latent model states 𝜃 by some function 𝚫𝜃(𝓓) of the data 𝓓. **Data parallelism** divides the data 𝓓 among different workers, whereas **model parallelism** divides the parameters (and/or latent states) 𝜃 among different workers. Both styles of parallelism can be found in modern ML algorithms: for example, Sparse Coding via Stochastic Gradient Descent is a data-parallel algorithm, while Lasso regression via Coordinate Descent is a model-parallel algorithm. The Petuum Bosen and STRADS systems are built to enable data-parallel and model-parallel styles, respectively.
 
 ## Ready-to-run ML applications
 
