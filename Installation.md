@@ -44,25 +44,19 @@ sudo apt-get -y install g++ make autoconf git libtool uuid-dev openssh-server cm
 
 # Compiling Petuum
 
-You’re now ready to compile Petuum. This requires a working internet connection, as our make system will download additional dependencies. In the Petuum root directory, run
+You’re now ready to compile Petuum. From the directory in which you started, run
 
 ```
+cd strads
 make
-cd src/strads
+cd ../bosen/third_party
 make
+cd ../../bosen
+make
+cd ..
 ```
 
-The first make builds the basic Petuum libraries and Parameter Server, and the second make builds the Petuum STRADS scheduler. Both commands will take between 5-30 minutes each, depending on your machine and the speed of your internet connection. We’ll explain how to compile and run Petuum’s built-in apps later in this manual, as well as how to write your own applications.
-
-**Note:** If the build process fails for any reason (e.g. your internet connection goes down while the make system is downloading dependencies), we recommend performing a full-clean of Petuum and all downloaded dependencies. To do so, run the following commands from the Petuum root directory:
-
-```
-make distclean
-cd src/strads
-make distclean
-```
-
-and then repeat the make instructions above.
+The first make builds STRADS, and the second and third makes build additional Bosen dependencies and Bosen itself. All commands will take between 5-30 minutes each, depending on your machine. We’ll explain how to compile and run Petuum’s built-in apps later in this manual.
 
 # Very important: Setting up password-less SSH authentication
 
