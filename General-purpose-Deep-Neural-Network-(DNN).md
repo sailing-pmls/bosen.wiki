@@ -182,7 +182,7 @@ hadoop fs -cat /user/pengtaox/dataset/dnn/datasets/biases.txt
 
 Similar configurations apply to DNN prediction.
 
-## Use Yarn to launch DML app
+## Use Yarn to launch DNN app
 ```
 ./script/launch_on_yarn.py
 ```
