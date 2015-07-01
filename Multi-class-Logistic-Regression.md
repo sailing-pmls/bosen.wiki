@@ -76,7 +76,7 @@ Change a few paths in `script/launch.py`, where <ip>:<port> points to HDFS (You 
 "output_file_prefix": "hdfs://<ip>:<port>/path/to/mlr_data/out"
 ```
 
-Also uncomment 
+Also uncomment this line:
 ```
 cmd += "export CLASSPATH=`hadoop classpath --glob`:$CLASSPATH; "
 ```
@@ -111,7 +111,13 @@ chmod +x script/launch_on_yarn.py
 ./script/launch_on_yarn.py
 ```
 
+You can monitor the job progress in Yarn's WebUI. There you can also find the application ID (e.g., `application_1431548686685_0240`). You can then get the stderr/stdout outputs:
 
+```
+yarn logs -applicationId application_1431548686685_0240
+```
+
+There you should see similar output as before. As before, you can check the results by `hadoop fs -cat /path/to/mlr_data/out.loss`.
 
 # Data Format
 
