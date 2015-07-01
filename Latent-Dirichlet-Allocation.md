@@ -4,11 +4,11 @@ Topic modeling, a.k.a Latent Dirichlet Allocation (LDA), is an algorithm that di
 
 In Petuum v1.0, our LDA app uses a new model-parallel Gibbs sampling scheme described in this 2014 [[NIPS paper|http://www.cs.cmu.edu/~epxing/papers/2014/STRADS_NIPS14.pdf]], and implemented on top of the STRADS scheduler. The documents are partitioned onto different machines, which take turns to sample disjoint subsets of words. By keeping the word subsets disjoint, our model-parallel implementation exhibits improved convergence times and memory utilization over data-parallel strategies. We use the sparse Gibbs sampling procedure in Yao et al (2009).
 
-If you would like to use the older Parameter Server-based Petuum LDA app, you may obtain it from the [[Petuum v0.93 release|https://github.com/petuum/public/tree/release_0.93]].
+If you would like to use the older Bosen-based Petuum LDA app, you may obtain it from the [[Petuum v0.93 release|https://github.com/petuum/public/tree/release_0.93]].
 
 # Quick start
 
-Petuum LDA uses the STRADS scheduler, and can be found in `src/strads/apps/lda_release/`. **From this point on, all instructions will assume you are in `src/strads/apps/lda_release/`.** After building the main Petuum libraries (as explained under Installation), you may build the LDA app from `src/strads/apps/lda_release/` by running
+Petuum LDA uses the **STRADS** scheduler, and can be found in `strads/apps/lda_release/`. **From this point on, all instructions will assume you are in `strads/apps/lda_release/`.** After building STRADS (as explained under Installation), you may build the LDA app from `strads/apps/lda_release/` by running
 
 ```
 make
