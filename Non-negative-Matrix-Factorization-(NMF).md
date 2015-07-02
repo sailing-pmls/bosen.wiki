@@ -8,7 +8,7 @@ Our NMF app uses the projected Stochastic Gradient Descent (SGD) algorithm to le
 
 # Quick Start
 
-The NMF app can be found in `bosen/apps/NMF/`. From this point on, all instructions will assume you are in `bosen/apps/NMF/`. After building Petuum (as explained earlier in this manual), you can build the NMF app from `bosen/apps/NMF` by running
+The NMF app can be found in `bosen/app/NMF/`. From this point on, all instructions will assume you are in `bosen/app/NMF/`. After building Petuum (as explained earlier in this manual), you can build the NMF app from `bosen/app/NMF` by running
 
 ```
 make
@@ -31,7 +31,7 @@ Change `app_dir` in `script/run_local.py`; see example below. You need to provid
 ```
 app_dir = "/home/user/bosen/app/NMF"
 ```
-then you can test that the app works on the local machine (with 4 worker threads). From the `apps/NMF/` directory, run:
+then you can test that the app works on the local machine (with 4 worker threads). From the `bosen/app/NMF/` directory, run:
 ```
 ./script/launch.py
 ```
@@ -102,7 +102,7 @@ There are many parameters involved for running NMF. We provide default values fo
     * `cache_dirname="N/A"`: Required if `load_cache` is set to 1. See `load_cache`.
 
 - Output files
-    * `output_dirname="sample/output"`: Directory where the results will be put into. The `output_dirname` is path relative to `apps/NMF`. Set `output_path` directly if you want to use absolute path.
+    * `output_dirname="sample/output"`: Directory where the results will be put into. The `output_dirname` is path relative to `bosen/app/NMF`. Set `output_path` directly if you want to use absolute path.
 
 - Objective function parameters
     * `m`: Dimension of input data. It is also the number of columns (for text format input file) in input data.
