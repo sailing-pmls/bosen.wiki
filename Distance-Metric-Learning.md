@@ -25,7 +25,7 @@ cd ..
 
 Change `app_dir` in `script/run_local.py`; see example below. You need to provide the full path to the DML directory. This will allow for correct YARN operation (if required).
 ```
-app_dir = "/home/pengtaox/petuum_yarn/petuum-yarn/app/dml"
+app_dir = "/home/user/bosen/app/dml"
 ```
 Using the MNIST dataset, you can test that the app works on the local machine (with 4 worker threads). From the `apps/dml/` directory, run:
 
