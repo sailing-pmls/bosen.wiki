@@ -1,12 +1,12 @@
 # Deep Neural Network for Speech Recognition
 
-We show how the Deep Neural Network (DNN) application can be applied to speech recognition, using Kaldi (<http://kaldi.sourceforge.net/about.html>) as our tool for feature extraction and decoding. Kaldi is a toolkit for speech recognition written in C++ and licensed under the Apache License v2.0. It also provides two DNN applications (<http://kaldi.sourceforge.net/dnn.html>), and we follow Dan's setting in feature extraction, preprocessing and decoding.
+We show how the Deep Neural Network (DNN) application (implemented on **Bosen**) can be applied to speech recognition, using Kaldi (<http://kaldi.sourceforge.net/about.html>) as our tool for feature extraction and decoding. Kaldi is a toolkit for speech recognition written in C++ and licensed under the Apache License v2.0. It also provides two DNN applications (<http://kaldi.sourceforge.net/dnn.html>), and we follow Dan's setting in feature extraction, preprocessing and decoding.
 
 Our DNN consists of an input layer, arbitrary number of hidden layers and an output layer. Each layer contains a certain amount of neuron units. Each unit in the input layer corresponds to an element in the feature vector. We represent the class label using 1-of-K coding and each unit in the output layer corresponds to a class label. The number of hidden layers and the number of units in each hidden layer are configured by the users. Units between adjacent layers are fully connected. In terms of DNN learning, we use the cross entropy loss and stochastic gradient descent where the gradient is computed using backpropagation method. 
 
 # Installation
 #### Petuum Deep Neural Network Application
-The DNN for Speech Recognition app can be found in `apps/dnn_speech/`. From this point on, all instructions will assume you are in `apps/dnn_speech/`. After building the main Petuum libraries (as explained earlier in this manual), you can build the DNN from `apps/dnn_speech` by running
+The DNN for Speech Recognition app can be found in `bosen/apps/dnn_speech/`. From this point on, all instructions will assume you are in `bosen/apps/dnn_speech/`. After building Petuum (as explained earlier in this manual), you can build the DNN from `bosen/apps/dnn_speech/` by running
 
 ```
 make
