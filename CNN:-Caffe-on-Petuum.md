@@ -1,4 +1,4 @@
-Caffe is a deep learning framework originally developed by Yangqing Jia / BVLC (<http://caffe.berkeleyvision.org/>), where single GPU on single machine was used for model training. Here we provide a **distributed (GPU/CPU)** version of Caffe based on Petuum. Most of Caffe interfaces are kept unchanged.
+Caffe is a deep learning framework originally developed by Yangqing Jia / BVLC (<http://caffe.berkeleyvision.org/>), where single GPU on single machine was used for model training. Here we provide a **distributed (GPU/CPU)** version of Caffe based on **Bosen**. We've kept most of the Caffe interfaces unchanged.
 
 # Installation
 The Caffe app can be found in `bosen/apps/caffe/`. From this point on, all instructions will assume you are in `bosen/apps/caffe/`, and have completed the Petuum setup instructions. 
