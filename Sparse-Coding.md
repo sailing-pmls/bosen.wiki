@@ -1,6 +1,6 @@
 # Sparse Coding
 
-Given an input matrix `X`, the Sparse Coding app learns the dictionary `B` and the coefficients matrix `S` such that `S*B` is approximately equal to `X` and the coefficients matrix `S` is sparse.
+Given an input matrix `X`, the Sparse Coding app (implemented on **Bosen**) learns the dictionary `B` and the coefficients matrix `S` such that `S*B` is approximately equal to `X` and the coefficients matrix `S` is sparse.
 
 If `X` is N-by-M, then `B` will be K-by-M and `S` will be N-by-K, where N is the number of data points, M is the dimension of the data, K is a user-supplied parameter that controls the size of the dictionary. The objective of sparse coding app is to minimize the function `||X - S*B||^2 + lambda*||S||_1` subject to the constraint that `||B(i,:)||_2 <= c`, where `lambda` and `c` are hyperparameters and `lambda/c` controls the regulariztion strength.
 
@@ -8,7 +8,7 @@ Our Sparse Coding app uses the projected Stochastic Gradient Descent (SGD) algor
 
 # Quick Start
 
-The Sparse Coding app can be found in `apps/sparsecoding/`. From this point on, all instructions will assume you are in `apps/sparsecoding/`. After building the main Petuum libraries (as explained earlier in this manual), you can build the Sparse Coding app from `apps/sparsecoding` by running
+The Sparse Coding app can be found in `bosen/apps/sparsecoding/`. From this point on, all instructions will assume you are in `bosen/apps/sparsecoding/`. After building Petuum (as explained earlier in this manual), you can build the Sparse Coding app from `bosen/apps/sparsecoding` by running
 
 ```
 make
@@ -30,9 +30,9 @@ Create a simulated dataset:
 
 Change `app_dir` in `script/run_local.py`; see example below. You need to provide the full path to the Sparse Coding directory. This will allow for correct YARN operation (if required).
 ```
-app_dir = "/home/pengtaox/petuum_yarn/petuum-yarn/app/sparsecoding"
+app_dir = "/home/user/bosen/app/sparsecoding"
 ```
-then you can test that the app works on the local machine (with 4 worker threads). From the `apps/sparsecoding/` directory, run:
+then you can test that the app works on the local machine (with 4 worker threads). Now, run:
 ```
 ./script/launch.py
 ```
@@ -87,7 +87,7 @@ You must specify the format of file (binary or text) by using the parameter `fil
 
 # Creating synthetic data
 
-We provide a synthetic data generator for testing purposes (we have tested it on python 2.7). To see detailed instructions, run
+We provide a synthetic data generator for testing the app (requires Python 2.7). To see detailed instructions, run
 
 ```
 python script/make_synth_data.py
@@ -99,7 +99,7 @@ python script/make_synth_data.py
 There are many parameters involved for running Sparse Coding. We provide default values for all of them in `scripts/run_local.py`. Some important ones are:
 
 - Input files
-    * `data_filename="sample/data/sample.txt"`: The data file name. The data file, which represents input matrix `X`, can be text file or binary file. The format of file needs to be specified in `data_format`. Matrix elements shall be sorted by rows then columns. Matrix elements in text file needs to be seperated by blank characters. Matrix elements in binary file needs to be single-precision floating-point format which occupies 4 bytes each. 
+    * `data_filename="sample/data/sample.txt"`: The data file name. The data file, which represents input matrix `X`, can be text file or binary file. The format of file needs to be specified in `data_format`. Matrix elements shall be sorted by rows then columns. Matrix elements in text file needs to be separated by blank characters. Matrix elements in binary file needs to be single-precision floating-point format which occupies 4 bytes each. 
     * `is_partitioned=0`: Indicates whether or not the input file has been partitioned. For distributed setting, each machine needs to access their part of data. If `is_partitioned` is set to 0, then each machine needs to get access to the whole data file and Sparse Coding app will do the partitioning automatically. Otherwise, the whole data file needs to be partitioned by column id (See [Data partitioning](#data-partitioning) for details), and each machine will read file named data_filename.client_id, e.g. if data_filename is "sample.txt", then machine 0 will read file "sample.txt.0".
     * `data_format="text"`: Specify the format of input and output data. Can be "text" or "binary". Note that the format of `time.txt` and `loss.txt` does not depend on this parameter and is always text.
     * `load_cache=0`: Specify if whether or not load previous saved results. If `load_cache` is set to 1, the app will load the results in directory `cache_dirname`, which has to contain the matrix `B` and the partial matrix `Si`. The data format of files in `cache_dirname` need to be the same as specified in `data_format`.
@@ -118,7 +118,7 @@ There are many parameters involved for running Sparse Coding. We provide default
 - Optimization parameters
     * `num_epochs=500`: Perform how many epochs during optimization. Each epoch approximately visit all data points once (not exactly because the data points are visited stochastically).
     * `minibatch_size=100`: Size of minibatch.
-    * `init_step_size=0.01`: Base init step size. The step size at the t-th iter is in the form of `init_step_size` * (t + `step_size_offset`)^(-`step_size_pow`). As we are alternatively optimizing `B` and `S`, and there might be multiple threads or multiple clients running, the actual step size for `B` and `S` is rescaled by a factor related to number of threads and dimension of data. For most applications, it is enough to only tune this parameter, keeping `step_size_offset` and `step_size_pow` to 0. If the output contains nan during optimization, then the `init_step_size` shall be decreased. But smaller step size may result in lower convergence speed.
+    * `init_step_size=0.01`: Base init step size. The step size at the t-th iter is in the form of `init_step_size` * (t + `step_size_offset`)^(-`step_size_pow`). As we are alternatively optimizing `B` and `S`, and there might be multiple threads or multiple clients running, the actual step size for `B` and `S` is rescaled by a factor related to number of threads and dimension of data. For most applications, it is enough to only tune this parameter, keeping `step_size_offset` and `step_size_pow` to 0. If you get nan or inf during optimization, then you should decrease `init_step_size`. However, too small a step size will cause slow convergence speed.
     * `step_size_offset=0.0`: See `init_step_size`.
     * `step_size_pow=0.0`: See `init_step_size`.
     * `init_S_low=0.0`: Elements in matrix `S` are initialized from uniform distribution with lower bound `init_S_low` and upper bound `init_S_high`.
@@ -166,25 +166,25 @@ If there are multiple machines in host file, each machine will only take a part 
 
 In the above `X`, the feature dimension is 4, and the size of data is 5. Suppose there are 3 machines in host file, then machine 0 will read the 1-st, 4-th row of `X`, machine 2 will read the 2-nd, 5-th row of `X` and machine 3 will read the 3-rd row of `X`.
 
-Each machine only needs to read part of data, so we provide a parameter `is_partitoned`. In order to use partitioned data (for example, when each client's disk is not enough to hold all data), `is_partitioned` shall be set to 1, and data needs to be partitioned according to the above partitioning strategy. Note that the name of partitioned data on each client needs to be `data_filename`.client_id. We have provided a tool for partitioning data in `scripts/partition_data.py`. Run `python scripts/partition_data.py` for its usage.
+Each machine only needs to read part of data, so we provide a parameter `is_partitioned`. In order to use partitioned data (for example, when each client's disk is not enough to hold all data), `is_partitioned` shall be set to 1, and data needs to be partitioned according to the above partitioning strategy. Note that the name of partitioned data on each client needs to be `data_filename`.client_id. We have provided a tool for partitioning data in `scripts/partition_data.py`. Run `python scripts/partition_data.py` for its usage.
 
-When using multiple machines, the result coefficients `S` will be stored distributedly corresponding to the part of input data that client reads. For example, In the above example, machine 0 will store `S.txt.0`, which is the 1-st, 4-th row of `X`. We have provided a tool for merging partitioned `S.txt.i` together in `scripts/merge_data.py`. Run `python scripts/merge_data.py` for its usage.
+When using multiple machines, the result coefficients `S` will be stored in a distributed fashion, corresponding to the part of input data that client reads. For example, In the above example, machine 0 will store `S.txt.0`, which is the 1-st, 4-th row of `X`. We have provided a tool for merging partitioned `S.txt.i` together in `scripts/merge_data.py`. Run `python scripts/merge_data.py` for its usage.
 
 
 ## File IO from HDFS
 
 Put datasets to HDFS
 ```
-hadoop fs -mkdir -p /user/pengtaox/dataset/sc
-hadoop fs -put sample /user/pengtaox/dataset/sc
+hadoop fs -mkdir -p /user/bosen/dataset/sc
+hadoop fs -put sample /user/bosen/dataset/sc
 ```
 
 Change the corresponding file paths in `script/run_local.py` to the right HDFS path. Comment out the local path.
 ```
 # , "output_path": join(app_dir, "sample/output")
-, "output_path": "hdfs://cogito.local:8020/user/pengtaox/dataset/nmf/sample/output"
+, "output_path": "hdfs://hdfs-domain/user/bosen/dataset/nmf/sample/output"
 # , "data_file": join(app_dir, "sample/data/sample.txt")
-, "data_file": "hdfs://cogito.local:8020/user/pengtaox/dataset/nmf/sample/data/sample.txt"
+, "data_file": "hdfs://hdfs-domain/user/bosen/dataset/nmf/sample/data/sample.txt"
 ```
 Launch it over ssh
 ```
@@ -193,7 +193,7 @@ Launch it over ssh
 
 Check the output
 ```
-hadoop fs -cat /user/pengtaox/dataset/sc/sample/output/time.txt
+hadoop fs -cat /user/bosen/dataset/sc/sample/output/time.txt
 ```
 
 ## Use Yarn to launch Sparse Coding app
