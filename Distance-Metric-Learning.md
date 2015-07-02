@@ -134,22 +134,22 @@ The DML app runs in the background, and outputs its progress to stdout. If you n
 
 Put datasets to HDFS
 ```
-hadoop fs -mkdir -p /user/pengtaox/dataset/dml
-hadoop fs -put datasets /user/pengtaox/dataset/dml
+hadoop fs -mkdir -p /user/bosen/dataset/dml
+hadoop fs -put datasets /user/bosen/dataset/dml
 ```
 
 Change the corresponding file paths in `script/run_local.py` to the right HDFS path. Comment out the local path.
 ```
 # , "parafile": join(app_dir, "datasets/dml_para.txt")
-, "parafile": "hdfs://cogito.local:8020/user/pengtaox/dataset/dml/datasets/dml_para.txt"
+, "parafile": "hdfs://hdfs-domain/user/bosen/dataset/dml/datasets/dml_para.txt"
 # , "feature_file": join(app_dir, "datasets/mnist_petuum/minist_reformatted.txt")
-, "feature_file": "hdfs://cogito.local:8020/user/pengtaox/dataset/dml/datasets/mnist_petuum/minist_reformatted.txt"
+, "feature_file": "hdfs://hdfs-domain/user/bosen/dataset/dml/datasets/mnist_petuum/minist_reformatted.txt"
 # , "simi_pairs_file": join(app_dir, "datasets/mnist_petuum/mnist_simi_pairs.txt")
-, "simi_pairs_file": "hdfs://cogito.local:8020/user/pengtaox/dataset/dml/datasets/mnist_petuum/mnist_simi_pairs.txt"
+, "simi_pairs_file": "hdfs://hdfs-domain/user/bosen/dataset/dml/datasets/mnist_petuum/mnist_simi_pairs.txt"
 # , "diff_pairs_file": join(app_dir, "datasets/mnist_petuum/mnist_diff_pairs.txt")
-, "diff_pairs_file": "hdfs://cogito.local:8020/user/pengtaox/dataset/dml/datasets/mnist_petuum/mnist_diff_pairs.txt"
+, "diff_pairs_file": "hdfs://hdfs-domain/user/bosen/dataset/dml/datasets/mnist_petuum/mnist_diff_pairs.txt"
 # , "model_weight_file": join(app_dir, "datasets/dismat.txt")
-, "model_weight_file": "hdfs://cogito.local:8020/user/pengtaox/dataset/dml/datasets/dismat.txt"
+, "model_weight_file": "hdfs://hdfs-domain/user/bosen/dataset/dml/datasets/dismat.txt"
 ```
 Launch it over ssh
 ```
