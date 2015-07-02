@@ -158,7 +158,7 @@ Launch it over ssh
 
 Check the output
 ```
-hadoop fs -cat /user/pengtaox/dataset/dml/datasets/dismat.txt
+hadoop fs -cat /user/bosen/dataset/dml/datasets/dismat.txt
 ```
 
 ## Use Yarn to launch DML app
