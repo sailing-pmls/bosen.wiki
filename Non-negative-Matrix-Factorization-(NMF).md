@@ -29,7 +29,7 @@ Create a simulated dataset:
 ```
 Change `app_dir` in `script/run_local.py`; see example below. You need to provide the full path to the NMF directory. This will allow for correct YARN operation (if required).
 ```
-app_dir = "/home/pengtaox/petuum_yarn/petuum-yarn/app/NMF"
+app_dir = "/home/user/bosen/app/NMF"
 ```
 then you can test that the app works on the local machine (with 4 worker threads). From the `apps/NMF/` directory, run:
 ```
@@ -169,16 +169,16 @@ When using multiple machines, the result matrix `L` will be stored distributedly
 
 Put datasets to HDFS
 ```
-hadoop fs -mkdir -p /user/pengtaox/dataset/nmf
-hadoop fs -put sample /user/pengtaox/dataset/nmf
+hadoop fs -mkdir -p /user/bosen/dataset/nmf
+hadoop fs -put sample /user/bosen/dataset/nmf
 ```
 
 Change the corresponding file paths in `script/run_local.py` to the right HDFS path. Comment out the local path.
 ```
 # , "output_path": join(app_dir, "sample/output")
-, "output_path": "hdfs://cogito.local:8020/user/pengtaox/dataset/sc/sample/output"
+, "output_path": "hdfs://hdfs-domain/user/bosen/dataset/nmf/sample/output"
 # , "data_file": join(app_dir, "sample/data/sample.txt")
-, "data_file": "hdfs://cogito.local:8020/user/pengtaox/dataset/sc/sample/data/sample.txt"
+, "data_file": "hdfs://hdfs-domain/user/bosen/dataset/nmf/sample/data/sample.txt"
 ```
 Launch it over ssh
 ```
@@ -187,7 +187,7 @@ Launch it over ssh
 
 Check the output
 ```
-hadoop fs -cat /user/pengtaox/dataset/nmf/sample/output/time.txt
+hadoop fs -cat /user/bosen/dataset/nmf/sample/output/time.txt
 ```
 
 ## Use Yarn to launch NMF app
