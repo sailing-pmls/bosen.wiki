@@ -1,23 +1,30 @@
 # KMeans Clustering
-Kmeans clustering is a clustering algorithm to identify cluster centers for the given data. We implemented the Mini-Batch Kmeans algorithm[1] on the Petuum Parameter Server.
+Kmeans clustering identifies cluster centers using Euclidean distance. We implemented the Mini-Batch Kmeans algorithm[1] on the Petuum Bosen.
 
-## Installation
-The app can be found at `apps/kmeans`. To build the app, cd into the folder and run `make`.
+# Quick Start
+The app can be found at `bosen/app/kmeans`. From this point on, all instructions will assume you are at `bosen/app/kmeans`. After building the main Petuum libraries, you can build kmeans:
 
-    #from petuum home directory.
-    cd apps/kmeans/
-    make 
+```
+make -j2
+```
+
+Run 
 
 ## Input Format
-The input data needs to be in the libsvm format. Currently, we only support dense data format. We would extend support to sparse vectors in the future. 
+The input data needs to be in the libsvm format. Currently, we require all dimensions be specified (dense), so a data point would look like
 
-A pythons script has been provided to generate a sample data set. It is located under the datasets subdirectory of the main app folder. This script uses Python's numpy and scipy modules.
+```
++1 1:0.504134425797 2:-0.259344641268 3:1.74953783689 4:2.62475223767 5:-3.12607240823 6:8.9244514355 7:5.69376634865 8:8.41921260536 9:0.0805904064359 10:4.36430063362
+``` 
 
-To generate a sample dataset,
-    
-    cd datasets
-    python data_generate.py 100 100 10000 libsvm
-    # This generates a dataset of 10000 points drawn from 100 centers with each vector having a dimensionality of 100
+where +1 is ignored and feature index starts at 1. We provide a script to generate synthetic dataset:
+
+```
+cd datasets
+# Generates 100 10-dim points drawn from 3 centers
+python data_generate.py 3 10 100 libsvm
+```
+
 
 2 files are generated. `datasets/synthetic.txt` contains the datapoints and `datasets/centers.txt` contains the centers for these data points.
 
