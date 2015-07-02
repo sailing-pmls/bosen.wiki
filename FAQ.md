@@ -14,7 +14,7 @@ Petuum is specifically designed for algorithms used in ML, such as optimization 
 
 A: Petuum has two major components: a dynamic scheduler system (STRADS) for model-parallel ML algorithms, and a bounded-asynchronous key-value store (Bosen) for data-parallel ML algorithms.
 
-The Bosen key-value store supports tunable ML-specific consistency models that guarantee correct execution even under worst-case conditions. Eventually-consistent key-value stores do not have ML execution guarantees.
+The Bosen key-value store supports tunable ML-specific consistency models that guarantee correct execution even under worst-case conditions. Eventually-consistent key-value stores may not have ML execution guarantees.
 
 **Q: What kind of clusters is Petuum targeted at?**
 
