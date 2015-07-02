@@ -1,5 +1,5 @@
-# KMeans Clustering
-Kmeans clustering identifies cluster centers using Euclidean distance. We implemented the Mini-Batch Kmeans algorithm[1] on the Petuum Bosen.
+# K-Means Clustering
+K-means is a clustering algorithm, which identifies cluster centers based on Euclidean distances. Our K-Means apps on **Bosen** implements the Mini-Batch K-means algorithm [1].
 
 # Quick Start
 The app can be found at `bosen/app/kmeans`. From this point on, all instructions will assume you are at `bosen/app/kmeans`. After building the main Petuum libraries, you can build kmeans:
