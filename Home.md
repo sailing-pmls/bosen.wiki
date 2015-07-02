@@ -16,6 +16,7 @@ To install Bosen and STRADS, please continue reading this manual. If you have a 
 1. [[Installing Petuum|Installation]]
   1. [[Configuration and Machine Files for Petuum Apps|Configuration-Files-for-Petuum-Apps]]
   1. [[Running on Hadoop clusters with YARN/HDFS|Running-on-YARN-HDFS]]
+  1. [[Frequently Asked Questions|FAQ]]
 1. ML Applications
   1. Topic Models
     1. [[Latent Dirichlet Allocation (topic modeling)|Latent-Dirichlet-Allocation]]
