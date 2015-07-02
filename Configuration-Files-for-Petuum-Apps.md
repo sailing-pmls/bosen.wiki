@@ -10,6 +10,8 @@ This is the most common issue people have when running Petuum. Please read!
 
 Petuum includes two platforms for writing and running ML applications: Bosen for data-parallel execution, and STRADS for model-parallel execution. Each Petuum ready-to-run application is either a Bosen application, or a STRADS application. The two systems use different machine configuration files; please see the following guides.
 
+**Note: This section explains machine configuration for non-YARN, stand-alone operation. If you are looking to run Petuum on YARN, please see**
+
 # Bosen configuration files
 
 Some Petuum ML applications require Bosen configuration files, in the following format:
