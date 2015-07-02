@@ -34,7 +34,7 @@ make
 The list of supported apps can be found below. Recompile the apps you want to use via
 
 ```
-cd bosen/apps/path_to_app
+cd bosen/app/path_to_app
 make clean
 make
 ```
