@@ -51,7 +51,7 @@ Run
 ```
 sh scripts/PrepDNNFeature.sh <TIMIT_path>
 ```
-where `<TIMIT_path>` is the **absolute** path to the TIMIT directory. This will extract features and do some preprocessing work to generate `Train.fea`, `Train.label`, `Train.para`, `head.txt` and `tail.txt` in `apps/dnn_speech` directory and `exp/petuum_dnn` in `kaldi-trunk/egs/timit/s5` directory. The script will take 1-2 hours to complete.
+where `<TIMIT_path>` is the **absolute** path to the TIMIT directory. This will extract features and do some preprocessing work to generate `Train.fea`, `Train.label`, `Train.para`, `head.txt` and `tail.txt` in `app/dnn_speech` directory and `exp/petuum_dnn` in `kaldi-trunk/egs/timit/s5` directory. The script will take 1-2 hours to complete.
 
 - `<TIMIT_path>` is the absolute path of TIMIT dataset. You can get it through <https://catalog.ldc.upenn.edu/LDC93S1>.
 - `Train.fea` and `Train.label` save the feature and label of training examples, one example per line.
@@ -67,7 +67,7 @@ According to the information in `Train.para`, you can set the configuration file
 ```
 You can set `datasets/data_partition.txt` by
 ```
-/home/petuum/apps/dnn_speech/Train 1031950
+/home/petuum/app/dnn_speech/Train 1031950
 ```
 and `datasets/para_imnet.txt` by
 ```
@@ -99,7 +99,7 @@ Wait for several minutes and you will see the decode result over the core test d
 
 # Running the Deep Neural Network application
 
-Notice that the interface of DNN for speech recognition is slightly different from the general purpose DNN in `apps/dnn`. To see the instructions for the DNN for speech app, run
+Notice that the interface of DNN for speech recognition is slightly different from the general purpose DNN in `app/dnn`. To see the instructions for the DNN for speech app, run
 ```
 scripts/run_dnn.sh
 ```
@@ -137,10 +137,10 @@ We assume users have partitioned the data into M pieces, where M is the total nu
 
 For example, 
 ```
-/home/petuum/apps/dnn_speech/Train 1031950
+/home/petuum/app/dnn_speech/Train 1031950
 ```
 
-means there are 1031950 training examples, the class label file is `/home/petuum/apps/dnn_speech/Train.label` and the feature file is `/home/petuum/apps/dnn_speech/Train.fea`.
+means there are 1031950 training examples, the class label file is `/home/petuum/app/dnn_speech/Train.label` and the feature file is `/home/petuum/app/dnn_speech/Train.fea`.
 
 The format of `<data_file>.fea` is:
 ```
