@@ -8,6 +8,6 @@ A: Petuum has two major components: a dynamic scheduler system (STRADS) for mode
 
 The Bosen key-value store supports tunable ML-specific consistency models that guarantee correct execution even under worst-case conditions. Eventually-consistent key-value stores do not have ML execution guarantees.
 
-**Q: What kinds of clusters is Petuum targeted at?**
+**Q: What kind of clusters is Petuum targeted at?**
 
-A: Petuum is designed to improve the speed and maximum problem size ML algorithms on moderate cluster sizes (10-100 machines).
+A: Petuum is designed to improve the speed and maximum problem size of ML algorithms, on moderate cluster sizes (1-100 machines). Petuum can also be run on desktops or laptops.
