@@ -64,9 +64,14 @@ The update function takes the data and model parameters as input, and outputs a 
 
 ## Key Petuum features
 
+* Bounded-asynchronous key-value store for data-parallel ML programming (Bosen)
+* Dynamic scheduler for model-parallel ML programming (STRADS)
+* Programming interfaces for C++ and Java
+* YARN and HDFS support, allowing execution on Hadoop clusters
+
 ## Ready-to-run ML applications
 
-In addition to distributed ML programming tools, Petuum comes with distributed ML algorithms that not only serve to demo Petuum’s capabilities, but can also be used at massive scale for real Big Data analytics. All programs are implemented on top of the Petuum framework for speed and scalability. For a full list of applications, see the table of contents at the top of this page.
+Petuum comes with distributed ML algorithms that can be used for Big Data analytics. For a full list of applications, see the table of contents at the top of this page.
 
 ## What does "Petuum" mean?
 
