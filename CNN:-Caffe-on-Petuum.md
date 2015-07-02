@@ -129,7 +129,7 @@ Then prepare data and other input files as follows:
 
 Note: The above commands assume you are using one client, or multiple clients with shared file system. if you are using multiple clients which do not share file systems with each other, then you need to partition the image data across the clients, run the above commands on each client, rename `./examples/_temp/file_list.txt` on each client c to `examples/_temp/file_list.txt_c` where `c` is the client index, and set `shared_file_system` to `false` in `examples/_temp/imagenet_val.prototxt`.
 
-Edit `examples/_temp/imagenet_val.prototxt` to change the paths for your setting. Specifically, on the lines with `source:` and `mean_file:`, replace `CAFFE_ROOT` with the full path to `apps/caffe/`. Now we can start extracting features by running:
+Edit `examples/_temp/imagenet_val.prototxt` to change the paths for your setting. Specifically, on the lines with `source:` and `mean_file:`, replace `CAFFE_ROOT` with the full path to `bosen/app/caffe/`. Now we can start extracting features by running:
 
     sh scripts/extract_features.sh
 
