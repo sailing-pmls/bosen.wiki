@@ -1,12 +1,128 @@
 # Random Forest
 [Random Forest] is a combination of large numbers of classification trees. We implemented Random Forest based on [C4.5] decision trees using Petuum.
 
-## Installation
-This app is listed under apps/rand_forest. In order to build the app, go to the folder and type make.
 
-    # From Petuum home directory.
-    cd apps/rand_forest/
-    make 
+# Quick Start
+
+Random Forest can be found in `bosen/app/rand_forest`. From this point on, all instructions will assume you are in `bosen/app/rand_forest`.  After building the main Petuum libraries (as explained earlier in this manual), you can build the MLR app from `bosen/app/rand_forest` by running
+
+```
+make -j2
+```
+
+This will put the rand_forest binaries in the subdirectory `bin`.
+
+We now turn to the run scripts. A template is provided for you:
+
+```
+cp script/launch.py.template script/launch.py
+
+# Make it executable
+chmod +x script/launch.py
+
+# Launch it through ssh.
+./script/launch.py
+```
+
+The last command launches 4 threads on local node (single node) using [Iris dataset](https://archive.ics.uci.edu/ml/datasets/Iris). You should see something like
+
+```
+I0702 03:30:21.282187 18509 rand_forest.cpp:31] Each thread trained 122/125 trees.
+I0702 03:30:21.290820 18509 rand_forest.cpp:31] Each thread trained 123/125 trees.
+I0702 03:30:21.308017 18509 rand_forest.cpp:31] Each thread trained 124/125 trees.
+SaveTrees to hdfs://cogito.local:8020/user/wdai/dataset/rand_forest/out.part0
+I0702 03:30:21.315143 18509 rand_forest.cpp:31] Each thread trained 125/125 trees.
+SaveTrees to hdfs://cogito.local:8020/user/wdai/dataset/rand_forest/out.part0
+SaveTrees to hdfs://cogito.local:8020/user/wdai/dataset/rand_forest/out.part0
+SaveTrees to hdfs://cogito.local:8020/user/wdai/dataset/rand_forest/out.part0
+I0702 03:30:22.283545 18509 rand_forest_engine.cpp:210] client 0 train error: 0.025 (evaluated on 120 training data)
+I0702 03:30:22.283751 18509 rand_forest_engine.cpp:221] client 0 test error: 0.1 (evaluated on 30 test data)
+I0702 03:30:22.310386 18509 rand_forest_engine.cpp:316] Test using 500 trees.
+I0702 03:30:22.321123 18509 rand_forest_engine.cpp:228] Test error: 0.1 computed on 30 test instances.
+I0702 03:30:22.321923 18392 rand_forest_main.cpp:158] Rand Forest finished and shut down!
+```
+
+The results are saved to `output/`.
+
+# Use HDFS
+
+Random Forest supports HDFS read and output. You need to build Bosen with `HAS_HDFS = -DHAS_HADOOP` in `bosen/defns.mk`. See the Hadoop setup page for more detail.
+
+Rebuild the binary if you rebuilt the library with Hadoop enabled (under `bosen/app/rand_forest`):
+
+```
+make clean all
+```
+
+Let's copy the demo data to HDFS, where `/path/to/data/` should be replaced:
+
+```
+hadoop fs -mkdir -p /path/to/data/
+hadoop fs -put dataset/iris.* /path/to/data/
+
+# quickly verify
+hadoop fs -ls /path/to/data/
+```
+
+Change a few paths in `script/launch.py`, where `<ip>:<port>` points to HDFS (You can find them on the HDFS web UI):
+
+```
+"train_file": "hdfs://<ip>:<port>/path/to/data/iris.train"
+"test_file": "hdfs://<ip>:<port>/path/to/data/iris.test"
+"pred_file": "hdfs://<ip>:<port>/path/to/data/pred"
+"output_file": "hdfs://<ip>:<port>/path/to/data/output"
+```
+
+Also uncomment this line in `script/launch.py`:
+```
+cmd += "export CLASSPATH=`hadoop classpath --glob`:$CLASSPATH; "
+```
+
+to add hadoop path. Older hadoop might not have `hadoop classpath --glob`. You need to make sure the class path is set appropriately.
+
+Then launch it as before:
+
+```
+./script/launch.py
+
+# Check the result
+hadoop fs -ls /path/to/data/
+```
+
+# Use Yarn
+
+We will launch job through Yarn and read/output to HDFS. Make sure you've built Yarn by running `gradle build` under `bosen/src/yarn` and have HDFS enabled in `bosen/defns.mk` like before.
+
+Remove the outputs from previous runs:
+
+```
+hadoop fs -rm /path/to/data/out*
+hadoop fs -rm /path/to/data/pred
+```
+
+Create run script from template
+
+```
+cp script/run_local.py.template script/run_local.py
+```
+
+In `scripts/run_local.py`, set `train_file`, `test_file`, `output_file`, `pred_file` as previously described in the Use HDFS section. Also set the `app_dir` to the absolute path, e.g., `/path/to/bosen/app/rand_forest`. Then launch it:
+
+```
+chmod +x script/launch_on_yarn.py
+
+# script/launch_on_yarn.py will call script/run_local.py
+./script/launch_on_yarn.py
+```
+
+You can monitor the job progress in Yarn's WebUI. There you can also find the application ID (e.g., `application_1431548686685_0240`). You can then get the stderr/stdout outputs:
+
+```
+yarn logs -applicationId application_1431548686685_0240
+```
+
+There you should see similar output as before. As before, you can check the results by `hadoop fs -ls /path/to/data/`.
+
 
 ## Input format
 The input data needs to be in the libsvm format or binary format.
