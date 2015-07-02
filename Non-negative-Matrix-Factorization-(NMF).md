@@ -8,7 +8,7 @@ Our NMF app uses the projected Stochastic Gradient Descent (SGD) algorithm to le
 
 # Quick Start
 
-The NMF app can be found in `apps/NMF/`. From this point on, all instructions will assume you are in `apps/NMF/`. After building the main Petuum libraries (as explained earlier in this manual), you can build the NMF app from `apps/NMF` by running
+The NMF app can be found in `bosen/apps/NMF/`. From this point on, all instructions will assume you are in `bosen/apps/NMF/`. After building Petuum (as explained earlier in this manual), you can build the NMF app from `bosen/apps/NMF` by running
 
 ```
 make
