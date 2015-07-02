@@ -1,4 +1,11 @@
-Q: What is the difference between Petuum and other Key-Value stores or Parameter Servers?
+**Q: How does Petuum differ from other Key-Value stores or Parameter Servers?**
 
-A: Petuum has two major components: a dynamic scheduler system (STRADS) for model-parallel ML algorithms, and a bounded-asynchronous key-value store (Bosen) for data-parallel ML algorithms. Petuum is designed to improve the speed and scale of ML algorithms on moderate cluster sizes (10-100 machines), while still maintaining correctness guarantees that can be verified.
+A: Petuum has two major components: a dynamic scheduler system (STRADS) for model-parallel ML algorithms, and a bounded-asynchronous key-value store (Bosen) for data-parallel ML algorithms. The Bosen key-value store supports ML-specific consistency models that guarantee correct execution, which eventually-consistent key-value stores do not.
 
+**Q: How does Petuum differ from Spark and Hadoop?**
+
+A: Petuum uses bounded-asynchronous communication and fine-grained update scheduling to speed up ML algorithms, compared to bulk-synchronous execution. These techniques do not compromise ML algorithm correctness.
+
+**Q: What kinds of clusters is Petuum targeted at?**
+
+A: Petuum is designed to improve the speed and maximum problem size ML algorithms on moderate cluster sizes (10-100 machines).
