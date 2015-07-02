@@ -2,7 +2,10 @@
 This app implements a fully-connected Deep Neural Network (DNN) for multi-class classification, on **Bosen**. The DNN consists of an input layer, arbitrary number of hidden layers and an output layer. Each layer contains a certain amount of neuron units. Each unit in the input layer corresponds to an element in the feature vector. We represent the class label using 1-of-K coding and each unit in the output layer corresponds to a class label. The number of hidden layers and the number of units in each hidden layer are configured by the users. Units between adjacent layers are fully connected. In terms of DNN learning, we use the cross entropy loss and stochastic gradient descent where the gradient is computed using backpropagation method.
 
 # Performance
-![](http://www.cs.cmu.edu/~pengtaox/petuum_results/dnn_cvg.png)
+
+DNN convergence curves on TIMIT dataset
+
+<a href="url"><img src="http://www.cs.cmu.edu/~pengtaox/petuum_results/dnn_cvg.png" align="left" height="48" width="48" ></a>
 
 # Quick start
 The DNN app can be found in `bosen/app/dnn`. From this point on, all instructions will assume you are in `bosen/app/dnn`. After building Petuum (as explained earlier in this manual), you can build the DNN app from `bosen/app/dnn` by running
