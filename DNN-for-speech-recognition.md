@@ -67,7 +67,7 @@ According to the information in `Train.para`, you can set the configuration file
 ```
 You can set `datasets/data_partition.txt` by
 ```
-/home/petuum/app/dnn_speech/Train 1031950
+/home/user/bosen/app/dnn_speech/Train 1031950
 ```
 and `datasets/para_imnet.txt` by
 ```
@@ -137,10 +137,10 @@ We assume users have partitioned the data into M pieces, where M is the total nu
 
 For example, 
 ```
-/home/petuum/app/dnn_speech/Train 1031950
+/home/user/bosen/app/dnn_speech/Train 1031950
 ```
 
-means there are 1031950 training examples, the class label file is `/home/petuum/app/dnn_speech/Train.label` and the feature file is `/home/petuum/app/dnn_speech/Train.fea`.
+means there are 1031950 training examples, the class label file is `/home/user/bosen/app/dnn_speech/Train.label` and the feature file is `/home/user/bosen/app/dnn_speech/Train.fea`.
 
 The format of `<data_file>.fea` is:
 ```
