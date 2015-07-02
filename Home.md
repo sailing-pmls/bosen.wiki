@@ -71,7 +71,9 @@ The update function takes the data and model parameters as input, and outputs a 
   * STRADS performs fine-grained scheduling of ML update operations, prioritizing computation on the parts of the ML program that need it most, while avoiding dependent parallel operations that could hurt performance
 * Programming interfaces for C++ and Java
 * YARN and HDFS support, allowing execution on Hadoop clusters
-* Comes with a library of ML algorithms: from contemporary ones like discriminative topic models, deep learning, distance metric learning and sparse coding, to classic ones like logistic regression, k-means, and random forest
+* Comes with a library of 10+ ML algorithms
+  * Newer algorithms such as discriminative topic models, deep learning, distance metric learning and sparse coding
+  * Classic algorithms such as logistic regression, k-means, and random forest
 
 ## Ready-to-run ML applications
 
