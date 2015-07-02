@@ -68,7 +68,7 @@ Training a Neural Network involves several configuration files. Some examples ha
 
 * Solver configuration file: `./examples/cifar10/cifar10_quick_solver.prototxt`
   - This specifies the optimization configuration for model training, including the GPU/CPU modes, solver type, and learning rate, etc. The grammer is exactly the same with original Caffe, and please refer to [Caffe Solver Tutorial](http://caffe.berkeleyvision.org/tutorial/solver.html) for the details.
-  - **Note: GPU mode is the default - if you are using CPU mode, you will need to change `solver mode: GPU` to `solver mode: CPU`
+  - **Note: GPU mode is the default - if you are using CPU mode, you will need to change `solver mode: GPU` to `solver mode: CPU`**
   - Again, make sure to use absolute paths when specifying the paths of `net`, `snapshot_prefix`. (Replace `CAFFE_ROOT` according to your setting.) 
 
 * Execution script: `./examples/cifar10/run_local.py`
