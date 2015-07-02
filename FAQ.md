@@ -18,4 +18,4 @@ The Bosen key-value store supports tunable ML-specific consistency models that g
 
 **Q: What kind of clusters is Petuum targeted at?**
 
-A: Petuum is designed to improve the speed and maximum problem size of ML algorithms, on moderate cluster sizes (1-100 machines). Petuum can also be run on desktops or laptops.
+A: Petuum is designed to improve the speed and maximum problem size of ML algorithms, on moderate cluster or cloud compute sizes (1-100 machines). Petuum can also be run on desktops or laptops.
