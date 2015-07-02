@@ -64,7 +64,7 @@ The update function takes the data and model parameters as input, and outputs a 
 
 ## Key Petuum features
 
-* Runs on compute clusters with up to 100s of machines
+* Runs on compute clusters and cloud compute, supporting up to 100s of machines
 * **Bosen**, a bounded-asynchronous distributed key-value store for data-parallel ML programming
   * Bosen uses the Stale Synchronous Parallel consistency model, which allows asynchronous-like performance that beats MapReduce, yet does not sacrifice ML algorithm correctness
 * **STRADS**, a dynamic scheduler for model-parallel ML programming
