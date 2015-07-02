@@ -15,7 +15,7 @@ To install Bosen and STRADS, please continue reading this manual. If you have a 
 
 1. [[Installing Petuum|Installation]]
   1. [[Configuration and Machine Files for Petuum Apps|Configuration-Files-for-Petuum-Apps]]
-  1. [[Running on Hadoop clusters with YARN/HDFS|Running-on-YARN-HDFS]] (Coming soon)
+  1. [[Running on Hadoop clusters with YARN/HDFS|Running-on-YARN-HDFS]]
 1. ML Applications
   1. Topic Models
     1. [[Latent Dirichlet Allocation (topic modeling)|Latent-Dirichlet-Allocation]]
@@ -29,14 +29,14 @@ To install Bosen and STRADS, please continue reading this manual. If you have a 
     1. [[Non-negative Matrix Factorization (NMF)|Non-negative-Matrix-Factorization-(NMF)]]
     1. [[Sparse Coding|Sparse-Coding]]
   1. Regression
-    1. [[Lasso Regression|Logistic-regression-Lasso-SVM]] (Coming soon)
+    1. [[Lasso Regression|Logistic-regression-Lasso-SVM]]
   1. Metric Learning
     1. [[Distance Metric Learning|Distance-Metric-Learning]]
   1. Clustering
     1. [[K-means Clustering|Kmeans-Clustering]]
   1. Classification
     1. [[Random Forest|Random-Forest]]
-    1. [[Logistic Regression|Logistic-regression-Lasso-SVM]] (Coming soon)
+    1. [[Logistic Regression|Logistic-regression-Lasso-SVM]]
     1. [[SVM|Logistic-regression-Lasso-SVM]] (Coming soon)
     1. [[Multi-class Logistic Regression|Multi-class-Logistic-Regression]]
     
