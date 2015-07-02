@@ -4,11 +4,11 @@ This app implements a fully-connected Deep Neural Network (DNN) for multi-class 
 # Performance
 DNN speedup
 
-[[ http://www.cs.cmu.edu/~pengtaox/petuum_results/dnn_speedup.png | height = 100px ]]
+[[ http://www.cs.cmu.edu/~pengtaox/petuum_results/dnn_speedup.png | height = 300px ]]
 
 DNN convergence curves
 
-[[ http://www.cs.cmu.edu/~pengtaox/petuum_results/dnn_cvg.png | height = 100px ]]
+[[ http://www.cs.cmu.edu/~pengtaox/petuum_results/dnn_cvg.png | height = 300px ]]
 
 # Quick start
 The DNN app can be found in `bosen/app/dnn`. From this point on, all instructions will assume you are in `bosen/app/dnn`. After building Petuum (as explained earlier in this manual), you can build the DNN app from `bosen/app/dnn` by running
