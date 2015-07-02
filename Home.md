@@ -62,6 +62,8 @@ ML programs are built around update functions that are iterated repeatedly until
 
 The update function takes the data and model parameters as input, and outputs a change to the model parameters. **Data parallelism** divides the data among different workers, whereas **model parallelism** divides the parameters among different workers. Both styles of parallelism can be found in modern ML algorithms: for example, Sparse Coding via Stochastic Gradient Descent is a data-parallel algorithm, while Lasso regression via Coordinate Descent is a model-parallel algorithm. The Petuum Bosen and STRADS systems are built to enable data-parallel and model-parallel styles, respectively.
 
+## Key Petuum features
+
 ## Ready-to-run ML applications
 
 In addition to distributed ML programming tools, Petuum comes with distributed ML algorithms that not only serve to demo Petuum’s capabilities, but can also be used at massive scale for real Big Data analytics. All programs are implemented on top of the Petuum framework for speed and scalability. For a full list of applications, see the table of contents at the top of this page.
