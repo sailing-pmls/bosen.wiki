@@ -8,7 +8,7 @@ Our Sparse Coding app uses the projected Stochastic Gradient Descent (SGD) algor
 
 # Quick Start
 
-The Sparse Coding app can be found in `bosen/apps/sparsecoding/`. From this point on, all instructions will assume you are in `bosen/apps/sparsecoding/`. After building Petuum (as explained earlier in this manual), you can build the Sparse Coding app from `bosen/apps/sparsecoding` by running
+The Sparse Coding app can be found in `bosen/app/sparsecoding/`. From this point on, all instructions will assume you are in `bosen/app/sparsecoding/`. After building Petuum (as explained earlier in this manual), you can build the Sparse Coding app from `bosen/app/sparsecoding` by running
 
 ```
 make
@@ -106,7 +106,7 @@ There are many parameters involved for running Sparse Coding. We provide default
     * `cache_dirname="N/A"`: Required if `load_cache` is set to 1. See `load_cache`.
     
 - Output files
-    * `output_dirname`: Directory where the results will be put into. The `output_dirname` is path relative to `apps/sparsecoding`. Change `output_path` directly if you want to use absolute path.
+    * `output_dirname`: Directory where the results will be put into. The `output_dirname` is path relative to `bosen/app/sparsecoding`. Change `output_path` directly if you want to use absolute path.
 
 - Objective function parameters
     * `m`: Dimension of input data. It is also the number of columns (for text format input file) in input data.
