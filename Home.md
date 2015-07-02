@@ -64,8 +64,10 @@ The update function takes the data and model parameters as input, and outputs a 
 
 ## Key Petuum features
 
-* Bounded-asynchronous key-value store for data-parallel ML programming (Bosen)
-* Dynamic scheduler for model-parallel ML programming (STRADS)
+* Bosen, a bounded-asynchronous distributed key-value store for data-parallel ML programming
+* Bosen uses the Stale Synchronous Parallel consistency model, which allows asynchronous-like performance without sacrificing correctness
+* STRADS, a dynamic scheduler for model-parallel ML programming
+* STRADS performs fine-grained scheduling of ML update operations, prioritizing computation on the parts of the ML program that need it most, while avoiding dependent parallel operations that could hurt performance
 * Programming interfaces for C++ and Java
 * YARN and HDFS support, allowing execution on Hadoop clusters
 
