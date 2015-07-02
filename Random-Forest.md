@@ -12,7 +12,7 @@ make -j2
 
 This will put the rand_forest binaries in the subdirectory `bin`.
 
-We now turn to the run scripts. A template is provided for you:
+We now turn to the run script. A template is provided for you:
 
 ```
 cp script/launch.py.template script/launch.py
@@ -106,7 +106,7 @@ Create run script from template
 cp script/run_local.py.template script/run_local.py
 ```
 
-In `scripts/run_local.py`, set `train_file`, `test_file`, `output_file`, `pred_file` as previously described in the Use HDFS section. Also set the `app_dir` to the absolute path, e.g., `/path/to/bosen/app/rand_forest`. Then launch it:
+In `script/run_local.py`, set `train_file`, `test_file`, `output_file`, `pred_file` as previously described in the Use HDFS section. Also set the `app_dir` to the absolute path, e.g., `/path/to/bosen/app/rand_forest`. Then launch it:
 
 ```
 chmod +x script/launch_on_yarn.py
@@ -139,7 +139,7 @@ The ip addresses and ports of all the machines used should be included in the ho
 See this [[page|Configuration-Files-for-Petuum-Apps]] for more details.
 
 ## Common parameters
-All of the parameters required for running the application can be seen and changed in the sample script `run_rf.sh`.
+All of the parameters required for running the application can be seen and changed in the sample script `script/launch.py.template`.
 
 Here are several important parameters that should be paid attention to.
 
@@ -156,19 +156,6 @@ Here are several important parameters that should be paid attention to.
 - **save_trees && output_file**: If save_trees is true, trained trees will be saved in output_file.
 - **load_trees && input_file**: If load_trees is set as true, training part will be ignored and the app only performs test on trees loaded from input_file.
 
-## Run Random Forest on a sample dataset
-A sample script `run_rf.sh` to run the app with various parameters is provided under `scripts/` directory. This script contains the various parameters that ought to be specified for running the application.
-
-We also provide a small sample dataset [Iris] under `datasets/` directory and a hostfile `scripts/localserver` to run the algorithm locally.
-
-After the application is built, simply execute `sh scripts/run_rf.sh` to run the application. 
-
-After each client finishes building the trees, it will show the train and test error on this client. After all the clients finish their job, you can see the message *"Rand Forest finished and shut down!"*. 
-
-    # Run on the sample dataset
-    cd rand_forest/
-    sh scripts/run_rf.sh
-
 ## Save prediction to file
 The app allows users to save prediction on test set into file for future use.
 
@@ -182,7 +169,7 @@ Remember to move important output to somewhere safe since the output directory w
 
 The app provides the user with methods to do the training and testing separately.
 
-To save trained model, set `save_trees` as true and set `output_file`. If using provided script *run_rf.sh*, setting `output_filename` will be enough, and output file will also be under directory `output/rf.dataset.Sa.Tb.Mx.Ty` (see details in the former section). 
+To save trained model, set `save_trees` as true and set `output_file`.
 
 Note that each client will generate one output file with postfix `.partn` where `n` is the client id. Each file will only contain trees trained by that client. So if the machines have a shared file system, you can find all output files in the output path. But if your machines do not have a shared file system, you have to collect them manually from all your clients and combine them to generate a final output file.
 
@@ -212,10 +199,10 @@ To run on any other datasets, simply change the corresponding parameters in `run
 
 If the data files are under `datasets/` directory, changing `train_file` and `test_file` will be enough. Otherwise, change `train_file_path` and `test_file_path` instead.
 
-When the app is running using multiple machines, if it needs to be killed before it ends, run `scripts/kill_rand_forest.sh` with the path of hostfile as input.
+When the app is running using multiple machines, if it needs to be killed before it ends, run `script/kill.py` with the path of hostfile as input.
 
     # Kill the app
-    python scripts/kill.py <hostfile>
+    python script/kill.py <hostfile>
     
     
 [Random Forest]: http://www.stat.berkeley.edu/~breiman/RandomForests/cc_home.htm
