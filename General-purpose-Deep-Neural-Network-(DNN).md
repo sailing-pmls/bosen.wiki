@@ -2,7 +2,7 @@
 This app implements a fully-connected Deep Neural Network (DNN) for multi-class classification, on **Bosen**. The DNN consists of an input layer, arbitrary number of hidden layers and an output layer. Each layer contains a certain amount of neuron units. Each unit in the input layer corresponds to an element in the feature vector. We represent the class label using 1-of-K coding and each unit in the output layer corresponds to a class label. The number of hidden layers and the number of units in each hidden layer are configured by the users. Units between adjacent layers are fully connected. In terms of DNN learning, we use the cross entropy loss and stochastic gradient descent where the gradient is computed using backpropagation method.
 
 # Quick start
-The DNN app can be found in `bosen/apps/dnn`. From this point on, all instructions will assume you are in `bosen/apps/dnn`. After building Petuum (as explained earlier in this manual), you can build the DNN app from `bosen/apps/dnn` by running
+The DNN app can be found in `bosen/app/dnn`. From this point on, all instructions will assume you are in `bosen/app/dnn`. After building Petuum (as explained earlier in this manual), you can build the DNN app from `bosen/app/dnn` by running
 ```
 make
 ```
@@ -16,7 +16,7 @@ Change `app_dir` in `script/run_local.py`; see example below. You need to provid
 ```
 app_dir = "/home/user/bosen/app/dnn"
 ```
-then you can test that the app works on the local machine (with 4 worker threads). From the `apps/dml` directory, run:
+then you can test that the app works on the local machine (with 4 worker threads). From the `bosen/app/dml` directory, run:
 ```
 ./script/launch.py
 ```
@@ -77,9 +77,9 @@ scripts/gen_data.sh 10000 360 2001 3 datasets
 ```
 It will generate a dataset where the number of training examples is 10000, feature dimension is 360 and number of classes are 2001. Moreover, it will partition the dataset into 3 pieces and save the generated files to `datasets/`: 0_data.txt, 1_data.txt, 2_data.txt and a data_ptt_file.txt file which will have three lines. Example:
 ```
-/home/user/bosen/apps/dnn/datasets/0_data.txt    3333
-/home/user/bosen/apps/dnn/datasets/1_data.txt    3333
-/home/user/bosen/apps/dnn/datasets/2_data.txt    3334
+/home/user/bosen/app/dnn/datasets/0_data.txt    3333
+/home/user/bosen/app/dnn/datasets/1_data.txt    3333
+/home/user/bosen/app/dnn/datasets/2_data.txt    3334
 ```
 Each line corresponds to one data partition and contains the data file of this partition and number of data points in this partition. Note that the path of data file must be an absolute path.
 
