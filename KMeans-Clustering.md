@@ -8,10 +8,97 @@ The app can be found at `bosen/app/kmeans`. From this point on, all instructions
 make -j2
 ```
 
-Run 
+Then
+
+```
+# Create run script from template
+cp script/launch.py.template script/launch.py
+
+chmod +x script/launch.py
+./script/launch.py
+```
+
+The last command runs kmeans using the provided sample dataset `dataset/sample.txt` and output the found centers in `output/out.centers` and the cluster assignments in `output/out.assignmentX.txt` where `X` is the worker ID (each worker outputs cluster assignments in its partition).
+
+# Use HDFS
+
+Kmeans supports HDFS read and output. You need to build Bosen with `HAS_HDFS = -DHAS_HADOOP` in `bosen/defns.mk`. See the Hadoop setup page for more detail.
+
+Rebuild the binary if you rebuilt the library with Hadoop enabled (under `bosen/app/kmeans`):
+
+```
+make clean all
+```
+
+Let's copy the demo data to HDFS, where `/path/to/data/` should be replaced:
+
+```
+hadoop fs -mkdir -p /path/to/data/
+hadoop fs -put dataset/sample.txt /path/to/data/
+
+# quickly verify
+hadoop fs -ls /path/to/data/
+```
+
+Change a few paths in `script/launch.py`, where `<ip>:<port>` points to HDFS (You can find them on the HDFS web UI):
+
+```
+"train_file": "hdfs://<ip>:<port>/path/to/data/sample.txt"
+"output_file_prefix": "hdfs://<ip>:<port>/path/to/mlr_data/out"
+```
+
+Also uncomment this line in `script/launch.py`:
+
+```
+cmd += "export CLASSPATH=`hadoop classpath --glob`:$CLASSPATH; "
+```
+
+to add hadoop path. Older hadoop might not have `hadoop classpath --glob`. You need to make sure the class path is set appropriately.
+
+Then launch it as before:
+
+```
+./script/launch.py
+
+# Check the result
+hadoop fs -ls /path/to/data/out*
+```
+
+# Use Yarn
+
+We will launch job through Yarn and read/output to HDFS. Make sure you've built Yarn by running `gradle build` under `bosen/src/yarn` and have HDFS enabled in `bosen/defns.mk` like before.
+
+Remove the outputs from previous runs:
+
+```
+hadoop fs -rm /path/to/data/out.*
+```
+
+Create run script from template
+
+```
+cp script/run_local.py.template script/run_local.py
+```
+
+In `scripts/run_local.py`, set `train_file`, `output_file_prefix` as previously described in the Use HDFS section. Also set the `app_dir` to the absolute path, e.g., `/path/to/bosen/app/kmeans`. Then launch it:
+
+```
+chmod +x script/launch_on_yarn.py
+
+# script/launch_on_yarn.py will call script/run_local.py
+./script/launch_on_yarn.py
+```
+
+You can monitor the job progress in Yarn's WebUI. There you can also find the application ID (e.g., `application_1431548686685_0240`). You can then get the stderr/stdout outputs:
+
+```
+yarn logs -applicationId application_1431548686685_0240
+```
+
+There you should see similar output as before. As before, you can check the results by `hadoop fs -cat /path/to/data/out.centers`.
 
 ## Input Format
-The input data needs to be in the libsvm format. Currently, we require all dimensions be specified (dense), so a data point would look like
+The input data needs to be in the libsvm format. A data point would look like:
 
 ```
 +1 1:0.504134425797 2:-0.259344641268 3:1.74953783689 4:2.62475223767 5:-3.12607240823 6:8.9244514355 7:5.69376634865 8:8.41921260536 9:0.0805904064359 10:4.36430063362
@@ -20,13 +107,13 @@ The input data needs to be in the libsvm format. Currently, we require all dimen
 where +1 is ignored and feature index starts at 1. We provide a script to generate synthetic dataset:
 
 ```
-cd datasets
-# Generates 100 10-dim points drawn from 3 centers
-python data_generate.py 3 10 100 libsvm
+cd dataset
+# Generates 100 10-dim points drawn from 10 centers
+python data_generate.py 10 10 100 libsvm
 ```
 
 
-2 files are generated. `datasets/synthetic.txt` contains the datapoints and `datasets/centers.txt` contains the centers for these data points.
+2 files are generated. `dataset/synthetic.txt` contains the datapoints and `dataset/centers.txt` contains the centers for these data points.
 
 
 ## Setting up machines
@@ -36,7 +123,7 @@ Put the desired machine IP addresses in the Parameter Server machine file. See t
 All of the required parameters required for running the application have been documented in the sample scripts `run_kmeans.sh`. In order to run it on local machine, a secondary script called `run_kmeans_local.sh` has also been provided.
 Important parameters:
 * host_filename = **Parameter Server machine file.** Contains a list of the ip addresses and port numbers for machines in the cluster.
-* train_file = Name of the training file present under the datasets folder. It is assumed the entire file is present on a shared file system.
+* train_file = Name of the training file present under the dataset folder. It is assumed the entire file is present on a shared file system.
 * total_num_of_training_samples = Number of data points that need to be considered.
 * num_epochs = Number of mini batch Iterations.
 * mini_batch_size = Size of the mini batch.
@@ -55,7 +142,7 @@ As of now, we are only providing support for a random initialization for centers
 A sample script to run the app with various parameters configuration is provided under scripts subdirectory of the app. This script contains the various parameters that ought to be specified for running the application.
 
 After changing directory to `apps/kmeans`, build the application by typing make. Once, the application has been built, please execute `sh scripts/run_kmeans.sh` to execute the application. 
-Once this is done, the objective value for the datasets before and after running the application are printed to the screen. 
+Once this is done, the objective value for the dataset before and after running the application are printed to the screen. 
 
 Before running on a cluster, make sure you set the Parameter Server machine file and number of threads in the scripts accordingly.
 
