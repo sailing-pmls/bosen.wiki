@@ -6,7 +6,7 @@ Our DNN consists of an input layer, arbitrary number of hidden layers and an out
 
 # Installation
 #### Petuum Deep Neural Network Application
-The DNN for Speech Recognition app can be found in `bosen/apps/dnn_speech/`. From this point on, all instructions will assume you are in `bosen/apps/dnn_speech/`. After building Petuum (as explained earlier in this manual), you can build the DNN from `bosen/apps/dnn_speech/` by running
+The DNN for Speech Recognition app can be found in `bosen/app/dnn_speech/`. From this point on, all instructions will assume you are in `bosen/app/dnn_speech/`. After building Petuum (as explained earlier in this manual), you can build the DNN from `bosen/app/dnn_speech/` by running
 
 ```
 make
@@ -16,7 +16,7 @@ This will put the DNN binary in the subdirectory `bin/`.
 
 #### Kaldi
 
-From `apps/dnn_speech/`, extract Kaldi by running:
+From `bosen/app/dnn_speech/`, extract Kaldi by running:
 ```
 tar -xvf kaldi-trunk.tar.gz
 cd kaldi-trunk/tools
