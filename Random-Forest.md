@@ -1,5 +1,5 @@
 # Random Forest
-[Random Forest] is a combination of large numbers of classification trees. We implemented Random Forest based on [C4.5] decision trees using Petuum.
+[Random Forest] performs classification using a large number of decision trees. Our Random Forest app is implemented on **Bosen**, using [C4.5].
 
 
 # Quick Start
