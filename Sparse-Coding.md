@@ -6,6 +6,8 @@ If `X` is N-by-M, then `B` will be K-by-M and `S` will be N-by-K, where N is the
 
 Our Sparse Coding app uses the projected Stochastic Gradient Descent (SGD) algorithm to learn the dictionary `B` and the coefficients `S`.
 
+
+
 # Quick Start
 
 The Sparse Coding app can be found in `bosen/app/sparsecoding/`. From this point on, all instructions will assume you are in `bosen/app/sparsecoding/`. After building Petuum (as explained earlier in this manual), you can build the Sparse Coding app from `bosen/app/sparsecoding` by running
