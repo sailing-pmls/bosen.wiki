@@ -71,11 +71,11 @@ scripts/gen_data.sh   <num_train_data> <dim_feature> <num_classes> <num_partitio
 
 The generator will generate an amount of `<num_partitions>` files storing class labels and feature vectors. The data files are automatically named as 0_data.txt, 1_data.txt, etc. The generator will also generate a file `data_ptt_file.txt` where each line stores the data file of one data partition and the number of points in this partition.
 
-For example, you can create a dataset by running the following command. It will generate a dataset where the number of training examples is 10000, feature dimension is 360 and number of classes are 2001. Moreover, it will partition the dataset into 3 pieces and save the generated files to datasets.
+For example, you can create a dataset by running the following command:
 ```
 scripts/gen_data.sh 10000 360 2001 3 datasets
 ```
-In the directory datasets, you can find three data files 0_data.txt, 1_data.txt, 2_data.txt and a data_ptt_file.txt file in which you can find three lines:
+It will generate a dataset where the number of training examples is 10000, feature dimension is 360 and number of classes are 2001. Moreover, it will partition the dataset into 3 pieces and save the generated files to `datasets/`: 0_data.txt, 1_data.txt, 2_data.txt and a data_ptt_file.txt file which will have three lines. Example:
 ```
 /home/user/bosen/apps/dnn/datasets/0_data.txt    3333
 /home/user/bosen/apps/dnn/datasets/1_data.txt    3333
@@ -158,20 +158,20 @@ The DNN app runs in the background, and outputs its progress to stdout. If you n
 
 Put datasets to HDFS
 ```
-hadoop fs -mkdir -p /user/pengtaox/dataset/dnn
-hadoop fs -put datasets /user/pengtaox/dataset/dnn
+hadoop fs -mkdir -p /user/bosen/dataset/dnn
+hadoop fs -put datasets /user/bosen/dataset/dnn
 ```
 
 Change the corresponding file paths in `script/run_local.py` to the right HDFS path. Comment out the local path.
 ```
 # , "parafile": join(app_dir, "datasets/para_imnet.txt")
-, "parafile": "hdfs://cogito.local:8020/user/pengtaox/dataset/dnn/datasets/para_imnet.txt"
+, "parafile": "hdfs://hdfs-domain/user/bosen/dataset/dnn/datasets/para_imnet.txt"
 # , "data_ptt_file": join(app_dir, "datasets/data_ptt_file.txt")
-, "data_ptt_file": "hdfs://cogito.local:8020/user/pengtaox/dataset/dnn/datasets/data_ptt_file.txt"
+, "data_ptt_file": "hdfs://hdfs-domain/user/bosen/dataset/dnn/datasets/data_ptt_file.txt"
 # , "model_weight_file": join(app_dir, "datasets/weights.txt")
-, "model_weight_file": "hdfs://cogito.local:8020/user/pengtaox/dataset/dnn/datasets/weights.txt"
+, "model_weight_file": "hdfs://hdfs-domain/user/bosen/dataset/dnn/datasets/weights.txt"
 # , "model_bias_file": join(app_dir, "datasets/biases.txt")
-, "model_bias_file": "hdfs://cogito.local:8020/user/pengtaox/dataset/dnn/datasets/biases.txt"
+, "model_bias_file": "hdfs://hdfs-domain/user/bosen/dataset/dnn/datasets/biases.txt"
 ```
 Launch it over ssh
 ```
@@ -180,7 +180,7 @@ Launch it over ssh
 
 Check the output
 ```
-hadoop fs -cat /user/pengtaox/dataset/dnn/datasets/biases.txt
+hadoop fs -cat /user/bosen/dataset/dnn/datasets/biases.txt
 ```
 
 Similar configurations apply to DNN prediction.
