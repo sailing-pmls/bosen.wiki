@@ -44,7 +44,7 @@ Change a few paths in `script/launch.py`, where `<ip>:<port>` points to HDFS (Yo
 
 ```
 "train_file": "hdfs://<ip>:<port>/path/to/data/sample.txt"
-"output_file_prefix": "hdfs://<ip>:<port>/path/to/mlr_data/out"
+"output_file_prefix": "hdfs://<ip>:<port>/path/to/data/out"
 ```
 
 Also uncomment this line in `script/launch.py`:
