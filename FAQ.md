@@ -1,6 +1,8 @@
 **Q: How does Petuum differ from Spark and Hadoop?**
 
-A: Petuum uses bounded-asynchronous communication and fine-grained update scheduling to speed up ML algorithms over bulk-synchronous execution. These techniques do not compromise ML algorithm correctness.
+A: Petuum uses bounded-asynchronous communication and fine-grained update scheduling to speed up ML algorithms over bulk-synchronous execution.
+
+These techniques take advantage of ML-specific properties such as error tolerance and dependency structures, in order to speed up ML algorithms without compromising their correctness of execution.
 
 **Q: How does Petuum differ from other Key-Value stores or Parameter Servers?**
 
