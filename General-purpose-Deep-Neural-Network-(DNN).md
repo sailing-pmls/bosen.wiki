@@ -6,11 +6,13 @@ DNN speedup
 
 <a href="url"><img src="http://www.cs.cmu.edu/~pengtaox/petuum_results/dnn_speedup.png" align="left" height="200" width="200" ></a>
 
+<br>
 
 DNN convergence curves
 
 <a href="url"><img src="http://www.cs.cmu.edu/~pengtaox/petuum_results/dnn_cvg.png" align="left" height="200" width="200" ></a>
 
+<br>
 
 # Quick start
 The DNN app can be found in `bosen/app/dnn`. From this point on, all instructions will assume you are in `bosen/app/dnn`. After building Petuum (as explained earlier in this manual), you can build the DNN app from `bosen/app/dnn` by running
