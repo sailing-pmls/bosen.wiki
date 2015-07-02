@@ -1,3 +1,7 @@
+**Q: What does "Petuum" mean?
+
+A: Petuum comes from "perpetuum mobile," which is a musical style characterized by a continuous steady stream of notes. Paganini's Moto Perpetuo is an excellent example. It is our goal to build a system that runs efficiently and reliably -- in perpetual motion.
+
 **Q: How does Petuum differ from Spark and Hadoop?**
 
 A: Petuum uses bounded-asynchronous communication and fine-grained update scheduling to speed up ML algorithms, over bulk-synchronous execution (used in Spark and Hadoop).
