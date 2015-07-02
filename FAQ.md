@@ -4,7 +4,7 @@ A: Petuum uses bounded-asynchronous communication and fine-grained update schedu
 
 These techniques take advantage of ML-specific properties such as error tolerance and dependency structures, in order to speed up ML algorithms while still maintaining correct execution guarantees.
 
-Petuum is specifically designed for ML, and is not intended for all types of Big Data algorithms.
+Petuum is specifically designed for algorithms used in ML, such as optimization algorithms and sampling algorithms. It is not intended as a general platform for all types of Big Data algorithms.
 
 **Q: How does Petuum differ from other Key-Value stores or Parameter Servers?**
 
