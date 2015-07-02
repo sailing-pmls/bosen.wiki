@@ -27,7 +27,7 @@ Change `app_dir` in `script/run_local.py`; see example below. You need to provid
 ```
 app_dir = "/home/user/bosen/app/dml"
 ```
-Using the MNIST dataset, you can test that the app works on the local machine (with 4 worker threads). From the `apps/dml/` directory, run:
+Using the MNIST dataset, you can test that the app works on the local machine (with 4 worker threads). From the `app/dml/` directory, run:
 
 ```
 ./script/launch.py
