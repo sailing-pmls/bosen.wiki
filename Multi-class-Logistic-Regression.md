@@ -52,7 +52,7 @@ The numbers will be slightly different as it's executed indeterministically with
 
 MLR supports HDFS read and output. You need to build Bosen with `HAS_HDFS = -DHAS_HADOOP` in `bosen/defns.mk`. See the Hadoop setup page for more detail.
 
-Rebuild the binary if you rebuilt the library with Hadoop enabled (under `bosen/app/mlr`:
+Rebuild the binary if you rebuilt the library with Hadoop enabled (under `bosen/app/mlr`):
 
 ```
 make clean all
