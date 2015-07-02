@@ -1,12 +1,12 @@
 # Distance Metric Learning
 
-In this app, we implemented Distance Metric Learning (DML) proposed in [1]. DML takes data pairs labeled either as similar or dissimilar to learn a Mahalanobis distance matrix such that similar data pairs will have small distances while dissimilar pairs are separated apart. 
+This app implements Distance Metric Learning (DML) as proposed in [1], on **Bosen**. DML takes data pairs labeled either as similar or dissimilar to learn a Mahalanobis distance matrix such that similar data pairs will have small distances while dissimilar pairs are separated apart. 
 
 [1] Eric P. Xing, Michael I. Jordan, Stuart Russell, and Andrew Y. Ng. "Distance metric learning with application to clustering with side-information." In Advances in neural information processing systems, pp. 505-512. 2002.
 
 # Quick start
 
-The DML app can be found in `apps/dml/`. **From this point on, all instructions will assume you are in `apps/dml/`.** After building the main Petuum libraries (as explained earlier in this manual), you can build the DML app from `apps/dml` by running
+The DML app can be found in `bosen/apps/dml/`. **From this point on, all instructions will assume you are in `bosen/apps/dml/`.** After building Petuum (as explained earlier in this manual), you can build the DML app from `bosen/apps/dml` by running
 
 ```
 make
