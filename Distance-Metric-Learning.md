@@ -6,7 +6,7 @@ This app implements Distance Metric Learning (DML) as proposed in [1], on **Bose
 
 # Quick start
 
-The DML app can be found in `bosen/apps/dml/`. **From this point on, all instructions will assume you are in `bosen/apps/dml/`.** After building Petuum (as explained earlier in this manual), you can build the DML app from `bosen/apps/dml` by running
+The DML app can be found in `bosen/app/dml/`. **From this point on, all instructions will assume you are in `bosen/app/dml/`.** After building Petuum (as explained earlier in this manual), you can build the DML app from `bosen/app/dml` by running
 
 ```
 make
