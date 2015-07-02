@@ -1,5 +1,5 @@
 # Random Forest
-A [Random Forest] is a classification algorithm that uses a large number of decision trees. Our Random Forest app is implemented on **Bosen**, using [C4.5].
+A [Random Forest] is a classification algorithm that uses a large number of decision trees. Our Random Forest app is implemented on **Bosen**, using [C4.5] to learn the trees.
 
 
 # Quick Start
