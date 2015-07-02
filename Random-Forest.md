@@ -215,7 +215,7 @@ If the data files are under `datasets/` directory, changing `train_file` and `te
 When the app is running using multiple machines, if it needs to be killed before it ends, run `scripts/kill_rand_forest.sh` with the path of hostfile as input.
 
     # Kill the app
-    sh scripts/kill_rand_forest.sh <hostfile>
+    sh scripts/kill.py <hostfile>
     
     
 [Random Forest]: http://www.stat.berkeley.edu/~breiman/RandomForests/cc_home.htm
