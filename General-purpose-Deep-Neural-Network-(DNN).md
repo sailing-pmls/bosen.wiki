@@ -14,7 +14,7 @@ script/gen_data.sh 10000 360 2001 1 datasets
 ```
 Change `app_dir` in `script/run_local.py`; see example below. You need to provide the full path to the DNN directory. This will allow for correct YARN operation (if required).
 ```
-app_dir = "/home/pengtaox/petuum_yarn/petuum-yarn/app/dnn"
+app_dir = "/home/user/bosen/app/dnn"
 ```
 then you can test that the app works on the local machine (with 4 worker threads). From the `apps/dml` directory, run:
 ```
@@ -31,7 +31,7 @@ datasets/biases.txt
 Change `app_dir` in `script/predict.py`; see example below. You need to provide the full path to the DNN directory.
 
 ```
-app_dir = "/home/pengtaox/petuum_yarn/petuum-yarn/app/dnn"
+app_dir = "/home/user/bosen/app/dnn"
 ```
 
 You can now make predictions with the learned model using
@@ -77,9 +77,9 @@ scripts/gen_data.sh 10000 360 2001 3 datasets
 ```
 In the directory datasets, you can find three data files 0_data.txt, 1_data.txt, 2_data.txt and a data_ptt_file.txt file in which you can find three lines:
 ```
-/home/petuum/apps/dnn/datasets/0_data.txt    3333
-/home/petuum/apps/dnn/datasets/1_data.txt    3333
-/home/petuum/apps/dnn/datasets/2_data.txt    3334
+/home/user/bosen/apps/dnn/datasets/0_data.txt    3333
+/home/user/bosen/apps/dnn/datasets/1_data.txt    3333
+/home/user/bosen/apps/dnn/datasets/2_data.txt    3334
 ```
 Each line corresponds to one data partition and contains the data file of this partition and number of data points in this partition. Note that the path of data file must be an absolute path.
 
