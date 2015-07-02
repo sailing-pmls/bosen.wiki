@@ -68,7 +68,7 @@ hadoop fs -put datasets/covtype.scale.t* /path/to/mlr_data/
 hadoop fs -ls /path/to/mlr_data/
 ```
 
-Change a few paths in `script/launch.py`, where <ip>:<port> points to HDFS (You can find them on the HDFS web UI):
+Change a few paths in `script/launch.py`, where `<ip>:<port>` points to HDFS (You can find them on the HDFS web UI):
 
 ```
 "train_file": "hdfs://<ip>:<port>/path/to/mlr_data/covtype.scale.train.small"
