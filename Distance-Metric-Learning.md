@@ -4,6 +4,16 @@ This app implements Distance Metric Learning (DML) as proposed in [1], on **Bose
 
 [1] Eric P. Xing, Michael I. Jordan, Stuart Russell, and Andrew Y. Ng. "Distance metric learning with application to clustering with side-information." In Advances in neural information processing systems, pp. 505-512. 2002.
 
+# Performance
+
+DML speedup
+
+[[ http://www.cs.cmu.edu/~pengtaox/petuum_results/dml_speedup.png | height = 200px ]]
+
+DML convergence curves
+
+[[ http://www.cs.cmu.edu/~pengtaox/petuum_results/dml_cvg.png | height = 200px ]]
+
 # Quick start
 
 The DML app can be found in `bosen/app/dml/`. **From this point on, all instructions will assume you are in `bosen/app/dml/`.** After building Petuum (as explained earlier in this manual), you can build the DML app from `bosen/app/dml` by running
