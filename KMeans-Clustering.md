@@ -1,5 +1,5 @@
 # K-Means Clustering
-K-means is a clustering algorithm, which identifies cluster centers based on Euclidean distances. Our K-Means apps on **Bosen** implements the Mini-Batch K-means algorithm [1].
+K-means is a clustering algorithm, which identifies cluster centers based on Euclidean distances. Our K-Means app on **Bosen** uses the Mini-Batch K-means algorithm [1].
 
 # Quick Start
 The app can be found at `bosen/app/kmeans`. From this point on, all instructions will assume you are at `bosen/app/kmeans`. After building the main Petuum libraries, you can build kmeans:
@@ -141,7 +141,7 @@ As of now, we are only providing support for a random initialization for centers
 ## Running the KMeans application
 A sample script to run the app with various parameters configuration is provided under scripts subdirectory of the app. This script contains the various parameters that ought to be specified for running the application.
 
-After changing directory to `apps/kmeans`, build the application by typing make. Once, the application has been built, please execute `sh scripts/run_kmeans.sh` to execute the application. 
+After changing directory to `bosen/app/kmeans`, build the application by typing make. Once, the application has been built, please execute `sh scripts/run_kmeans.sh` to execute the application. 
 Once this is done, the objective value for the dataset before and after running the application are printed to the screen. 
 
 Before running on a cluster, make sure you set the Parameter Server machine file and number of threads in the scripts accordingly.
