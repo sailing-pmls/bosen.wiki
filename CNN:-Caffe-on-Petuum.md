@@ -149,8 +149,15 @@ The system enables SVB for synchronization of fully-connected layers (by setting
 
 # Performance
 We will frequently update this section for the latest performance we achieved.
-## Throughput
 
+## AlexNet
+
+* **Objective**: We train the AlexNet (TODO: a link).
+
+* **Environment**: The throughput is measured on distributed GPU clusters, every node of which is equipped with one K20 GPU card, 40 Gigabit Ethernet (GbE). Training data are partitioned and save on local HDD of every node. 
+
+* **Setting**: The detailed settings can be found at (prototxt link and python script link).
+### Throughput
 
 Throughput (images/second) | 1 Node | 2 Nodes | 8 Nodes 
 -------------------------------------|--------|---------|--------
@@ -159,11 +166,7 @@ staleness = 0 (w/o svb) | 129 | 239  | 835
 staleness >= 1 (w/ svb) | 159 | 329 | 1177 
 staleness >= 1 (w/o svb) | 151 | 281  | 1096 
 
-* **Objective**: We train the AlexNet (TODO: a link).
+### Optimization Curve
 
-* **Environment**: The throughput is measured on distributed GPU clusters, every node of which is equipped with one K20 GPU card, 40 Gigabit Ethernet (GbE). Training data are partitioned and save on local HDD of every node. 
 
-* **Setting**: The detailed settings can be found at (prototxt link and python script link).
-
-## Optimization Curve
-### AlexNet
+## GoogleNet
