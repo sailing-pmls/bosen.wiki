@@ -10,9 +10,7 @@ On a dataset with 1M data instances; 22K feature dimension; 22M parameters, the 
 
 [[ http://www.cs.cmu.edu/~pengtaox/petuum_results/dml_cvg.png | height = 200px ]]
 
-Scalability is roughly linear at this level:
-
-[[ http://www.cs.cmu.edu/~pengtaox/petuum_results/dml_speedup.png | height = 200px ]]
+Going from 1 to 4 machines results in a speedup of roughly 3.75x.
 
 # Quick start
 
