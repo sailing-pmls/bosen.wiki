@@ -8,7 +8,9 @@ Our Sparse Coding app uses the projected Stochastic Gradient Descent (SGD) algor
 
 ### Performance
 
-In our tests, the Bosen Sparse Coding app can learn a dictionary matrix with 1 billion entries, using 128 CPU cores (8 machines), within 12.5 hours.
+8 machines, each with 16 cores; 1M data instances; 22K feature dimension; 1B parameters.
+
+Runtime: 12.5 hours.
 
 
 # Quick Start
