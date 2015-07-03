@@ -169,8 +169,8 @@ staleness >= 1 (w/o svb) | 151 | 281  | 1096
 
 ### Optimization Curve
 
-## AlexNet (Single Machine Multi-GPU Training)
+<!--- ## AlexNet (Single Machine Multi-GPU Training) -->
 
-## GoogleNet (Distributed GPU Training)
+<!--- ## GoogleNet (Distributed GPU Training) -->
 
-## GoogleNet (Single Machine Multi-GPU Training)
+<!--- ## GoogleNet (Single Machine Multi-GPU Training) -->
