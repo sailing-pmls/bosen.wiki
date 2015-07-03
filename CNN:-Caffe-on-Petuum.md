@@ -169,7 +169,7 @@ staleness >= 1 (w/o svb) | 151 | 281  | 1096
 
 ### Convergence
 
-Training AlexNet takes less than 24 hours to converge on a 8 nodes cluster. More detailed Optimization curve will be posted later.
+Training AlexNet takes less than 24 hours to converge on a 8 nodes cluster (compared to 5 - 7 days on the single machine caffe). More detailed optimization curve will be posted later.
 
 <!--- ## AlexNet (Single Machine Multi-GPU Training) -->
 
