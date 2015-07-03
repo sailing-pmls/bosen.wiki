@@ -4,6 +4,10 @@ Maximum entropy discrimination latent Dirichlet allocation (MedLDA, [JMLR'12 pap
 
 MedLDA is built on top of the **STRADS** scheduler system, but uses a data-parallel style (unlike typical STRADS apps, which are model-parallel). A similar (but much more complicated) implementation can be found [here](http://bigml.cs.tsinghua.edu.cn/~jun/gibbs-medlda.shtml).
 
+### Performance
+
+Using 20 machines (12 cores each), the STRADS MedLDA app can solve for 1.1 million documents, 20 labels, 1000 topics in 5000 seconds.
+
 # Installation
 The application can be found at `strads/apps/medlda_release/`. All subsequent operations are done under this directory:
 
