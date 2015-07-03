@@ -6,6 +6,8 @@ This app implements Distance Metric Learning (DML) as proposed in [1], on **Bose
 
 ### Performance
 
+4 machines, each with 64 cores; 1M data instances; 22K feature dimension; 22M parameters.
+
 DML speedup
 
 [[ http://www.cs.cmu.edu/~pengtaox/petuum_results/dml_speedup.png | height = 200px ]]
