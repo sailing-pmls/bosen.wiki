@@ -8,10 +8,7 @@ Our Sparse Coding app uses the projected Stochastic Gradient Descent (SGD) algor
 
 ### Performance
 
-8 machines, each with 16 cores; 1M data instances; 22K feature dimension; 1B parameters.
-
-Runtime: 12.5 hours.
-
+On a dataset with 1M data instances; 22K feature dimension; 22M parameters, the Bosen Sparse Coding implementation converges in approximately 12.5 hours, using 8 machines (16 cores each).
 
 # Quick Start
 
