@@ -6,9 +6,9 @@ If `X` is N-by-M, then `B` will be K-by-M and `S` will be N-by-K, where N is the
 
 Our Sparse Coding app uses the projected Stochastic Gradient Descent (SGD) algorithm to learn the dictionary `B` and the coefficients `S`.
 
-# Performance
+### Performance
 
-In one application, the Sparse Coding app can lean a dictionary matrix which has one billion entries, with 128 CPU cores and within 12.5 hours.
+In our tests, the Bosen Sparse Coding app can learn a dictionary matrix with 1 billion entries, using 128 CPU cores (8 machines), within 12.5 hours.
 
 
 # Quick Start
