@@ -4,7 +4,7 @@ This app implements Distance Metric Learning (DML) as proposed in [1], on **Bose
 
 [1] Eric P. Xing, Michael I. Jordan, Stuart Russell, and Andrew Y. Ng. "Distance metric learning with application to clustering with side-information." In Advances in neural information processing systems, pp. 505-512. 2002.
 
-# Performance
+### Performance
 
 DML speedup
 
