@@ -9,7 +9,7 @@ Caffe uses a specialized version of Bosen, which you first compile using:
     make
     cd ..
 
-Next, install some prerequisites by running the following commands:
+Next, you need to install the [[Caffe prerequisites|http://caffe.berkeleyvision.org/installation.html]]. If you are using Ubuntu 14.04, we have provided a script to do so:
     
     sh scripts/setup_third_party.sh
 
