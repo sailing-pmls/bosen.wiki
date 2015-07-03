@@ -154,9 +154,10 @@ We will frequently update this section for the latest performance we achieved.
 
 * **Objective**: We train the AlexNet (TODO: a link).
 
-* **Environment**: The throughput is measured on distributed GPU clusters, every node of which is equipped with one K20 GPU card, 40 Gigabit Ethernet (GbE). Training data are partitioned and save on local HDD of every node. 
+* **Environment**: The throughput is measured on a distributed GPU cluster, every node of which is equipped with one K20 GPU card, 40 Gigabit Ethernet (GbE). Training data are partitioned and save on local HDD of every node. 
 
 * **Setting**: The detailed settings can be found at (prototxt link and python script link).
+
 ### Throughput
 
 Throughput (images/second) | 1 Node | 2 Nodes | 8 Nodes 
