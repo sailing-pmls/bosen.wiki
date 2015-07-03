@@ -7,7 +7,7 @@ On a dataset with 1M data instances; 360 feature dimension; 24M parameters, the 
 
 [[ http://www.cs.cmu.edu/~pengtaox/petuum_results/dnn_speedup.png | height = 200px ]]
 
-DNN convergence curves
+Going from 1 to 6 machines results in a speedup of roughly 
 
 [[ http://www.cs.cmu.edu/~pengtaox/petuum_results/dnn_cvg.png | height = 200px ]]
 
