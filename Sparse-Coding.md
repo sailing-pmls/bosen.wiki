@@ -187,9 +187,9 @@ hadoop fs -put sample /user/bosen/dataset/sc
 Change the corresponding file paths in `script/run_local.py` to the right HDFS path. Comment out the local path.
 ```
 # , "output_path": join(app_dir, "sample/output")
-, "output_path": "hdfs://hdfs-domain/user/bosen/dataset/nmf/sample/output"
+, "output_path": "hdfs://hdfs-domain/user/bosen/dataset/sc/sample/output"
 # , "data_file": join(app_dir, "sample/data/sample.txt")
-, "data_file": "hdfs://hdfs-domain/user/bosen/dataset/nmf/sample/data/sample.txt"
+, "data_file": "hdfs://hdfs-domain/user/bosen/dataset/sc/sample/data/sample.txt"
 ```
 Launch it over ssh
 ```
