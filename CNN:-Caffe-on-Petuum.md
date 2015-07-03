@@ -167,7 +167,9 @@ staleness = 0 (w/o svb) | 129 | 239  | 835
 staleness >= 1 (w/ svb) | 159 | 329 | 1177 
 staleness >= 1 (w/o svb) | 151 | 281  | 1096 
 
-### Optimization Curve
+### Convergence
+
+Training AlexNet takes less than 24 hours to converge on a 8 nodes cluster. More detailed Optimization curve will be posted later.
 
 <!--- ## AlexNet (Single Machine Multi-GPU Training) -->
 
