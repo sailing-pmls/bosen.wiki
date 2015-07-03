@@ -66,7 +66,7 @@ The update function takes the data and model parameters as input, and outputs a 
 
 * Runs on compute clusters and cloud compute, supporting up to 100s of machines
 * **Bosen**, a bounded-asynchronous distributed key-value store for data-parallel ML programming
-  * Bosen uses the Stale Synchronous Parallel consistency model, which allows asynchronous-like performance that beats MapReduce, yet does not sacrifice ML algorithm correctness
+  * Bosen uses the Stale Synchronous Parallel consistency model, which allows asynchronous-like performance that outperforms MapReduce and bulk synchronous execution, yet does not sacrifice ML algorithm correctness
 * **STRADS**, a dynamic scheduler for model-parallel ML programming
   * STRADS performs fine-grained scheduling of ML update operations, prioritizing computation on the parts of the ML program that need it most, while avoiding unsafe parallel operations that could hurt performance
 * Programming interfaces for C++ and Java
