@@ -152,7 +152,7 @@ We will frequently update this section for the latest performance we achieved.
 
 ## AlexNet
 
-* **Objective**: We train the AlexNet (TODO: a link).
+* **Objective**: We train the AlexNet (TODO: a link) using ILSVRC 2012 Dataset.
 
 * **Environment**: The throughput is measured on a distributed GPU cluster, every node of which is equipped with one K20 GPU card, 40 Gigabit Ethernet (GbE). Training data are partitioned and save on local HDD of every node. 
 
