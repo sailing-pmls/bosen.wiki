@@ -3,9 +3,7 @@ This app implements a fully-connected Deep Neural Network (DNN) for multi-class 
 
 ### Performance
 
-6 machines, each with 16 cores; 1M data instances; 360 feature dimension; 24M parameters.
-
-DNN speedup
+On a dataset with 1M data instances; 360 feature dimension; 24M parameters, the Bosen DNN implementation converges in approximately 15 minutes, using 6 machines (16 cores each).
 
 [[ http://www.cs.cmu.edu/~pengtaox/petuum_results/dnn_speedup.png | height = 200px ]]
 
