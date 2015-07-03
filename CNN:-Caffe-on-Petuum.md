@@ -150,13 +150,13 @@ The system enables SVB for synchronization of fully-connected layers (by setting
 # Performance
 We will frequently update this section for the latest performance we achieved.
 
-## AlexNet
+## AlexNet (Distributed GPU Training)
 
-* **Objective**: We train the AlexNet (TODO: a link) using ILSVRC 2012 Dataset.
+* **Objective**: We train the [AlexNet](http://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks) using ILSVRC 2012 Dataset.
 
-* **Environment**: The throughput is measured on a distributed GPU cluster, every node of which is equipped with one K20 GPU card, 40 Gigabit Ethernet (GbE). Training data are partitioned and save on local HDD of every node. 
+* **Environment**: The throughput is measured on a distributed GPU cluster, every node of which is equipped with one K20 GPU card and 40 Gigabit Ethernet (GbE). Training data are partitioned and saved on local HDD of each node. 
 
-* **Setting**: The detailed settings can be found at (prototxt link and python script link).
+* **Setting**: See the net [prototxt](https://github.com/sailinglab/petuum-yarn/blob/develop/app/caffe/models/bvlc_alexnet/train_val.prototxt) and [solver](https://github.com/sailinglab/petuum-yarn/blob/develop/app/caffe/models/bvlc_alexnet/solver.prototxt). The training script and PS settings are provided [here](https://github.com/sailinglab/petuum-yarn/blob/develop/app/caffe/examples/imagenet/train_imagenet.sh). 
 
 ### Throughput
 
@@ -169,5 +169,8 @@ staleness >= 1 (w/o svb) | 151 | 281  | 1096
 
 ### Optimization Curve
 
+## AlexNet (Single Machine Multi-GPU Training)
 
-## GoogleNet
+## GoogleNet (Distributed GPU Training)
+
+## GoogleNet (Single Machine Multi-GPU Training)
