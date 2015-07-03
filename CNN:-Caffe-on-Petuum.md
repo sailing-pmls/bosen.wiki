@@ -165,4 +165,5 @@ staleness >= 1 (w/ svb) | 151 | 281  | 1096
 
 * **Setting**: The detailed settings can be found at (prototxt link and python script link).
 
-## 
+## Optimization Curve
+### AlexNet
