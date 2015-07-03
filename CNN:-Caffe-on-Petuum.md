@@ -23,7 +23,7 @@ You may want to configure `Makefile.config` for your environment; see the instru
 
     make all -j 4
 
-See this [[section|#Performance]] for performance numbers.
+See this [[section|CNN:-Caffe-on-Petuum#performance]] for performance numbers.
 
 # Data Preparation
 Data can be in different format, including LevelDB/LMDB/image files etc, which is specified in the model configuration files (see below for more details). We take the CIFAR-10 dataset for example.
