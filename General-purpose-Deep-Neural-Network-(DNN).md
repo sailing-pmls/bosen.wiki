@@ -5,11 +5,9 @@ This app implements a fully-connected Deep Neural Network (DNN) for multi-class 
 
 On a dataset with 1M data instances; 360 feature dimension; 24M parameters, the Bosen DNN implementation converges in approximately 45 minutes, using 6 machines (16 cores each).
 
-[[ http://www.cs.cmu.edu/~pengtaox/petuum_results/dnn_speedup.png | height = 200px ]]
-
-Going from 1 to 6 machines results in a speedup of roughly 
-
 [[ http://www.cs.cmu.edu/~pengtaox/petuum_results/dnn_cvg.png | height = 200px ]]
+
+Going from 1 to 6 machines results in a speedup of roughly 4.1x.
 
 # Quick start
 The DNN app can be found in `bosen/app/dnn`. From this point on, all instructions will assume you are in `bosen/app/dnn`. After building Petuum (as explained earlier in this manual), you can build the DNN app from `bosen/app/dnn` by running
