@@ -6,15 +6,13 @@ This app implements Distance Metric Learning (DML) as proposed in [1], on **Bose
 
 ### Performance
 
-4 machines, each with 64 cores; 1M data instances; 22K feature dimension; 22M parameters.
-
-DML speedup
-
-[[ http://www.cs.cmu.edu/~pengtaox/petuum_results/dml_speedup.png | height = 200px ]]
-
-DML convergence curves
+On a dataset with 1M data instances; 22K feature dimension; 22M parameters, the Bosen DML implementation converges in approximately 15 minutes, using 4 machines (64 cores each).
 
 [[ http://www.cs.cmu.edu/~pengtaox/petuum_results/dml_cvg.png | height = 200px ]]
+
+Scalability is roughly linear at this level:
+
+[[ http://www.cs.cmu.edu/~pengtaox/petuum_results/dml_speedup.png | height = 200px ]]
 
 # Quick start
 
