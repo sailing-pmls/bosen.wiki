@@ -1,5 +1,3 @@
-# We are currently updating the wiki for a new release of Petuum. Please excuse any inaccuracies.
-
 # Foreword - please read
 
 Petuum is a distributed machine learning framework. It takes care of the difficult system "plumbing work", allowing you to focus on the ML. Petuum runs efficiently at scale on research clusters and cloud compute like Amazon EC2 and Google GCE.
