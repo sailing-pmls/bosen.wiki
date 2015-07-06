@@ -8,6 +8,10 @@ MF is commonly used to perform Collaborative Filtering, where `A` represents the
 
 In Petuum v1.0, our MF app uses a model-parallel coordinate descent scheme, written on the STRADS scheduler. If you would like to use the older Parameter Server-based Petuum MF app, you may obtain it from the [[Petuum v0.93 release|https://github.com/petuum/public/tree/release_0.93]].
 
+### Performance 
+
+The STRADS MF app finishes training on the Netflix dataset (480k by 20k matrix) with rank=40 in 2 minutes, using 25 machines (16 cores each).
+
 # Quick start
 
 Petuum MF uses the STRADS scheduler, and can be found in `src/strads/apps/cdmf_release/`. **From this point on, all instructions will assume you are in `src/strads/apps/cdmf_release/`.** After building the main Petuum libraries (as explained under Installation), you may build the MF app from `src/strads/apps/cdmf_release/` by running
@@ -99,6 +103,3 @@ STRADS requires a machine file - `singlemach.vm` in the above example. STRADS ma
 ```
 
 To prepare a multi-machine file, please refer to the STRADS section under [[Configuration Files for Petuum Apps|Configuration-files-for-Petuum-apps]].
-
-# Performance 
-STRADS-MF takes 2 mins to solve the Netflix problem with rank=40 using 400 cores. 
