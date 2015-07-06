@@ -6,6 +6,10 @@ In Petuum v1.0, our LDA app uses a new model-parallel Gibbs sampling scheme desc
 
 If you would like to use the older Bosen-based Petuum LDA app, you may obtain it from the [[Petuum v0.93 release|https://github.com/petuum/public/tree/release_0.93]].
 
+### Performance 
+
+The STRADS LDA app finishes training an LDA model with 1K topics, from a corpus with 8M documents and vocabulary size 140K, in 1000 seconds (17 minutes) using 25 machines (16 cores each).
+
 # Quick start
 
 Petuum LDA uses the **STRADS** scheduler, and can be found in `strads/apps/lda_release/`. **From this point on, all instructions will assume you are in `strads/apps/lda_release/`.** After building STRADS (as explained under Installation), you may build the LDA app from `strads/apps/lda_release/` by running
@@ -96,7 +100,3 @@ STRADS requires a machine file - `singlemach.vm` in the above example. STRADS ma
 ```
 
 To prepare a multi-machine file, please refer to the STRADS section under [[Configuration Files for Petuum Apps|Configuration-files-for-Petuum-apps]].
-
-# Performance 
-STRADS-LDA can solve LDA problem with 1K topics, 8M doc, and 140K vocabularies in 1000 seconds, using 400 cores. 
- 
