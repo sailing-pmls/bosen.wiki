@@ -75,4 +75,4 @@ The update function takes the data and model parameters as input, and outputs a 
 
 ## Support and Bug reports
 
-For support, or to simply report a bug, please send email to petuum-user@googlegroups.com. Please provide your name and affiliation; we do not support anonymous inquiries.
+For support, or to report a bug, please send email to petuum-user@googlegroups.com. Please provide your name and affiliation; we do not support anonymous inquiries.
