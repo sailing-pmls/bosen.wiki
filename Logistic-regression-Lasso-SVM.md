@@ -98,4 +98,4 @@ The following options are available for advanced users, who wish to control the 
 
 # Performance 
 STRADS-Lasso takes about 30 minutes to solve 100M feature problem using 120 cores. 
-STRADS-Lasso takes about 20 seconds to solve 10M feature problem using 120 cores. 
+STRADS-Logistic Regression takes about 20 seconds to solve 10M feature problem using 120 cores. 
