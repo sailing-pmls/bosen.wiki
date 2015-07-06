@@ -96,3 +96,7 @@ STRADS requires a machine file - `singlemach.vm` in the above example. STRADS ma
 ```
 
 To prepare a multi-machine file, please refer to the STRADS section under [[Configuration Files for Petuum Apps|Configuration-files-for-Petuum-apps]].
+
+# Performance 
+STRADS-LDA can solve LDA problem with 1K topics, 8M doc, and 140K vocabularies in 1000 seconds, using 400 cores. 
+ 
