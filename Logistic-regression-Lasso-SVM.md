@@ -15,6 +15,10 @@ This will perform Lasso/LR on two separate synthetic data sets in `./input`. The
 
 **We will be adding SVM support soon.**
 
+### Performance
+
+The logistic regression app on STRADS can solve a 10M-dimensional sparse problem in 20 seconds, using 120 cores. The Lasso app can solve a 100M-dimensional sparse problem in 30 minutes, using 120 cores.
+
 # Input data format
 
 The Lasso/LR apps use the [[MatrixMarket format|http://math.nist.gov/MatrixMarket/formats.html]]:
@@ -94,8 +98,3 @@ The following options are available for advanced users, who wish to control the 
 
 * `weight_sampling`, `check_interference`: flags to disable/enable parameter-weight-based dynamic scheduling and parameter dependency checking. We strongly recommend to set both of them to the same value (either false or true).
 * `schedule_size`: the number of parameters to schedule per iteration. Increasing this can improve performance, but only up to a point.
-
-
-# Performance 
-STRADS-Lasso takes about 30 minutes to solve 100M feature problem using 120 cores. 
-STRADS-Logistic Regression takes about 20 seconds to solve 10M feature problem using 120 cores. 
