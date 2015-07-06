@@ -99,3 +99,6 @@ STRADS requires a machine file - `singlemach.vm` in the above example. STRADS ma
 ```
 
 To prepare a multi-machine file, please refer to the STRADS section under [[Configuration Files for Petuum Apps|Configuration-files-for-Petuum-apps]].
+
+# Performance 
+STRADS-MF takes 2 mins to solve the Netflix problem with rank=40 using 400 cores. 
