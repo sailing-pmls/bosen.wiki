@@ -22,7 +22,7 @@ The last command runs kmeans using the provided sample dataset `dataset/sample.t
 
 # Use HDFS
 
-Kmeans supports HDFS read and output. You need to build Bösen with `HAS_HDFS = -DHAS_HADOOP` in `bosen/defns.mk`. See the [[YARN/HDFS page|Running-on-YARN-HDFS]] for more details.
+Kmeans supports HDFS read and output. You need to build Bösen with `HAS_HDFS = -DHAS_HADOOP` in `bosen/defns.mk`. See the [[YARN/HDFS page|Running-on-YARN-HDFS]] for detailed instructions.
 
 Rebuild the binary if you rebuilt the library with Hadoop enabled (under `bosen/app/kmeans`):
 
