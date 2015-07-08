@@ -3,7 +3,7 @@
 Multi-class logistic regression, or Multinomial Logistic Regression (MLR) generalizes binary logistic regression to handle settings with multiple classes. It can be applied directly to multiclass classification problem, or used within other models (e.g. the last layer of a deep neural network). Our MLR app is implemented on the Bösen system.
 
 ### Performance
-Using 8 machines (16 cores each), the MLR application converges in approximately 20 iterations or 6 minutes, on the [mnist dataset](http://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/multiclass.html#mnist8m) (8M samples, 784 feature dimensions, taking 19GB of hard disk space as libsvm format).
+Using 8 machines (16 cores each), the MLR application converges in approximately 20 iterations or 6 minutes, on the [MNIST dataset](http://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/multiclass.html#mnist8m) (8M samples, 784 feature dimensions, taking 19GB of hard disk space as libsvm format).
 
 ### Preliminaries
 
