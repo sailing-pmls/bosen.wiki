@@ -1,6 +1,6 @@
 # Non-negative Matrix Factorization (NMF)
 
-Given an input matrix `X`, the NMF app on **Bosen** learns two non-negative matrices `L` and `R` such that `L*R` is approximately equal to `X`.
+Given an input matrix `X`, the NMF app on **Bösen** learns two non-negative matrices `L` and `R` such that `L*R` is approximately equal to `X`.
 
 If `X` is N-by-M, then `L` will be N-by-K and `R` will be K-by-M where N is the number of data points, M is the dimension of the data, K is a user-supplied parameter that controls the rank of the factorization. The objective of NMF app is to minimize the function `||X - L*R||^2` subject to the constraint that the elements in matrices are non-negative.
 
