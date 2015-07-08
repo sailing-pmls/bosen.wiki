@@ -1,5 +1,5 @@
 # K-Means Clustering
-K-means is a clustering algorithm, which identifies cluster centers based on Euclidean distances. Our K-Means app on **Bosen** uses the Mini-Batch K-means algorithm [1].
+K-means is a clustering algorithm, which identifies cluster centers based on Euclidean distances. Our K-Means app on **Bösen** uses the Mini-Batch K-means algorithm [1].
 
 # Quick Start
 The app can be found at `bosen/app/kmeans`. From this point on, all instructions will assume you are at `bosen/app/kmeans`. After building the main Petuum libraries, you can build kmeans:
@@ -22,7 +22,7 @@ The last command runs kmeans using the provided sample dataset `dataset/sample.t
 
 # Use HDFS
 
-Kmeans supports HDFS read and output. You need to build Bosen with `HAS_HDFS = -DHAS_HADOOP` in `bosen/defns.mk`. See the Hadoop setup page for more detail.
+Kmeans supports HDFS read and output. You need to build Bösen with `HAS_HDFS = -DHAS_HADOOP` in `bosen/defns.mk`. See the YARN/HDFS setup page for more detail.
 
 Rebuild the binary if you rebuilt the library with Hadoop enabled (under `bosen/app/kmeans`):
 
