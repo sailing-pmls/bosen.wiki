@@ -3,7 +3,7 @@ Caffe is a deep learning framework developed by Yangqing Jia / BVLC (<http://caf
 # Installation
 The Caffe app can be found in `bosen/app/caffe/`. From this point on, all instructions will assume you are in `bosen/app/caffe/`, and have completed the Petuum setup instructions. 
 
-Caffe uses a specialized version of Bosen, which you first compile using:
+Caffe uses a specialized version of Bösen, which you first compile using:
 
     cd ps
     make
