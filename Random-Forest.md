@@ -1,5 +1,5 @@
 # Random Forest
-A [Random Forest] is a classification algorithm that uses a large number of decision trees. Our Random Forest app is implemented on **Bosen**, using [C4.5] to learn the trees.
+A [Random Forest] is a classification algorithm that uses a large number of decision trees. Our Random Forest app is implemented on **Bösen**, using [C4.5] to learn the trees.
 
 
 # Quick Start
@@ -46,7 +46,7 @@ The results are saved to `output/`.
 
 # Use HDFS
 
-Random Forest supports HDFS read and output. You need to build Bosen with `HAS_HDFS = -DHAS_HADOOP` in `bosen/defns.mk`. See the Hadoop setup page for more detail.
+Random Forest supports HDFS read and output. You need to build Bösen with `HAS_HDFS = -DHAS_HADOOP` in `bosen/defns.mk`. See the [[YARN/HDFS page|Running-on-YARN-HDFS]] for detailed instructions.
 
 Rebuild the binary if you rebuilt the library with Hadoop enabled (under `bosen/app/rand_forest`):
 
