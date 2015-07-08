@@ -6,15 +6,15 @@ MF is commonly used to perform Collaborative Filtering, where `A` represents the
 
 `A(i,j) = W(i,1)*H(1,i) + W(i,2)*H(2,i) + ... + W(i,K)*H(K,i)`
 
-In Petuum v1.0, our MF app uses a model-parallel coordinate descent scheme, written on the STRADS scheduler. If you would like to use the older Parameter Server-based Petuum MF app, you may obtain it from the [[Petuum v0.93 release|https://github.com/petuum/public/tree/release_0.93]].
+The Petuum MF app uses a model-parallel coordinate descent scheme, implemented on the Strads scheduler. If you would like to use the older Bösen-based Petuum MF app, you may obtain it from the [[Petuum v0.93 release|https://github.com/petuum/public/tree/release_0.93]].
 
 ### Performance 
 
-The STRADS MF app finishes training on the Netflix dataset (480k by 20k matrix) with rank=40 in 2 minutes, using 25 machines (16 cores each).
+The Strads MF app finishes training on the Netflix dataset (480k by 20k matrix) with rank=40 in 2 minutes, using 25 machines (16 cores each).
 
 # Quick start
 
-Petuum MF uses the STRADS scheduler, and can be found in `src/strads/apps/cdmf_release/`. **From this point on, all instructions will assume you are in `src/strads/apps/cdmf_release/`.** After building the main Petuum libraries (as explained under Installation), you may build the MF app from `src/strads/apps/cdmf_release/` by running
+Petuum MF uses the Strads scheduler, and can be found in `src/strads/apps/cdmf_release/`. **From this point on, all instructions will assume you are in `src/strads/apps/cdmf_release/`.** After building the main Petuum libraries (as explained under Installation), you may build the MF app from `src/strads/apps/cdmf_release/` by running
 
 ```
 make
@@ -91,9 +91,9 @@ The basic options are:
 * `rank`: The desired decomposition rank K.
 * `iterations`: How many iterations to run.
 * `lambda_param`: Regularization parameter (Petuum MF uses an L2 regularizer)
-* `machfile`: STRADS machine file; see below for details.
+* `machfile`: Strads machine file; see below for details.
 
-STRADS requires a machine file - `singlemach.vm` in the above example. STRADS machine files control which machines house Workers, the Scheduler, and the Coordinator (the 3 architectural elements of STRADS). In `singlemach.vm`, we spawn all element processes on the local machine `127.0.0.1`, so the file simply looks like this:
+Strads requires a machine file - `singlemach.vm` in the above example. Strads machine files control which machines house Workers, the Scheduler, and the Coordinator (the 3 architectural elements of Strads). In `singlemach.vm`, we spawn all element processes on the local machine `127.0.0.1`, so the file simply looks like this:
 
 ```
 127.0.0.1
@@ -102,4 +102,4 @@ STRADS requires a machine file - `singlemach.vm` in the above example. STRADS ma
 127.0.0.1
 ```
 
-To prepare a multi-machine file, please refer to the STRADS section under [[Configuration Files for Petuum Apps|Configuration-files-for-Petuum-apps]].
+To prepare a multi-machine file, please refer to the Strads section under [[Configuration Files for Petuum Apps|Configuration-files-for-Petuum-apps]].
