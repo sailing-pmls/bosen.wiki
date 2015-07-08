@@ -2,17 +2,17 @@
 
 Topic modeling, a.k.a Latent Dirichlet Allocation (LDA), is an algorithm that discovers latent semantic structure from documents. LDA finds global topics, which are weighted vocabularies, and the topical composition of each document in the collection.
 
-In Petuum v1.0, our LDA app uses a new model-parallel Gibbs sampling scheme described in this 2014 [[NIPS paper|http://www.cs.cmu.edu/~epxing/papers/2014/STRADS_NIPS14.pdf]], and implemented on top of the STRADS scheduler. The documents are partitioned onto different machines, which take turns to sample disjoint subsets of words. By keeping the word subsets disjoint, our model-parallel implementation exhibits improved convergence times and memory utilization over data-parallel strategies. We use the sparse Gibbs sampling procedure in Yao et al (2009).
+In Petuum v1.0, our LDA app uses a new model-parallel Gibbs sampling scheme described in this 2014 [[NIPS paper|http://www.cs.cmu.edu/~epxing/papers/2014/STRADS_NIPS14.pdf]], and implemented on top of the Strads scheduler. The documents are partitioned onto different machines, which take turns to sample disjoint subsets of words. By keeping the word subsets disjoint, our model-parallel implementation exhibits improved convergence times and memory utilization over data-parallel strategies. We use the sparse Gibbs sampling procedure in Yao et al (2009).
 
-If you would like to use the older Bosen-based Petuum LDA app, you may obtain it from the [[Petuum v0.93 release|https://github.com/petuum/public/tree/release_0.93]].
+If you would like to use the older Bösen-based Petuum LDA app, you may obtain it from the [[Petuum v0.93 release|https://github.com/petuum/public/tree/release_0.93]].
 
 ### Performance 
 
-The STRADS LDA app finishes training an LDA model with 1K topics, from a corpus with 8M documents and vocabulary size 140K, in 1000 seconds (17 minutes) using 25 machines (16 cores each).
+The Strads LDA app can train an LDA model with 1K topics, from a corpus with 8M documents and vocabulary size 140K, in 1000 seconds (17 minutes) using 25 machines (16 cores each).
 
 # Quick start
 
-Petuum LDA uses the **STRADS** scheduler, and can be found in `strads/apps/lda_release/`. **From this point on, all instructions will assume you are in `strads/apps/lda_release/`.** After building STRADS (as explained under Installation), you may build the LDA app from `strads/apps/lda_release/` by running
+Petuum LDA uses the **Strads** scheduler, and can be found in `strads/apps/lda_release/`. **From this point on, all instructions will assume you are in `strads/apps/lda_release/`.** After building Strads (as explained under Installation), you may build the LDA app from `strads/apps/lda_release/` by running
 
 ```
 make
@@ -88,9 +88,9 @@ The basic options are:
 * `topics`: How many topics to find.
 * `iterations`: How many iterations to run.
 * `threads`: How many threads to use for each Worker process.
-* `machfile`: STRADS machine file; see below for details.
+* `machfile`: Strads machine file; see below for details.
 
-STRADS requires a machine file - `singlemach.vm` in the above example. STRADS machine files control which machines house Workers, the Scheduler, and the Coordinator (the 3 architectural elements of STRADS). In `singlemach.vm`, we spawn all element processes on the local machine `127.0.0.1`, so the file simply looks like this:
+Strads requires a machine file - `singlemach.vm` in the above example. Strads machine files control which machines house Workers, the Scheduler, and the Coordinator (the 3 architectural elements of Strads). In `singlemach.vm`, we spawn all element processes on the local machine `127.0.0.1`, so the file simply looks like this:
 
 ```
 127.0.0.1
@@ -99,4 +99,4 @@ STRADS requires a machine file - `singlemach.vm` in the above example. STRADS ma
 127.0.0.1
 ```
 
-To prepare a multi-machine file, please refer to the STRADS section under [[Configuration Files for Petuum Apps|Configuration-files-for-Petuum-apps]].
+To prepare a multi-machine file, please refer to the Strads section under [[Configuration Files for Petuum Apps|Configuration-files-for-Petuum-apps]].
