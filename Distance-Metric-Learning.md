@@ -1,12 +1,12 @@
 # Distance Metric Learning
 
-This app implements Distance Metric Learning (DML) as proposed in [1], on **Bosen**. DML takes data pairs labeled either as similar or dissimilar to learn a Mahalanobis distance matrix such that similar data pairs will have small distances while dissimilar pairs are separated apart. 
+This app implements Distance Metric Learning (DML) as proposed in [1], on **Bösen**. DML takes data pairs labeled either as similar or dissimilar to learn a Mahalanobis distance matrix such that similar data pairs will have small distances while dissimilar pairs are separated apart. 
 
 [1] Eric P. Xing, Michael I. Jordan, Stuart Russell, and Andrew Y. Ng. "Distance metric learning with application to clustering with side-information." In Advances in neural information processing systems, pp. 505-512. 2002.
 
 ### Performance
 
-On a dataset with 1M data instances; 22K feature dimension; 22M parameters, the Bosen DML implementation converges in approximately 15 minutes, using 4 machines (64 cores each).
+On a dataset with 1M data instances; 22K feature dimension; 22M parameters, the Bösen DML implementation converges in approximately 15 minutes, using 4 machines (64 cores each).
 
 [[ http://www.cs.cmu.edu/~pengtaox/petuum_results/dml_cvg.png | height = 200px ]]
 
