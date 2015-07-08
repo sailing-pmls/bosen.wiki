@@ -1,6 +1,6 @@
 # Sparse Coding
 
-Given an input matrix `X`, the Sparse Coding app (implemented on **Bosen**) learns the dictionary `B` and the coefficients matrix `S` such that `S*B` is approximately equal to `X` and the coefficients matrix `S` is sparse.
+Given an input matrix `X`, the Sparse Coding app (implemented on **Bösen**) learns the dictionary `B` and the coefficients matrix `S` such that `S*B` is approximately equal to `X` and the coefficients matrix `S` is sparse.
 
 If `X` is N-by-M, then `B` will be K-by-M and `S` will be N-by-K, where N is the number of data points, M is the dimension of the data, K is a user-supplied parameter that controls the size of the dictionary. The objective of sparse coding app is to minimize the function `||X - S*B||^2 + lambda*||S||_1` subject to the constraint that `||B(i,:)||_2 <= c`, where `lambda` and `c` are hyperparameters and `lambda/c` controls the regulariztion strength.
 
@@ -8,7 +8,7 @@ Our Sparse Coding app uses the projected Stochastic Gradient Descent (SGD) algor
 
 ### Performance
 
-On a dataset with 1M data instances; 22K feature dimension; 22M parameters, the Bosen Sparse Coding implementation converges in approximately 12.5 hours, using 8 machines (16 cores each).
+On a dataset with 1M data instances; 22K feature dimension; 22M parameters, the Bösen Sparse Coding implementation converges in approximately 12.5 hours, using 8 machines (16 cores each).
 
 # Quick Start
 
