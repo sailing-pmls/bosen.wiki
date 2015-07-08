@@ -1,9 +1,9 @@
 # Deep Neural Network
-This app implements a fully-connected Deep Neural Network (DNN) for multi-class classification, on **Bosen**. The DNN consists of an input layer, arbitrary number of hidden layers and an output layer. Each layer contains a certain amount of neuron units. Each unit in the input layer corresponds to an element in the feature vector. We represent the class label using 1-of-K coding and each unit in the output layer corresponds to a class label. The number of hidden layers and the number of units in each hidden layer are configured by the users. Units between adjacent layers are fully connected. In terms of DNN learning, we use the cross entropy loss and stochastic gradient descent where the gradient is computed using backpropagation method.
+This app implements a fully-connected Deep Neural Network (DNN) for multi-class classification, on **Bösen**. The DNN consists of an input layer, arbitrary number of hidden layers and an output layer. Each layer contains a certain amount of neuron units. Each unit in the input layer corresponds to an element in the feature vector. We represent the class label using 1-of-K coding and each unit in the output layer corresponds to a class label. The number of hidden layers and the number of units in each hidden layer are configured by the users. Units between adjacent layers are fully connected. In terms of DNN learning, we use the cross entropy loss and stochastic gradient descent where the gradient is computed using backpropagation method.
 
 ### Performance
 
-On a dataset with 1M data instances; 360 feature dimension; 24M parameters, the Bosen DNN implementation converges in approximately 45 minutes, using 6 machines (16 cores each).
+On a dataset with 1M data instances; 360 feature dimension; 24M parameters, the Bösen DNN implementation converges in approximately 45 minutes, using 6 machines (16 cores each).
 
 [[ http://www.cs.cmu.edu/~pengtaox/petuum_results/dnn_cvg.png | height = 200px ]]
 
