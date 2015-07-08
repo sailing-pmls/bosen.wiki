@@ -1,13 +1,13 @@
-# Multi-class Logistic Regression (Bosen)
+# Multi-class Logistic Regression (Bösen)
 
-Multi-class logistic regression, or Multinomial Logistic Regression (MLR) generalizes binary logistic regression to handle settings with multiple classes. It can be applied directly to multiclass classification problem or used within other models such as the last layer of deep neural net. Our MLR app is implemented on the Bosen system.
+Multi-class logistic regression, or Multinomial Logistic Regression (MLR) generalizes binary logistic regression to handle settings with multiple classes. It can be applied directly to multiclass classification problem, or used within other models (e.g. the last layer of a deep neural network). Our MLR app is implemented on the Bösen system.
 
 ### Performance
 Using 8 machines (16 cores each), the MLR application converges in approximately 20 iterations or 6 minutes, on the [mnist dataset](http://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/multiclass.html#mnist8m) (8M samples, 784 feature dimensions, taking 19GB of hard disk space as libsvm format).
 
 ### Preliminaries
 
-MLR uses the `ml` module in Bosen. If you followed the installation instructions, this should already be built, but if not, go to `bosen/` and run
+MLR uses the `ml` module in Bösen. If you followed the installation instructions, this should already be built, but if not, go to `bosen/` and run
 
 ```
 make ml_lib
@@ -53,7 +53,7 @@ The numbers will be slightly different as it's executed indeterministically with
 
 # Use HDFS
 
-MLR supports HDFS read and output. You need to build Bosen with `HAS_HDFS = -DHAS_HADOOP` in `bosen/defns.mk`. See the Hadoop setup page for more detail.
+MLR supports HDFS read and output. You need to build Bösen with `HAS_HDFS = -DHAS_HADOOP` in `bosen/defns.mk`. See the [[YARN/HDFS page|Running-on-YARN-HDFS]] for more detail.
 
 Rebuild the binary if you rebuilt the library with Hadoop enabled (under `bosen/app/mlr`):
 
