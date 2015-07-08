@@ -2,18 +2,18 @@
 
 Maximum entropy discrimination latent Dirichlet allocation (MedLDA, [JMLR'12 paper](http://bigml.cs.tsinghua.edu.cn/~jun/pub/MedLDA_jmlr.pdf)) is a supervised topic model that jointly learns classifier and latent topic representation from the text, by integrating max-margin principle to hierarchical Bayesian topic model. Here we provide multi-class MedLDA using Gibbs sampling algorithm described in the [KDD'13 paper](http://bigml.cs.tsinghua.edu.cn/~jun/large-scale-gibbs-medlda.pdf).
 
-MedLDA is built on top of the **STRADS** scheduler system, but uses a data-parallel style (unlike typical STRADS apps, which are model-parallel). A similar (but much more complicated) implementation can be found [here](http://bigml.cs.tsinghua.edu.cn/~jun/gibbs-medlda.shtml).
+MedLDA is built on top of the **Strads** scheduler system, but uses a data-parallel style. A similar (though more complicated) implementation can be found [here](http://bigml.cs.tsinghua.edu.cn/~jun/gibbs-medlda.shtml).
 
 ### Performance
 
-Using 20 machines (12 cores each), the STRADS MedLDA app can solve for 1.1 million documents, 20 labels, 1000 topics in 5000 seconds.
+Using 20 machines (12 cores each), the Strads MedLDA app can solve for 1.1 million documents, 20 labels, 1000 topics in 5000 seconds.
 
 # Installation
 The application can be found at `strads/apps/medlda_release/`. All subsequent operations are done under this directory:
 
     cd strads/apps/medlda_release/
 
-Assuming you have completed the STRADS installation instructions,
+Assuming you have completed the Strads installation instructions,
 
     make
 
@@ -188,7 +188,7 @@ Things to note:
 - `traindata` gives the dataset prefix (`20news.train` in this case).
 - `numservers` is the number of servers (key-value stores) to use.
 
-MedLDA is built upon the STRADS scheduler architecture, and uses a similar machine configuration file. This machine file is a simple list of IP addresses, corresponding to workers, followed by servers, and finally the STRADS coordinator. For example, the `singlemach.vm` machine file used in `single.py` looks like this:
+MedLDA is built upon the Strads scheduler architecture, and uses a similar machine configuration file. This machine file is a simple list of IP addresses, corresponding to workers, followed by servers, and finally the Strads coordinator. For example, the `singlemach.vm` machine file used in `single.py` looks like this:
 ```
 127.0.0.1       <--- this is worker 0
 127.0.0.1       <--- this is worker 1
