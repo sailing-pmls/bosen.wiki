@@ -23,7 +23,7 @@ HADOOP_HOME = <path to Hadoop on your machines>
 HAS_HDFS = -DHAS_HADOOP # Uncomment this line to enable hadoop
 ```
 
-Finally, recompile Bosen and the supported Bosen apps on each machine. Recompile Bosen using
+You must now recompile Bösen and the supported Bösen apps on each machine. Recompile Bösen using
 
 ```
 cd bosen
@@ -43,7 +43,7 @@ For instructions on how to run each app, see the following pages.
 
 # Which applications are supported?
 
-The following Bosen apps have YARN+HDFS support:
+The following Bösen apps have YARN+HDFS support:
 
   * [[General-purpose Deep Neural Network (DNN)|General-purpose-Deep-Neural-Network-(DNN)]]
   * [[Non-negative Matrix Factorization (NMF)|Non-negative-Matrix-Factorization-(NMF)]]
@@ -53,7 +53,7 @@ The following Bosen apps have YARN+HDFS support:
   * [[Random Forest|Random-Forest]]
   * [[Multi-class Logistic Regression|Multi-class-Logistic-Regression]]
 
-STRADS YARN/HDFS support will be coming in a future update.
+Strads YARN/HDFS support will be coming in a future update.
 
 # Troubleshooting
 
