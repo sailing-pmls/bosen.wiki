@@ -6,15 +6,15 @@ This is the most common issue people have when running Petuum. Please read!
 
 **Hence, you will save yourself a lot of trouble by taking the time to ensure password-less `ssh` actually works, before you attempt to run the Petuum apps.** For example, if you are going to run Petuum on your local machine, make sure that `ssh 127.0.0.1` logs you in without asking for a password. See [[Installing Petuum|Installation]] for instructions on how to do this.
 
-# Bosen and STRADS
+# Bösen and Strads
 
-Petuum includes two platforms for writing and running ML applications: Bosen for data-parallel execution, and STRADS for model-parallel execution. Each Petuum ready-to-run application is either a Bosen application, or a STRADS application. The two systems use different machine configuration files; please see the following guides.
+Petuum includes two platforms for writing and running ML applications: Bösen for data-parallel execution, and Strads for model-parallel execution. Each Petuum ready-to-run application is either a Bösen application, or a Strads application. The two systems use different machine configuration files; please see the following guides.
 
 **Note: This page explains machine configuration for non-YARN, stand-alone operation. If you are looking to run Petuum on YARN, please see [[this page|https://github.com/petuum/bosen/wiki/Running-on-YARN-HDFS]].**
 
-# Bosen configuration files
+# Bösen configuration files
 
-Some Petuum ML applications require Bosen configuration files, in the following format:
+Some Petuum ML applications require Bösen configuration files, in the following format:
 
 ```
 0 ip_address_0 9999
@@ -56,17 +56,17 @@ Some apps store their arguments and parameters in script files. If you modify th
 
 ## Caution - Please Read!
 
-**You cannot `crtl-c` to terminate a Bosen app**, because they are invoked in the background via `ssh`. Each Bosen app comes with a kill script for this purpose; please see the individual app sections in this manual for instructions.
+**You cannot `crtl-c` to terminate a Bösen app**, because they are invoked in the background via `ssh`. Each Bösen app comes with a kill script for this purpose; please see the individual app sections in this manual for instructions.
 
-If you want to simultaneously run two Petuum apps on the same machines, make sure you give them separate Bosen configuration files with different starting ports, separated by at least 1000 (e.g. 9999 and 10999). **The apps cannot share the same port ranges!**
+If you want to simultaneously run two Petuum apps on the same machines, make sure you give them separate Bösen configuration files with different starting ports, separated by at least 1000 (e.g. 9999 and 10999). **The apps cannot share the same port ranges!**
 
 If you cannot run an app - especially if you see error messages with “Check failure stack trace” - the cause is probably another running (or hung) Petuum app using the same ports. In that case, you should use the offending app's kill script to terminate it.
 
-# STRADS configuration files
+# Strads configuration files
 
-Some Petuum ML applications require STRADS machine configuration files, which are simply a list of machine IP addresses (like an MPI hostfile). Unlike Bosen configuration files, STRADS configuration files may repeat IP addresses.
+Some Petuum ML applications require Strads machine configuration files, which are simply a list of machine IP addresses (like an MPI hostfile). Unlike Bösen configuration files, Strads configuration files may repeat IP addresses.
 
-STRADS creates three types of processes: Workers, the Scheduler, and the Coordinator.
+Strads creates three types of processes: Workers, the Scheduler, and the Coordinator.
 - The Coordinator is the master process that oversees the Scheduler and Workers, and is spawned on the last IP in the machine file.
 - The Scheduler creates and dispatches model variables for the Workers to update. Unless otherwise stated, there is only one Scheduler, spawned on the 2nd last IP in the machine file.
 - The Workers perform the actual variable updates to the ML program. They are spawned on the remaining IPs in the machine file. **At least 2 workers are required.**
@@ -104,7 +104,7 @@ ip-address-2
 
 ## I want to run on my local machine
 
-If you only have 1 machine, use this STRADS machine file with 2 Workers (plus the Scheduler and Coordinator):
+If you only have 1 machine, use this Strads machine file with 2 Workers (plus the Scheduler and Coordinator):
 
 ```
 127.0.0.1
