@@ -1,7 +1,7 @@
 # Quick start for Lasso/Logistic Regression
-Petuum provides a linear solver for Lasso and Logistic Regression, using the **STRADS** scheduler system. These apps can be found in `strads/apps/linear-solver_release/`. From this point on, all instructions will assume you are in `strads/apps/linear-solver_release/`.
+Petuum provides a linear solver for Lasso and Logistic Regression, using the **Strads** scheduler system. These apps can be found in `strads/apps/linear-solver_release/`. From this point on, all instructions will assume you are in `strads/apps/linear-solver_release/`.
 
-After building the STRADS main libraries (as explained under installation), you may build the the linear solver from `strads/apps/linear-solver_release/` by running 
+After building the Strads system (as explained in the installation page), you may build the the linear solver from `strads/apps/linear-solver_release/` by running 
 
 `make`
 
@@ -17,7 +17,7 @@ This will perform Lasso/LR on two separate synthetic data sets in `./input`. The
 
 ### Performance
 
-The logistic regression app on STRADS can solve a 10M-dimensional sparse problem (30GB) in 20 minutes, using 8 machines (16 cores each). The Lasso app can solve a 100M-dimensional sparse problem (60GB) in 30 minutes, using 8 machines (16 cores each).
+The logistic regression app on Strads can solve a 10M-dimensional sparse problem (30GB) in 20 minutes, using 8 machines (16 cores each). The Lasso app can solve a 100M-dimensional sparse problem (60GB) in 30 minutes, using 8 machines (16 cores each).
 
 # Input data format
 
@@ -50,7 +50,7 @@ The output file of Lasso/LR also follows the MatrixMarket format, and looks some
 This represents the model weights as a single row vector.
 
 # Machine configuration 
-See [STRADS configuration files](https://github.com/petuum/bosen/wiki/Configuration-Files-for-Petuum-Apps#strads-configuration-files)
+See [Strads configuration files](https://github.com/petuum/bosen/wiki/Configuration-Files-for-Petuum-Apps#strads-configuration-files)
 
 #Program Options 
 The Lasso/LR is launched using a python script, e.g. lasso.py/logistic.py.
