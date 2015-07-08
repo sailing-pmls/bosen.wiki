@@ -53,7 +53,7 @@ The following Bösen apps have YARN+HDFS support:
   * [[Random Forest|Random-Forest]]
   * [[Multi-class Logistic Regression|Multi-class-Logistic-Regression]]
 
-Strads YARN/HDFS support will be coming in a future update.
+YARN/HDFS support for Strads will be coming in a future update.
 
 # Troubleshooting
 
