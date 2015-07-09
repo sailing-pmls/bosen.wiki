@@ -33,7 +33,7 @@ cd ..
 
 # Necessary packages and dependencies
 
-On Ubuntu 14.04, please run the following commands to install all Petuum dependencies:
+On Ubuntu 14.04, **for each machine that will be used with Petuum**, run the following commands to install all Petuum dependencies:
 
 ```
 sudo apt-get -y update
@@ -56,6 +56,8 @@ cp defns.mk.template defns.mk
 make
 cd ..
 ```
+
+If you are installing Petuum to a shared filesystem, **the above steps only need to be done from one machine**.
 
 **Tip: you can speed up `make` by adding the `-jX` argument, where `X` is the number of cores you wish to use.**
 
