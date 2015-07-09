@@ -53,6 +53,8 @@ The following Bösen apps have YARN+HDFS support:
   * [[Random Forest|Random-Forest]]
   * [[Multi-class Logistic Regression|Multi-class-Logistic-Regression]]
 
+Please refer to the respective wiki pages for running instructions. **Note that the YARN launch scripts are different from the regular SSH launch scripts.**
+
 YARN/HDFS support for Strads will be coming in a future update.
 
 # Troubleshooting
