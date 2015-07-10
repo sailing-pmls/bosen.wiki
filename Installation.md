@@ -59,8 +59,6 @@ cd ..
 
 If you are installing Petuum to a shared filesystem, **the above steps only need to be done from one machine**.
 
-**Tip: you can speed up `make` by adding the `-jX` argument, where `X` is the number of cores you wish to use.**
-
 The first make builds Strads, and the second and third makes build Bösen and its dependencies. All commands will take between 5-30 minutes each, depending on your machine. We’ll explain how to compile and run Petuum’s built-in apps later in this manual.
 
 # Very important: Setting up password-less SSH authentication
