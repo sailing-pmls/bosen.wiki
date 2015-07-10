@@ -1,1 +1,1 @@
-For instructions on how to program with the Petuum v1.1 Bösen Bounded-Async Key-Value store, please consult the following pdf: [Bösen Reference Manual](https://github.com/petuum/public/blob/release_1.1/docs/ps_refman.pdf?raw=true)
+For instructions on how to program with the Petuum v1.1 Bösen Bounded-Async Key-Value store, please consult the following pdf: [Bösen Reference Manual](https://github.com/petuum/bosen/blob/release_1.1/docs/bosen_refman.pdf)
