@@ -26,7 +26,7 @@ You may want to configure `Makefile.config` for your environment; see the instru
 See this [[section|CNN:-Caffe-on-Petuum#performance]] for performance numbers.
 
 # Data Preparation
-Data can be in different format, including LevelDB/LMDB/image files etc, which is specified in the model configuration files (see below for more details). We take the CIFAR-10 dataset for example.
+Data can be in different format, such as LevelDB or image files (**LMDB format is not currently supported**), which is specified in the model configuration files (see below for more details). We take the CIFAR-10 dataset for example.
 
 Caffe has already provided scripts for downloading and converting CIFAR-10 data. Simply run the following commands:
 
