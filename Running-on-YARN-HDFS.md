@@ -4,7 +4,7 @@ As of version 1.1, Petuum includes support for running apps on YARN and HDFS (Ha
 
 ## Setup
 
-Before you begin, please ensure that the `hadoop` command is working on every machine. Otherwise, you will not be able to use YARN+HDFS with Petuum.
+**Before you begin, please ensure that the `hadoop` command is working on every machine. Otherwise, you will not be able to use YARN+HDFS with Petuum.**
 
 First, install Petuum on every machine in the YARN cluster, as described in [[Installation|Installation]]. You may install Petuum to the local filesystem; NFS is not required for YARN operation.
 
