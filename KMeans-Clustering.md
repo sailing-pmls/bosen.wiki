@@ -120,8 +120,8 @@ python data_generate.py 10 10 100 libsvm
 Put the desired machine IP addresses in the Parameter Server machine file. See this page for more information: [[Configuration-Files-for-Petuum-apps]].
 
 ## Common Parameters
-All of the required parameters required for running the application have been documented in the sample scripts `run_kmeans.sh`. In order to run it on local machine, a secondary script called `run_kmeans_local.sh` has also been provided.
-Important parameters:
+In `script/launch.py.template' and `script/run_local.py.template`:
+
 * host_filename = **Parameter Server machine file.** Contains a list of the ip addresses and port numbers for machines in the cluster.
 * train_file = Name of the training file present under the dataset folder. It is assumed the entire file is present on a shared file system.
 * total_num_of_training_samples = Number of data points that need to be considered.
@@ -136,21 +136,6 @@ Important parameters:
 
 ## Center Initialization
 As of now, we are only providing support for a random initialization for centers. But you could also provide any choice of clusters centers as input to the algorithm. This option can be enabled in the script provided for running the application. The data format for the input centers is same as the one specified for the training dataset. 
-
-
-## Running the KMeans application
-A sample script to run the app with various parameters configuration is provided under scripts subdirectory of the app. This script contains the various parameters that ought to be specified for running the application.
-
-After changing directory to `bosen/app/kmeans`, build the application by typing make. Once, the application has been built, please execute `sh scripts/run_kmeans.sh` to execute the application. 
-Once this is done, the objective value for the dataset before and after running the application are printed to the screen. 
-
-Before running on a cluster, make sure you set the Parameter Server machine file and number of threads in the scripts accordingly.
-
-    #script for local machine
-    sh scripts/run_kmeans_local.sh
-
-    #script for cluster use
-    sh scripts/run_kmeans.sh
 
 ## Output
 The centers obtained by running the application can be found under the `output/` subdirectory. The indices of the centers run from 0 to k-1 , where k is the number of cluster centers. 
