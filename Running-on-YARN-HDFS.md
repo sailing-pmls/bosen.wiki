@@ -33,7 +33,14 @@ make clean
 make
 ```
 
-The list of supported apps can be found below. Recompile the apps you want to use via
+Now build the YARN support libraries in `/bosen/src/yarn`:
+
+```
+cd src/yarn
+gradle build
+```
+
+Finally, recompile the apps you want to use via
 
 ```
 cd bosen/app/path_to_app
@@ -41,7 +48,7 @@ make clean
 make
 ```
 
-For instructions on how to run each app, see the following pages.
+The list of supported apps, as well as instructions on how to run them, can be found below.
 
 # Which applications are supported?
 
