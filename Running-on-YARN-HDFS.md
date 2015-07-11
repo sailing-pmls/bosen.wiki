@@ -10,7 +10,7 @@ First, install Petuum on every machine in the YARN cluster, as described in [[In
 
 Second, you will need to install Gradle to build the Petuum Java components required for YARN. Follow the instructions on the [[Gradle webpage|http://gradle.org]] to install Gradle, and ensure that the command `gradle` (from the `bin` subdirectory) is in your PATH.
 
-**We do not recommend installing Gradle via `apt-get` on Ubuntu 14.04, as the repository version may be out of date**
+**We do not recommend installing Gradle via `apt-get` on Ubuntu 14.04, as the repository version may be out of date.**
 
 Finally, on each machine, open `bosen/defns.mk`, and note the following lines:
 
