@@ -2,7 +2,7 @@
 
 As of version 1.1, Petuum includes support for running apps on YARN and HDFS (Hadoop version 2.4 or later). To enable support for YARN and HDFS, please follow the instructions below.
 
-## Setup
+## Preliminaries
 
 **Before you begin, please ensure that the `hadoop` command is working on every machine. Otherwise, you will not be able to use YARN+HDFS with Petuum.**
 
@@ -24,6 +24,8 @@ JAVA_HOME = <path to Java on your machines>
 HADOOP_HOME = <path to Hadoop on your machines>
 HAS_HDFS = -DHAS_HADOOP # Uncomment this line to enable hadoop
 ```
+
+## Recompiling Bösen
 
 You must now recompile Bösen and the supported Bösen apps on each machine. Recompile Bösen using
 
