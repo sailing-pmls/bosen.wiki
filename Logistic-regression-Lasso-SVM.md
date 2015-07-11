@@ -17,7 +17,7 @@ This will perform Lasso/LR on two separate synthetic data sets in `./input`. The
 ```
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@ Congratulation ! Finishing task. output file  ./output/coeff.out
 ```
-**If you see this line, the Lasso/LR program has finished successfully.**
+**If you see this line, the Lasso/LR program has finished successfully, regardless of what comes after.**
 
 SVM support will be coming very soon.
 
