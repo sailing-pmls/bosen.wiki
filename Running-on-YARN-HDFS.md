@@ -39,10 +39,10 @@ make clean
 make
 ```
 
-Now build the YARN support libraries in `/bosen/src/yarn`:
+Now build the YARN support libraries:
 
 ```
-cd src/yarn
+cd bosen/src/yarn
 gradle build
 ```
 
