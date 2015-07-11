@@ -13,6 +13,12 @@ Test the app (on your local machine) by running
 
 This will perform Lasso/LR on two separate synthetic data sets in `./input`. The estimated model weights can be found in `./output`.
 
+**Note: on some configurations, MPI may report that the program terminated unusually. This is not an issue as long as it occurs after the following line:**
+```
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@ Congratulation ! Finishing task. output file  ./output/coeff.out
+```
+
+
 **We will be adding SVM support soon.**
 
 ### Performance
