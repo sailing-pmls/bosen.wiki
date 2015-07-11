@@ -8,7 +8,7 @@ As of version 1.1, Petuum includes support for running apps on YARN and HDFS (Ha
 
 First, install Petuum on every machine in the YARN cluster, as described in [[Installation|Installation]]. You may install Petuum to the local filesystem; NFS is not required for YARN operation.
 
-Second, you will need to install Gradle to build the Petuum Java components required for YARN. Follow the instructions on the [[Gradle webpage|http://gradle.org]] to install Gradle, and ensure that the command `gradle` is in your PATH.
+Second, you will need to install Gradle to build the Petuum Java components required for YARN. Follow the instructions on the [[Gradle webpage|http://gradle.org]] to install Gradle, and ensure that the command `gradle` (from the `bin` subdirectory) is in your PATH.
 
 **We do not recommend installing Gradle via `apt-get` on Ubuntu 14.04, as the repository version may be out of date**
 
