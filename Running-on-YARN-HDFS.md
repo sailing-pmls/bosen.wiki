@@ -24,7 +24,7 @@ HAS_HDFS = # Leave empty to build without hadoop.
 Change these lines to:
 
 ```
-JAVA_HOME = <path to Java on your machines>
+JAVA_HOME = <path to Java 7 or Java 8 on your machines>
 HADOOP_HOME = <path to Hadoop on your machines>
 HAS_HDFS = -DHAS_HADOOP # Uncomment this line to enable hadoop
 ```
