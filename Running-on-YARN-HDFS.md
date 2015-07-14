@@ -4,10 +4,9 @@ As of version 1.1, Petuum includes support for running apps on YARN and HDFS (Ha
 
 ## Preliminaries
 
-**Before you begin, please ensure the following:
-* `hadoop` command is working on every machine.
-* Your machines have at Java 7 or higher installed.
-**
+**Before you begin, please ensure the following:**
+* **`hadoop` command is working on every machine.**
+* **Java 7 or higher is installed.**
 
 First, install Petuum on every machine in the YARN cluster, as described in [[Installation|Installation]]. You may install Petuum to the local filesystem; NFS is not required for YARN operation.
 
