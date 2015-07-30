@@ -25,6 +25,8 @@ You may want to configure `Makefile.config` for your environment; see the instru
 
 See this [[section|CNN:-Caffe-on-Petuum#performance]] for performance numbers.
 
+**Note: There is an issue involving the Boost library and the CUDA compiler, which produces compile errors in .cuo files. We are working on fixing this issue.**
+
 # Data Preparation
 Data can be in different format, such as LevelDB or image files (**LMDB format is not currently supported**), which is specified in the model configuration files (see below for more details). We take the CIFAR-10 dataset for example.
 
