@@ -1,6 +1,6 @@
 Caffe is a deep learning framework developed by Yangqing Jia / BVLC (<http://caffe.berkeleyvision.org/>), where single GPU on single machine was used for model training. Here we provide a **distributed (GPU/CPU)** version of Caffe based on **Bösen**. We've kept most of the Caffe interfaces unchanged.
 
-# Pre-requisites
+## Pre-requisites
 We have tested Bösen Caffe on GCC v4.7, Cuda v6.5, cuDNN v1. Support for Cuda 7.0 and cuDNN v2 will be coming soon. If you are having trouble compiling, please try using Cuda v6.5 and cuDNN v1.
 
 # Installation
