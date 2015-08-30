@@ -19,9 +19,9 @@ Coming soon
 The SVM use the [[LIBSVM format|https://www.csie.ntu.edu.tw/~cjlin/libsvm/]]:
 
 ```
-y col:value
-y col:value
-y col:value
+y col:value  col:value  col:value  col:value  col:value 
+y col:value  col:value  col:value  col:value 
+y col:value  col:value  col:value
 ```
 
 A single line represents a sample that consists of y response values and non-zero entries with column indexes. `col` is 1-indexed as like Matlab. 
