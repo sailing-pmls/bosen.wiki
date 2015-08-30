@@ -9,7 +9,7 @@ Test the app (on your local machine) by running
 
 `python svm.py`
 
-This will perform SVM on [[rcv1 sample data|https://www.csie.ntu.edu.tw/~cjlin/libsvm/]] in `./input`. The estimated model weights can be found in `./output`.
+This will perform SVM on [[rcv1 sample data|https://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/binary.html#rcv1.binary]] in `./input`. The estimated model weights can be found in `./output`.
 
 ### Performance
 Coming soon 
