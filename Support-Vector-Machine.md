@@ -7,9 +7,9 @@ After building the Strads system (as explained in the installation page), you ma
 
 Test the app (on your local machine) by running 
 
-`python svm.py`  for lasso 
+`python svm.py`
 
-This will perform SVM on a sample data sets in `./input`. The estimated model weights can be found in `./output`.
+This will perform SVM on [[rcv1 sample data|https://www.csie.ntu.edu.tw/~cjlin/libsvm/]] in `./input`. The estimated model weights can be found in `./output`.
 
 ### Performance
 Coming soon 
