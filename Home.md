@@ -35,7 +35,7 @@ To install Bösen and Strads, please continue reading this manual. If you have a
     1. [[K-means Clustering|Kmeans-Clustering]]
   1. Classification
     1. [[Random Forest|Random-Forest]]
-    1. [[Logistic Regression|Logistic-regression-Lasso-SVM]]
+    1. [[Logistic Regression|Logistic-regression-Lasso]]
     1. [[SVM|Support-Vector-Machine]] (Newly added in v1.1)
     1. [[Multi-class Logistic Regression|Multi-class-Logistic-Regression]]
     
