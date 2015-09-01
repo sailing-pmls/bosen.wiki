@@ -38,7 +38,7 @@ col value
 col value
 ...
 ```
-This represents the model weights as a single row vector.
+Each row with column id and value represents a non-zero model-parameter.
 
 # Machine configuration 
 See [Strads configuration files](https://github.com/petuum/bosen/wiki/Configuration-Files-for-Petuum-Apps#strads-configuration-files)
