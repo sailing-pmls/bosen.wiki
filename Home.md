@@ -28,7 +28,7 @@ To install Bösen and Strads, please continue reading this manual. If you have a
     1. [[Non-negative Matrix Factorization (NMF)|Non-negative-Matrix-Factorization-(NMF)]]
     1. [[Sparse Coding|Sparse-Coding]]
   1. Regression
-    1. [[Lasso Regression|Logistic-regression-Lasso-SVM]]
+    1. [[Lasso Regression|Logistic-regression,-Lasso]]
   1. Metric Learning
     1. [[Distance Metric Learning|Distance-Metric-Learning]]
   1. Clustering
