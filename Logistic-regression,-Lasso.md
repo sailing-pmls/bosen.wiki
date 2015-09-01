@@ -19,8 +19,6 @@ This will perform Lasso/LR on two separate synthetic data sets in `./input`. The
 ```
 **If you see this line, the Lasso/LR program has finished successfully.**
 
-SVM support will be coming very soon.
-
 ### Performance
 
 The logistic regression app on Strads can solve a 10M-dimensional sparse problem (30GB) in 20 minutes, using 8 machines (16 cores each). The Lasso app can solve a 100M-dimensional sparse problem (60GB) in 30 minutes, using 8 machines (16 cores each).
