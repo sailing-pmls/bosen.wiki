@@ -68,3 +68,5 @@ The basic options are:
 The following options are available for advanced users, who wish to control the dynamic scheduling algorithm used in the linear solver:
 
 * `dparallel`: the number of parameters to schedule per iteration. Increasing this can improve performance, but only up to a point.
+
+* `C`: is a SVM penalty parameter, which should be larger than 0.
