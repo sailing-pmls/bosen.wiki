@@ -36,7 +36,7 @@ To install Bösen and Strads, please continue reading this manual. If you have a
   1. Classification
     1. [[Random Forest|Random-Forest]]
     1. [[Logistic Regression|Logistic-regression-Lasso-SVM]]
-    1. [[SVM|Support-Vector-Machine]] (Coming soon)
+    1. [[SVM|Support-Vector-Machine]] (v1.1 newly added)
     1. [[Multi-class Logistic Regression|Multi-class-Logistic-Regression]]
     
 1. Programming API
