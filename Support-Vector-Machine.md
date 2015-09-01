@@ -57,7 +57,7 @@ set_size = [' 1 ']
 
 prog = ['./bin/svm-dual ']
 
-os.system(" mpirun -machinefile "+machfile[0]+" "+prog[0]+" --machfile "+machfile[0]+" -input "+inputfile[0]+" -max_iter 200 -C 1.0 -epsilon 0.0001 "+" -parallels "+dparallel[0]+" ");
+os.system(" mpirun -machinefile "+machfile[0]+" "+prog[0]+" --machfile "+machfile[0]+" -input "+inputfile[0]+" -max_iter 200 -C 1.0 "+" -parallels "+dparallel[0]+" ");
 
 ```
 The basic options are:
