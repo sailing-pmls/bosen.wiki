@@ -2,7 +2,7 @@
 
 Petuum is a distributed machine learning framework. It takes care of the difficult system "plumbing work", allowing you to focus on the ML. Petuum runs efficiently at scale on research clusters and cloud compute like Amazon EC2 and Google GCE.
 
-The Petuum project is organized into 3 Github repositories:
+The Petuum project is organized into 3 open-source (BSD 3-clause license) Github repositories:
 * [Bösen (C++ bounded-async key-value store)](https://github.com/petuum/bosen)
 * [Strads (C++ model-parallel scheduler)](https://github.com/petuum/strads)
 * [JBösen (Java bounded-async key-value store)](https://github.com/petuum/jbosen)
