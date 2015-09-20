@@ -1,7 +1,10 @@
 Caffe is a deep learning framework developed by Yangqing Jia / BVLC (<http://caffe.berkeleyvision.org/>), where single GPU on single machine was used for model training. Here we provide a **distributed (GPU/CPU)** version of Caffe based on **Bösen**. We've kept most of the Caffe interfaces unchanged.
 
+## News
+Multi-GPU training and cuDNN v2 are now supported!
+
 ## Pre-requisites
-We have tested Bösen Caffe on GCC v4.7, Cuda v6.5, cuDNN v1. Support for Cuda 7.0 and cuDNN v2 will be coming soon. If you are having trouble compiling, please try using Cuda v6.5 and cuDNN v1.
+We have tested Bösen Caffe on GCC v4.7, Cuda v6.5, cuDNN v2. Support for Cuda 7.0, Cuda 7.5 and cuDNN v3 will be coming soon. If you are having trouble compiling, please try using Cuda v6.5 and cuDNN v2.
 
 # Installation
 The Caffe app can be found in `bosen/app/caffe/`. From this point on, all instructions will assume you are in `bosen/app/caffe/`, and have completed the Petuum setup instructions. 
@@ -147,6 +150,19 @@ After finishing the extaction, run
     ./scripts/kill_feature_extractor.py ../../machinefiles/localserver
 
 to terminate the app.
+
+## New Feature - Multi-GPU Training
+
+To enable multiple-GPU training, one need to specify the GPU device IDs in the starting script.
+For example, suppose you are going to train GoogleNet using 2 machines, each of which has two GPUs with device ID 0 and 1, in total 4 GPUs.
+
+1. First set the machine IPs and ports in the `localserver`.
+
+2. Then specify `device = [0, 1]` in `examples/googlenet/run_local.py`, or if you prefer bash script, specify device IDs as `device="0,1"` and set `num_app_threads=2` in `example/googlenet/train_googlent.sh`.
+ 
+3. Start the script.
+
+The log will show both GPUs are enabled for training in every machine.
 
 <!---
 ## Sufficient Vector Broadcast (SVB)
