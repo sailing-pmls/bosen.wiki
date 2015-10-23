@@ -7,7 +7,7 @@ Multi-GPU training and cuDNN v2 are now supported!
 We have tested Bösen Caffe on GCC v4.7, Cuda v6.5, cuDNN v2. Support for Cuda 7.0, Cuda 7.5 and cuDNN v3 will be coming soon. If you are having trouble compiling, please try using Cuda v6.5 and cuDNN v2.
 
 # Installation
-The Caffe app can be found in `bosen/app/caffe/`. From this point on, all instructions will assume you are in `bosen/app/caffe/`, and that you have **already completed the [Petuum setup instructions|Installation]**.
+The Caffe app can be found in `bosen/app/caffe/`. From this point on, all instructions will assume you are in `bosen/app/caffe/`, and that you have **already completed the [[Petuum setup instructions|Installation]]**.
 
 Caffe uses a specialized version of Bösen, which you first compile using:
 
