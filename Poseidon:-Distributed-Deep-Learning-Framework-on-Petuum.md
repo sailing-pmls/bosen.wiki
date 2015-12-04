@@ -1,15 +1,25 @@
 Poseidon is a scalable open-source framework for large-scale distributed deep learning on CPU/GPU clusters. It is initially released in July 2015 along with PetuumV1.1 as an app under the Bosen parameter server.
 
 ## News
+CUDA 7.5 and cudnnV3 is supported!
 Multi-GPU training and cuDNN v2 are now supported!
 
 ## Pre-requisites
-We have tested Bösen Caffe on GCC v4.7, Cuda v6.5, cuDNN v2. Support for Cuda 7.0, Cuda 7.5 and cuDNN v3 will be coming soon. If you are having trouble compiling, please try using Cuda v6.5 and cuDNN v2.
+We have tested Poseidon on GCC v4.7, Cuda v6.5 and v7.5, cuDNN v2 and v3. If you are having trouble compiling, please try using Cuda v7.5 and cuDNN v3.
 
 # Installation
+<!---
 The Caffe app can be found in `bosen/app/caffe/`. From this point on, all instructions will assume you are in `bosen/app/caffe/`, and that you have **already completed the [[Petuum setup instructions|Installation]]**.
+-->
+First of all, you need to install the third party pre-requisites. Run the following under the poseidon folder:
 
-Caffe uses a specialized version of Bösen, which you first compile using:
+    sudo apt-get -y install g++ make python-dev libxml2-dev libxslt-dev git zlibc zlib1g zlib1g-dev libbz2-1.0 libbz2-dev
+    git clone https://github.com/petuum/third_party.git
+    cd third_party
+    make -j2
+
+
+Poseidon uses a specialized version of Bösen, which you first compile using:
 
     cd ps
     make
