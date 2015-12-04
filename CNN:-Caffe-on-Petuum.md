@@ -1,4 +1,4 @@
-Caffe is a deep learning framework developed by Yangqing Jia / BVLC (<http://caffe.berkeleyvision.org/>), where single GPU on single machine was used for model training. Here we provide a **distributed (GPU/CPU)** version of Caffe based on **Bösen**. We've kept most of the Caffe interfaces unchanged.
+Poseidon is a scalable open-source framework for large-scale distributed deep learning on CPU/GPU clusters. It is initially released in July 2015 along with PetuumV1.1 as an app under the Bosen parameter server.
 
 ## News
 Multi-GPU training and cuDNN v2 are now supported!
