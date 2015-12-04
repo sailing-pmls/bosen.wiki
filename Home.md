@@ -20,7 +20,7 @@ To install Bösen and Strads, please continue reading this manual. If you have a
     1. [[Latent Dirichlet Allocation (topic modeling)|Latent-Dirichlet-Allocation]]
     1. [[MedLDA (supervised topic modeling)|MedLDA]]
   1. Deep Learning
-    1. [[Convolutional Neural Network (CNN): Caffe on Petuum|CNN:-Caffe-on-Petuum]]
+    1. [[Poseidon: Distributed Deep Learning Framework on Petuum|Poseidon:-Distributed-Deep-Learning-Framework-on-Petuum]]
     1. [[General-purpose Deep Neural Network (DNN)|General-purpose-Deep-Neural-Network-(DNN)]]
       1. [[DNN for Speech Recognition|DNN-for-Speech-Recognition]]
   1. Matrix Factorization and Sparse Coding
