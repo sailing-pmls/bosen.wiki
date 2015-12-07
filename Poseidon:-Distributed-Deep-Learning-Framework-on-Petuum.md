@@ -195,7 +195,7 @@ We will frequently update this section for the latest performance we achieved.
 ### Throughput
 The following figure shows Poseidon's speedup of throughput when training AlexNet using different settings of staleness values and number of nodes. When using 1 node, the performance of the original Caffe is reported.
 
-![AlexNet: Speedup on throughput](https://farm6.staticflickr.com/5739/23592668185_dc277c7c5a_n.jpg)
+<img src="https://farm6.staticflickr.com/5739/23592668185_dc277c7c5a_b.jpg" height="300"> 
 
 ### Convergence
 
@@ -203,7 +203,7 @@ On our cluster, when training AlexNet with 8 nodes, Poseidon takes only 1 day to
 
 The following figures show how the validation error decreases along with training time and iterations. When using 1 node, the performance of the original Caffe is reported.
 
-![AlexNet: Convergence](https://farm6.staticflickr.com/5783/23566639776_d0b1fa2cfe_z.jpg) 
+<img src="https://farm6.staticflickr.com/5783/23566639776_d0b1fa2cfe_b.jpg" height="300"> 
 
 ## GoogLeNet (Distributed GPU Training)
 
@@ -216,10 +216,10 @@ The following figures show how the validation error decreases along with trainin
 ### Throughput
 The following figure shows Poseidon's speedup of throughput when training GoogLeNet using different settings of staleness values and number of nodes, compared to single machine Caffe.
 
-![GoogLeNet: Speedup on throughput](https://farm1.staticflickr.com/726/23224762959_bb887b26e4_z.jpg =250x)
+<img src="https://farm1.staticflickr.com/726/23224762959_bb887b26e4_b.jpg" height="300">
 
 ### Convergence
 
 When training GoogLeNet with 8 nodes, Poseidon takes less than 48 hours to achieve 50% top-1 accuracy, and less than 75 hours to achieves 57% top-1 accuracy, and finally achieve 67.1% top-1 accuracy, enjoys about 4 times speedup compared to single machine Caffe, which usually takes 15- 20 days to converge, as shown in the following figures. 
 
-![GoogLeNet: Convergence](https://farm6.staticflickr.com/5632/23224763069_3f5ca5c4e1.jpg) 
+<img src="https://farm1.staticflickr.com/726/23224762959_bb887b26e4_z.jpg" height="300">
