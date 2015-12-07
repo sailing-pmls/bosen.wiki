@@ -216,7 +216,7 @@ The following figures show how the validation error decreases along with trainin
 ### Throughput
 The following figure shows Poseidon's speedup of throughput when training GoogLeNet using different settings of staleness values and number of nodes, compared to single machine Caffe.
 
-![GoogLeNet: Speedup on throughput](https://farm1.staticflickr.com/726/23224762959_bb887b26e4_z.jpg)
+![GoogLeNet: Speedup on throughput](https://farm1.staticflickr.com/726/23224762959_bb887b26e4_z.jpg =250x)
 
 ### Convergence
 
