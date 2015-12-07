@@ -162,7 +162,7 @@ After finishing the extaction, run
 
 to terminate the app.
 
-## New Feature - Multi-GPU Training
+## Multi-GPU Training
 
 To enable multiple-GPU training, one need to specify the GPU device IDs in the starting script.
 For example, suppose you are going to train GoogleNet using 2 machines, each of which has two GPUs with device ID 0 and 1, in total 4 GPUs.
