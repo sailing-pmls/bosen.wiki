@@ -193,10 +193,33 @@ We will frequently update this section for the latest performance we achieved.
 * **Setting**: See the net [prototxt](https://github.com/sailinglab/petuum-yarn/blob/develop/app/caffe/models/bvlc_alexnet/train_val.prototxt) and [solver](https://github.com/sailinglab/petuum-yarn/blob/develop/app/caffe/models/bvlc_alexnet/solver.prototxt). The training script and PS settings are provided [here](https://github.com/sailinglab/petuum-yarn/blob/develop/app/caffe/examples/imagenet/train_imagenet.sh). 
 
 ### Throughput
+The following figure shows Poseidon's speedup of throughput when training AlexNet using different settings of staleness values and number of nodes. When using 1 node, the performance of the original Caffe is reported.
 
+![AlexNet: Speedup on throughput](https://farm6.staticflickr.com/5739/23592668185_dc277c7c5a_n.jpg =250x)
 
 ### Convergence
 
-Training AlexNet takes less than 24 hours to converge on a 8 nodes cluster (compared to 5 - 7 days on the single machine caffe). More detailed optimization curve will be posted later.
+On our cluster, when training AlexNet with 8 nodes, Poseidon takes only 1 day to converge (compared to 5 - 7 days on the single machine Caffe), and achieves 56.5% top-1 accuracy on the validation set. 
 
-<!--- ## GoogleNet (Distributed GPU Training) -->
+The following figures show how the validation error decreases along with training time and iterations. When using 1 node, the performance of the original Caffe is reported.
+
+![AlexNet: Convergence](https://farm6.staticflickr.com/5783/23566639776_d0b1fa2cfe_z.jpg =250x) 
+
+## GoogLeNet (Distributed GPU Training)
+
+* **Objective**: We train the [GoogLeNet](http://arxiv.org/pdf/1409.4842.pdf) using ILSVRC 2012 Dataset.
+
+* **Environment**: The throughput is measured on a distributed GPU cluster, every node of which is equipped with one K20 GPU card and 40 Gigabit Ethernet (GbE). Training data are partitioned and saved on local HDD of each node. CuDNN-R2 is enabled. 
+
+* **Setting**: See the net [prototxt](https://github.com/sailinglab/petuum-yarn/blob/develop/app/caffe/models/bvlc_alexnet/train_val.prototxt) and [solver](https://github.com/sailinglab/petuum-yarn/blob/develop/app/caffe/models/bvlc_alexnet/solver.prototxt). The training script and PS settings are provided [here](https://github.com/sailinglab/petuum-yarn/blob/develop/app/caffe/examples/imagenet/train_imagenet.sh). 
+
+### Throughput
+The following figure shows Poseidon's speedup of throughput when training GoogLeNet using different settings of staleness values and number of nodes, compared to single machine Caffe.
+
+![GoogLeNet: Speedup on throughput](https://farm1.staticflickr.com/726/23224762959_bb887b26e4_n.jpg =250x)
+
+### Convergence
+
+When training GoogLeNet with 8 nodes, Poseidon takes less than 48 hours to achieve 50% top-1 accuracy, and less than 75 hours to achieves 57% top-1 accuracy, and finally achieve 67.1% top-1 accuracy, enjoys about 4 times speedup compared to single machine Caffe, which usually takes 15- 20 days to converge, as shown in the following figures. 
+
+![GoogLeNet: Convergence](https://farm6.staticflickr.com/5632/23224763069_3f5ca5c4e1.jpg) 
