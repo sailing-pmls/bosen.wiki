@@ -195,7 +195,7 @@ We will frequently update this section for the latest performance we achieved.
 ### Throughput
 The following figure shows Poseidon's speedup of throughput when training AlexNet using different settings of staleness values and number of nodes. When using 1 node, the performance of the original Caffe is reported.
 
-![AlexNet: Speedup on throughput](https://farm6.staticflickr.com/5739/23592668185_dc277c7c5a_n.jpg =250x)
+![AlexNet: Speedup on throughput](https://farm6.staticflickr.com/5739/23592668185_dc277c7c5a_n.jpg)
 
 ### Convergence
 
@@ -203,7 +203,7 @@ On our cluster, when training AlexNet with 8 nodes, Poseidon takes only 1 day to
 
 The following figures show how the validation error decreases along with training time and iterations. When using 1 node, the performance of the original Caffe is reported.
 
-![AlexNet: Convergence](https://farm6.staticflickr.com/5783/23566639776_d0b1fa2cfe_z.jpg =250x) 
+![AlexNet: Convergence](https://farm6.staticflickr.com/5783/23566639776_d0b1fa2cfe_z.jpg) 
 
 ## GoogLeNet (Distributed GPU Training)
 
@@ -216,7 +216,7 @@ The following figures show how the validation error decreases along with trainin
 ### Throughput
 The following figure shows Poseidon's speedup of throughput when training GoogLeNet using different settings of staleness values and number of nodes, compared to single machine Caffe.
 
-![GoogLeNet: Speedup on throughput](https://farm1.staticflickr.com/726/23224762959_bb887b26e4_n.jpg =250x)
+![GoogLeNet: Speedup on throughput](https://farm1.staticflickr.com/726/23224762959_bb887b26e4_n.jpg)
 
 ### Convergence
 
