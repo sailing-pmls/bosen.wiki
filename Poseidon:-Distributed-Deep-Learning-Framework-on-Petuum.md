@@ -1,8 +1,9 @@
 Poseidon is a scalable open-source framework for large-scale distributed deep learning on CPU/GPU clusters. It is initially released in July 2015 along with PetuumV1.1 as an app under the Bosen parameter server.
 
 ## News
-CUDA 7.5 and cudnnV3 is supported!
-Multi-GPU training and cuDNN v2 are now supported!
+(New) CUDA 7.5 and cudnn R3 is supported!
+
+Multi-GPU training and cuDNN R2 are now supported!
 
 ## Pre-requisites
 We have tested Poseidon on GCC v4.7, Cuda v6.5 and v7.5, cuDNN v2 and v3. If you are having trouble compiling, please try using Cuda v7.5 and cuDNN v3.
@@ -187,25 +188,15 @@ We will frequently update this section for the latest performance we achieved.
 
 * **Objective**: We train the [AlexNet](http://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks) using ILSVRC 2012 Dataset.
 
-* **Environment**: The throughput is measured on a distributed GPU cluster, every node of which is equipped with one K20 GPU card and 40 Gigabit Ethernet (GbE). Training data are partitioned and saved on local HDD of each node. CuDNN-R1 is enabled. 
+* **Environment**: The throughput is measured on a distributed GPU cluster, every node of which is equipped with one K20 GPU card and 40 Gigabit Ethernet (GbE). Training data are partitioned and saved on local HDD of each node. CuDNN-R2 is enabled. 
 
 * **Setting**: See the net [prototxt](https://github.com/sailinglab/petuum-yarn/blob/develop/app/caffe/models/bvlc_alexnet/train_val.prototxt) and [solver](https://github.com/sailinglab/petuum-yarn/blob/develop/app/caffe/models/bvlc_alexnet/solver.prototxt). The training script and PS settings are provided [here](https://github.com/sailinglab/petuum-yarn/blob/develop/app/caffe/examples/imagenet/train_imagenet.sh). 
 
 ### Throughput
 
-Throughput (images/second) | 1 Node | 2 Nodes | 8 Nodes 
--------------------------------------|--------|---------|--------
-staleness = 0 (w/ svb) | 150 | 295 | 1019 
-staleness = 0 (w/o svb) | 129 | 239  | 835 
-staleness >= 1 (w/ svb) | 159 | 329 | 1177 
-staleness >= 1 (w/o svb) | 151 | 281  | 1096 
 
 ### Convergence
 
 Training AlexNet takes less than 24 hours to converge on a 8 nodes cluster (compared to 5 - 7 days on the single machine caffe). More detailed optimization curve will be posted later.
 
-<!--- ## AlexNet (Single Machine Multi-GPU Training) -->
-
 <!--- ## GoogleNet (Distributed GPU Training) -->
-
-<!--- ## GoogleNet (Single Machine Multi-GPU Training) -->
