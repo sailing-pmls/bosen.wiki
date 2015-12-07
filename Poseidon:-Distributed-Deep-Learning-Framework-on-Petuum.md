@@ -222,4 +222,4 @@ The following figure shows Poseidon's speedup of throughput when training GoogLe
 
 When training GoogLeNet with 8 nodes, Poseidon takes less than 48 hours to achieve 50% top-1 accuracy, and less than 75 hours to achieves 57% top-1 accuracy, and finally achieve 67.1% top-1 accuracy, enjoys about 4 times speedup compared to single machine Caffe, which usually takes 15- 20 days to converge, as shown in the following figures. 
 
-<img src="https://farm1.staticflickr.com/726/23224762959_bb887b26e4_z.jpg" height="300">
+<img src="https://farm6.staticflickr.com/5632/23224763069_3f5ca5c4e1_b.jpg" height="300">
