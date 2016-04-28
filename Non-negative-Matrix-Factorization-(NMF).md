@@ -1,4 +1,4 @@
-# Non-negative Matrix Factorization (NMF)
+# Bösen tutorial: Non-negative Matrix Factorization (NMF)
 
 Given an input matrix `X`, the NMF app on **Bösen** learns two non-negative matrices `L` and `R` such that `L*R` is approximately equal to `X`.
 
