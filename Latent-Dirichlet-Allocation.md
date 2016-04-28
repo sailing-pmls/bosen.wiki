@@ -1,4 +1,4 @@
-# Latent Dirichlet Allocation (LDA)
+# Strads tutorial: Latent Dirichlet Allocation (LDA)
 
 Topic modeling, a.k.a Latent Dirichlet Allocation (LDA), is an algorithm that discovers latent semantic structure from documents. LDA finds global topics, which are weighted vocabularies, and the topical composition of each document in the collection.
 
