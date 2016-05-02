@@ -18,7 +18,7 @@ To install Bösen and Strads, please continue reading this manual. If you have a
   1. [[Frequently Asked Questions|FAQ]]
 1. Getting started with Bösen and Strads
   1. [[Bösen tutorial on Non-negative Matrix Factorization|Non-negative-Matrix-Factorization-(NMF)]]
-  1. [[Strads tutorial on Latent Dirichelt Allocation (topic modeling)|Latent-Dirichlet-Allocation]]
+  1. [[Strads tutorial on Latent Dirichlet Allocation (topic modeling)|Latent-Dirichlet-Allocation]]
 1. ML Applications
   1. Topic Models
     1. [[Latent Dirichlet Allocation (topic modeling)|Latent-Dirichlet-Allocation]]
