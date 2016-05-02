@@ -1,12 +1,8 @@
-# Upgrading from previous versions of Petuum
+# Petuum Bösen and Strads Tutorial
 
-To be safe, we recommend doing a clean installation of Petuum v1.1, and following the instructions in this guide.
+## Foreword and Supported Operating Systems
 
-# Which Linux distro to use?
-
-Petuum has been tested on **64-bit Ubuntu Desktop 14.04** (available at: http://www.ubuntu.com/download/desktop). The instructions on this guide assume a fresh installation of Ubuntu 14.04.
-
-Older versions of Ubuntu are not officially supported, because they lack GCC 4.8.
+Petuum Bösen is a communication-efficient distributed key-value store (parameter server) for data-parallel Machine Learning, and Petuum Strads is a dynamic scheduler for model-parallel Machine Learning. Both Bösen and Strads have been officially tested on **64-bit Ubuntu Desktop 14.04** (available at: http://www.ubuntu.com/download/desktop). The instructions in this tutorial are meant for Ubuntu 14.04.
 
 We have also successfully tested Petuum on some versions of RedHat and CentOS. However, the commands for installing dependencies in this manual are specific to 64-bit Ubuntu Desktop 14.04. They do not apply to RedHat/CentOS; you will need to know the corresponding packages in `yum`.
 
