@@ -12,11 +12,11 @@ To install Bösen and Strads, please continue reading this manual. If you have a
 
 # Petuum Bösen/Strads v1.1 manual
 
-1. [[Installation and Getting Started|Installation]]
+1. [[Installation and Tutorial|Installation]]
   1. [[Configuration and Machine Files for Petuum Apps|Configuration-Files-for-Petuum-Apps]]
   1. [[Running on Hadoop clusters with YARN/HDFS|Running-on-YARN-HDFS]]
   1. [[Frequently Asked Questions|FAQ]]
-1. Tutorials
+1. Getting started with Bösen and Strads
   1. [[Bösen tutorial on Non-negative Matrix Factorization|Non-negative-Matrix-Factorization-(NMF)]]
   1. [[Strads tutorial on Latent Dirichelt Allocation (topic modeling)|Latent-Dirichlet-Allocation]]
 1. ML Applications
