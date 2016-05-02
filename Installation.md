@@ -100,5 +100,6 @@ If you're using Red Hat Enterprise Linux or CentOS on Google Compute Engine, you
 
 # Further tutorials
 
-Now that you have successfully set up Petuum on one or more machines, you may test that Petuum is working correctly using the following tutorials:
+Now that you have successfully set up Petuum on one or more machines, you may test that Petuum is working correctly via these next tutorials:
 * [[Bösen Tutorial: Non-negative Matrix Factorization|Non-negative-Matrix-Factorization-(NMF)]]
+* [[Strads Tutorial: Latent Dirichlet Allocation|Latent-Dirichlet-Allocation]]
