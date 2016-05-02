@@ -10,14 +10,14 @@ We have also successfully tested Petuum on some versions of RedHat and CentOS. H
 
 # Obtaining Petuum
 
-We recommend using `git` to obtain Petuum. If you haven't installed `git` and are using Ubuntu, you may run
+The best way to download Petuum is via the `git` command. Install `git` by running
 
 ```
 sudo apt-get -y update
 sudo apt-get -y install git
 ```
 
-Then, run the following commands to download all Petuum components:
+Then, run the following commands to download Petuum Bösen and Strads:
 
 ```
 git clone https://github.com/petuum/bosen.git
@@ -27,9 +27,7 @@ git clone https://github.com/petuum/third_party.git
 cd ..
 ```
 
-# Necessary packages and dependencies
-
-On Ubuntu 14.04, **for each machine that will be used with Petuum**, run the following commands to install all Petuum dependencies:
+Next, **for each machine that Petuum will be running on**, execute the following commands to install dependencies:
 
 ```
 sudo apt-get -y update
