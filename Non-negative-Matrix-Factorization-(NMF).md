@@ -1,5 +1,9 @@
 # Bösen tutorial: Non-negative Matrix Factorization (NMF)
 
+After installing Petuum, you're now ready to try out a Petuum Bösen application. We will be using Non-negative Matrix Factorization, a popular algorithm for recommender systems.
+
+## Introduction to NMF
+
 Given an input matrix `X`, the NMF app on **Bösen** learns two non-negative matrices `L` and `R` such that `L*R` is approximately equal to `X`.
 
 If `X` is N-by-M, then `L` will be N-by-K and `R` will be K-by-M where N is the number of data points, M is the dimension of the data, K is a user-supplied parameter that controls the rank of the factorization. The objective of NMF app is to minimize the function `||X - L*R||^2` subject to the constraint that the elements in matrices are non-negative.
