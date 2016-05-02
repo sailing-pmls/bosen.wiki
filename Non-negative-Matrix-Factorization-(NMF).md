@@ -1,6 +1,6 @@
 # Bösen tutorial: Non-negative Matrix Factorization (NMF)
 
-Once Petuum is installed, we can test that everything is working with a Petuum Bösen application. We will be using Non-negative Matrix Factorization, a popular algorithm for recommender systems.
+After compiling Bösen, we can test that it is working correctly with Non-negative Matrix Factorization, a popular algorithm for recommender systems.
 
 ## Introduction to NMF
 
