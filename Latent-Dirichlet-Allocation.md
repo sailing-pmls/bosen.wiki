@@ -1,4 +1,4 @@
-# Strads tutorial: Latent Dirichlet Allocation (LDA)
+# Latent Dirichlet Allocation (LDA)
 
 After compiling Strads, we can test that it is working correctly with Latent Dirichlet Allocation, a popular algorithm for topic modeling of documents.
 
