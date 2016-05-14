@@ -12,7 +12,8 @@ To install Bösen and Strads, please continue reading this manual. If you have a
 
 # Petuum Bösen/Strads v1.1 manual
 
-1. [[Installation and Tutorial|Installation]]
+1. [[Quickstart|Quickstart]]
+  1. [[Complete Installation Instructions|Installation]]
   1. [[Configuration and Machine Files for Petuum Apps|Configuration-Files-for-Petuum-Apps]]
   1. [[Running on Hadoop clusters with YARN/HDFS|Running-on-YARN-HDFS]]
   1. [[Frequently Asked Questions|FAQ]]
