@@ -1,4 +1,4 @@
-# Petuum Bösen and Strads Tutorial
+# Petuum Bösen and Strads Installation
 
 ## Foreword and Supported Operating Systems
 
