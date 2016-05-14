@@ -5,6 +5,11 @@ After setting it up, you can run two demo applications to verify that they are w
 If you seek further deployment or prefer a more detailed hands-on experience, please refer to this [ full installation guide](https://github.com/petuum/bosen/wiki).
 Also check out [Poseiden](https://github.com/petuum/poseidon/wiki#quick-start), the multi-GPU distributed deep learning framework of Petuum.
 
+To get the script:
+```
+wget https://gist.githubusercontent.com/holyglenn/dc3a2b8a5d496735a0a297b0d5ec3479/raw/47442c52181545f40b4302c6ebdb19c25c75d433/petuum.py
+```
+
 Before start, run the following commands to prepare necessary environment.
 If you do not have sudo privilege, please contact your administor for help.
 After getting these ready, you are good to run Petuum with or without sudo.
