@@ -1,6 +1,6 @@
 Petuum Quick Start
 ========
-We now provide a script to help you setup Bösen and Strads systems on a single machine with just 1 command. 
+We now provide a [script](https://gist.github.com/holyglenn/dc3a2b8a5d496735a0a297b0d5ec3479/raw/47442c52181545f40b4302c6ebdb19c25c75d433/petuum.py) to help you setup Bösen and Strads systems on a single machine with just 1 command. 
 After setting it up, you can run two demo applications to verify that they are working.
 If you seek further deployment or prefer a more detailed hands-on experience, please refer to this [ full installation guide](https://github.com/petuum/bosen/wiki).
 Also check out [Poseiden](https://github.com/petuum/poseidon/wiki#quick-start), the multi-GPU distributed deep learning framework of Petuum.
