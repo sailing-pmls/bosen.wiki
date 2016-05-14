@@ -64,7 +64,7 @@ python petuum.py display_topics
 ```
 
 If you don't have sudo, run the setup command with `--no-sudo` argument. 
-In addition to the sudo setup command, the script will compile and install Petuum's dependencies in its local folder.
+In addition to the setup command above, the script will compile and install Petuum's dependencies in its local folder.
 This setup process takes about 20 minutes.
 ```
 python petuum.py setup --no-sudo
