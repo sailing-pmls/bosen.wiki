@@ -1,4 +1,4 @@
-# Bösen tutorial: Non-negative Matrix Factorization (NMF)
+# Non-negative Matrix Factorization (NMF)
 
 After compiling Bösen, we can test that it is working correctly with Non-negative Matrix Factorization, a popular algorithm for recommender systems.
 
