@@ -7,7 +7,7 @@ To get the script:
 wget https://gist.githubusercontent.com/holyglenn/dc3a2b8a5d496735a0a297b0d5ec3479/raw/47442c52181545f40b4302c6ebdb19c25c75d433/petuum.py
 ```
 
-Before start, run the following commands to prepare necessary environment.
+Before start, run the following command to prepare necessary environment.
 If you do not have sudo privilege, please contact your administor for help.
 After getting these ready, you are good to run Petuum with or without sudo.
 ```
