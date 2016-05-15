@@ -71,5 +71,5 @@ python petuum.py setup --no-sudo
 ```
 Then you can run Petuum's demo applications as stated above.
 
-If you seek further deployment or prefer a more detailed hands-on experience, please refer to this [ full installation guide](https://github.com/petuum/bosen/wiki).
+If you seek further deployment or prefer a more detailed hands-on experience, please refer to the [[full installation guide|Installation]] or the [[manual|Home]].
 Also check out [Poseiden](https://github.com/petuum/poseidon/wiki#quick-start), the multi-GPU distributed deep learning framework of Petuum.
