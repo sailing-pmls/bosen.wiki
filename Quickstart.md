@@ -18,6 +18,7 @@ sudo apt-get -y update && sudo apt-get -y install g++ make autoconf git \
 ```
 
 After getting the compilation environment ready, you are good to run Petuum with or without sudo.
+
 If you have sudo privilege, you can install part of Petuum's dependencies to save compilation time.
 ```
 sudo apt-get -y install libgoogle-glog-dev libzmq3-dev libyaml-cpp-dev \
