@@ -24,10 +24,11 @@ sudo apt-get -y install libgoogle-glog-dev libzmq3-dev libyaml-cpp-dev \
 Then run the following command to setup Petuum, which takes approximately 10 minutes on a 2-core machine.
 The script will first enable passwordless ssh connection to localhost using default id_rsa.pub key or generate one if without.
 Then it will download and compile Bösen and Strads systems and their customized dependencies.
+By default Petuum is under `~/petuum_test`. 
 ```
 python petuum.py setup
 ```
-By default Petuum is under `~/petuum_test`. 
+
 
 
 If you don't have sudo, run the setup command with `--no-sudo` argument. 
