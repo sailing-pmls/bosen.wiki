@@ -14,9 +14,7 @@ After getting these ready, you are good to run Petuum with or without sudo.
 sudo apt-get -y update && sudo apt-get -y install g++ make autoconf git \
   libtool uuid-dev openssh-server cmake libopenmpi-dev openmpi-bin libssl-dev \
   libnuma-dev python-dev python-numpy python-scipy python-yaml protobuf-compiler \
-  subversion libxml2-dev libxslt-dev zlibc zlib1g zlib1g-dev libbz2-1.0 \
-  libbz2-dev libgoogle-glog-dev libzmq3-dev libyaml-cpp-dev \
-  subversion libxml2-dev libxslt-dev zlibc zlib1g zlib1g-dev libbz2-1.0 libbz2-dev 
+  subversion libxml2-dev libxslt-dev zlibc zlib1g zlib1g-dev libbz2-1.0 libbz2-dev
 ```
 
 If you have sudo privilege, you can install part of Petuum's dependencies to save compilation time.
