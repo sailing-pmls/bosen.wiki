@@ -19,7 +19,7 @@ sudo apt-get -y update && sudo apt-get -y install g++ make autoconf git \
   subversion libxml2-dev libxslt-dev zlibc zlib1g zlib1g-dev libbz2-1.0 libbz2-dev 
 ```
 
-If you have sudo privilege, run the following command to install Petuum's dependencies.
+If you have sudo privilege, you can install part of Petuum's dependencies to save compilation time.
 ```
 sudo apt-get -y install libgoogle-glog-dev libzmq3-dev libyaml-cpp-dev \
   libgoogle-perftools-dev libsnappy-dev libsparsehash-dev
