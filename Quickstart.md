@@ -7,9 +7,9 @@ To get the script:
 wget https://gist.githubusercontent.com/holyglenn/dc3a2b8a5d496735a0a297b0d5ec3479/raw/47442c52181545f40b4302c6ebdb19c25c75d433/petuum.py
 ```
 
-Before start, run the following command to prepare necessary environment.
-If you do not have sudo privilege, please contact your administor for help.
-After getting these ready, you are good to run Petuum with or without sudo.
+Before start, run the following command to prepare compilation environment.
+This is the only setup where sudo is required.
+If you do not have sudo privilege, please contact your administrator for help.
 ```
 sudo apt-get -y update && sudo apt-get -y install g++ make autoconf git \
   libtool uuid-dev openssh-server cmake libopenmpi-dev openmpi-bin libssl-dev \
@@ -17,21 +17,29 @@ sudo apt-get -y update && sudo apt-get -y install g++ make autoconf git \
   subversion libxml2-dev libxslt-dev zlibc zlib1g zlib1g-dev libbz2-1.0 libbz2-dev
 ```
 
+After getting the compilation environment ready, you are good to run Petuum with or without sudo.
 If you have sudo privilege, you can install part of Petuum's dependencies to save compilation time.
 ```
 sudo apt-get -y install libgoogle-glog-dev libzmq3-dev libyaml-cpp-dev \
   libgoogle-perftools-dev libsnappy-dev libsparsehash-dev
 ```
-
-Then run the setup command, which takes approximately 10 minutes to setup Petuum on a 2-core machine.
+Then run the following to setup Petuum, which takes approximately 10 minutes on a 2-core machine.
+The script will first enable passwordless ssh connection to localhost using default id_rsa.pub key or generate one if without.
+Then it will download and compile Bösen and Strads systems and their customized dependencies.
 ```
 python petuum.py setup
 ```
-The script will enable passwordless ssh connection to localhost using default id_rsa.pub key or generate one if without.
-Then it will download and compile Petuum's source code and its customized dependencies.
-Default directory is ~/petuum_test. 
+By default Petuum is under `~/petuum_test`. 
 
-Now Petuum is ready. To run the Multi-class Logistic Regression demo (in Bosen system), run
+
+If you don't have sudo, run the setup command with `--no-sudo` argument. 
+In addition to the setup process above, the script will compile all Petuum's dependencies and install them in its local folder.
+This process takes about 20 minutes.
+```
+python petuum.py setup --no-sudo
+```
+
+Now Petuum is ready to go. To run the Multi-class Logistic Regression demo (in Bosen system), run
 ```
 python petuum.py run_mlr
 ```
@@ -62,12 +70,6 @@ Use the following command to display top 10 words in each of the topics that's j
 python petuum.py display_topics
 ```
 
-If you don't have sudo, run the setup command with `--no-sudo` argument. 
-In addition to the setup command above, the script will compile and install Petuum's dependencies in its local folder.
-This setup process takes about 20 minutes.
-```
-python petuum.py setup --no-sudo
-```
 Then you can run Petuum's demo applications as stated above.
 
 If you seek further deployment or prefer a more detailed hands-on experience, please refer to the [[full installation guide|Installation]] or the [[manual|Home]].
