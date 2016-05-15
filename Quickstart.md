@@ -24,7 +24,7 @@ If you have sudo privilege, you can install part of Petuum's dependencies to sav
 sudo apt-get -y install libgoogle-glog-dev libzmq3-dev libyaml-cpp-dev \
   libgoogle-perftools-dev libsnappy-dev libsparsehash-dev
 ```
-Then run the following to setup Petuum, which takes approximately 10 minutes on a 2-core machine.
+Then run the following command to setup Petuum, which takes approximately 10 minutes on a 2-core machine.
 The script will first enable passwordless ssh connection to localhost using default id_rsa.pub key or generate one if without.
 Then it will download and compile Bösen and Strads systems and their customized dependencies.
 ```
