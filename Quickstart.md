@@ -40,7 +40,7 @@ This process takes about 20 minutes.
 python petuum.py setup --no-sudo
 ```
 
-Now Petuum is ready to go. To run the Multi-class Logistic Regression demo (in Bosen system), run
+Now Petuum is ready to go. To run the Multi-class Logistic Regression demo (in Bösen system), 
 ```
 python petuum.py run_mlr
 ```
