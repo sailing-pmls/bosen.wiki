@@ -98,8 +98,8 @@ Petuum can run in any Linux-based cloud environment that supports SSH; we recomm
 
 If you're using Red Hat Enterprise Linux or CentOS on Google Compute Engine, you need to turn off the `iptables` firewall (which is on by default), or configure it to allow traffic through ports 9999-10998 (or whatever ports you intend to use). See https://developers.google.com/compute/docs/troubleshooting#knownissues for more info.
 
-# Further tutorials
+# Getting started with applications
 
-Now that you have successfully set up Petuum on one or more machines, you may test that Petuum is working correctly via these next tutorials:
-* [[Bösen tutorial: Non-negative Matrix Factorization|Non-negative-Matrix-Factorization-(NMF)]]
-* [[Strads tutorial: Latent Dirichlet Allocation|Latent-Dirichlet-Allocation]]
+Now that you have successfully set up Petuum on one or more machines, you can try out some applications. We recommend getting started with:
+* [[Bösen: Non-negative Matrix Factorization|Non-negative-Matrix-Factorization-(NMF)]]
+* [[Strads: Latent Dirichlet Allocation|Latent-Dirichlet-Allocation]]
