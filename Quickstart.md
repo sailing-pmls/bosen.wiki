@@ -11,10 +11,7 @@ Before start, run the following command to prepare compilation environment.
 This is the only setup where sudo is required.
 If you do not have sudo privilege, please contact your administrator for help.
 ```
-sudo apt-get -y update && sudo apt-get -y install g++ make autoconf git \
-  libtool uuid-dev openssh-server cmake libopenmpi-dev openmpi-bin libssl-dev \
-  libnuma-dev python-dev python-numpy python-scipy python-yaml protobuf-compiler \
-  subversion libxml2-dev libxslt-dev zlibc zlib1g zlib1g-dev libbz2-1.0 libbz2-dev
+sudo apt-get -y update && sudo apt-get -y install g++ make autoconf git libtool uuid-dev openssh-server cmake libopenmpi-dev openmpi-bin libssl-dev libnuma-dev python-dev python-numpy python-scipy python-yaml protobuf-compiler subversion libxml2-dev libxslt-dev zlibc zlib1g zlib1g-dev libbz2-1.0 libbz2-dev
 ```
 
 After getting the compilation environment ready, you are good to run Petuum with or without sudo.
