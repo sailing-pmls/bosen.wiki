@@ -31,6 +31,7 @@ python petuum.py setup
 ```
 The script will enable passwordless ssh connection to localhost using default id_rsa.pub key or generate one if without.
 Then it will download and compile Petuum's source code and its customized dependencies.
+Default directory is ~/petuum_test. 
 
 Now Petuum is ready. To run the Multi-class Logistic Regression demo (in Bosen system), run
 ```
